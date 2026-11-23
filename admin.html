@@ -4035,11 +4035,34 @@ function dayRange(n) { const out = []; for (let i = n - 1; i >= 0; i--) out.push
 const GIFT_STAGE = {
   queued: ["In line for the gift", "pro"], too_new: ["Installed < 24h", ""], paying: ["Paying: no gift", ""], own_site: ["Own or comped", ""],
   no_email: ["No owner email", ""], left_out: ["Left out", "warn"], unsubscribed: ["Unsubscribed", "crit"], removed: ["Removed the app", "crit"],
-  review_scheduled: ["Review email planned", "pro"], no_business: ["Review waits for a business", "warn"], review_due: ["Review email due", "pro"],
+  review_scheduled: ["Gift sent · review email next", "pro"], no_business: ["Review waits for a business", "warn"], review_due: ["Review email due", "pro"],
   reviewed: ["Already reviewed", "good"], done: ["Both emails sent", "good"],
 };
-const giftStage = (s) => { const [l, t] = GIFT_STAGE[s.stage] || [s.stage, ""]; return `<span class="bdg ${t}">${esc(l)}</span>${s.nextAt ? `<span class="sub">${s.stage === "too_new" ? "from" : "on"} ${esc(dt(s.nextAt))}</span>` : ""}`; };
+const giftStage = (s) => { const [l, t] = GIFT_STAGE[s.stage] || [s.stage, ""]; return `<span class="bdg ${t}">${esc(l)}</span>${s.nextAt ? `<span class="sub">${s.stage === "too_new" ? "from" : s.stage === "review_scheduled" ? "review email on" : "on"} ${esc(dt(s.nextAt))}</span>` : ""}`; };
 const dash = `<span class="muted">–</span>`;
+/* What Brevo reports about one campaign email (backend services/emailTracking.ts). Opens are not
+   proof of reading (Apple Mail pre-loads pictures): a click is the only sure sign. */
+const MAIL_KIND = { gift: "Gift", review: "Review request", ending: "Ending notice" };
+const MAIL_PROBLEM = { hard_bounce: "Bounced: address invalid", soft_bounce: "Bounced: inbox full or down", blocked: "Blocked", spam: "Marked as spam", invalid: "Invalid address", unsubscribed: "Unsubscribed from it", deferred: "Delayed", error: "Error" };
+function mailBadge(m) {
+  if (!m) return "";
+  if (m.problem) return `<span class="bdg ${m.problem === "deferred" ? "warn" : "crit"}" title="${esc(m.problemReason || "")}">${esc(MAIL_PROBLEM[m.problem] || m.problem)}</span>`;
+  if (m.clickedAt) return `<span class="bdg good">Clicked</span>`;
+  if (m.openedAt) return `<span class="bdg good">Opened</span>`;
+  if (m.proxyAt) return `<span class="bdg line" title="Apple Mail loads the pictures itself for its users: this does not mean it was read">Auto-loaded (Apple Mail)</span>`;
+  if (m.deliveredAt) return `<span class="bdg pro">Delivered</span>`;
+  return `<span class="bdg line" title="Brevo accepted it; no delivery report yet">Sent</span>`;
+}
+function mailDetail(m) {
+  if (!m) return "";
+  const bits = [];
+  if (m.deliveredAt) bits.push("delivered " + dt(m.deliveredAt));
+  if (m.openedAt) bits.push(`opened${m.opens > 1 ? " " + m.opens + "×" : ""} ${dt(m.openedAt)}`);
+  if (m.clickedAt) bits.push(`clicked${m.clicks > 1 ? " " + m.clicks + "×" : ""} ${dt(m.clickedAt)}`);
+  if (!bits.length && !m.problem) bits.push(m.checkedAt ? "no event yet" : "not checked yet");
+  return bits.join(" · ");
+}
+const mailCell = (m, extra) => (m ? `${date(m.sentAt)} ${mailBadge(m)}<span class="sub">${esc([mailDetail(m), extra].filter(Boolean).join(" · "))}</span>` : dash);
 
 function giftSection(g) {
   if (!g || g.error) return `${sec("Early-user gift")}${card({ body: empty(`Campaign data unavailable${g && g.error ? ": " + esc(g.error) : ""}`, "alertc") })}`;
@@ -4059,7 +4082,7 @@ function giftSection(g) {
     ${kpis([
       { label: "Gift emails sent", value: fmt(c.giftSent), sub: `${fmt(c.queued)} in line · ${fmt(c.tooNew)} installed < 24h`, hero: true },
       { label: "Gifts activated", value: fmt(c.claimed), sub: `${rate} of the emails · ${fmt(c.activeGifts)} on Pro now` },
-      { label: "Review emails sent", value: fmt(c.reviewSent), sub: `${fmt(c.reviewScheduled)} planned · ${fmt(c.reviewDue)} due · ${fmt(c.waitingForBusiness)} wait for a business` },
+      { label: "Review emails sent", value: fmt(c.reviewSent), sub: `${fmt(c.reviewScheduled)} waiting for day ${R.reviewDelayDays} · ${fmt(c.reviewDue)} due · ${fmt(c.waitingForBusiness)} wait for a business` },
       { label: "App Market reviews since start", value: started ? fmt(rv.sinceStart) + (rv.sinceStartAvg ? `<small>${rv.sinceStartAvg.toFixed(1)}★</small>` : "") : "–",
         sub: rv.error ? "Wix did not answer" : started ? `${fmt(rv.fromRecipients)} from emailed sites${rv.fromRecipientsAvg ? ` (${rv.fromRecipientsAvg.toFixed(1)}★)` : ""}` : "not started yet" },
     ])}
@@ -4093,17 +4116,40 @@ function giftSites(g) {
         { key: "installedAt", label: "Installed", v: (s) => `${date(s.installedAt)}<span class="sub">${ago(s.installedAt)}</span>`, csv: (s) => s.installedAt },
         { key: "plan", label: "Plan", v: (s) => `${wixPlanBadge(s.plan)}${s.giftActive ? ` <span class="bdg pro">Pro gift</span><span class="sub">until ${esc(date(s.giftProUntil))}</span>` : ""}`, csv: (s) => s.plan + (s.giftActive ? " + gift" : "") },
         { key: "stage", label: "Where it is", v: giftStage, csv: (s) => s.stage },
-        { key: "giftEmailAt", label: "Gift email", v: (s) => (s.giftEmailAt ? `${date(s.giftEmailAt)}<span class="sub">${s.giftClaimedAt ? "activated " + esc(date(s.giftClaimedAt)) : "not activated"}</span>` : dash), csv: (s) => s.giftEmailAt || "" },
-        { key: "reviewEmailAt", label: "Review email", v: (s) => (s.reviewEmailAt ? date(s.reviewEmailAt) : dash), csv: (s) => s.reviewEmailAt || "" },
+        { key: "giftEmailAt", label: "Gift email", v: (s) => (s.giftEmailAt ? ((s.mail || {}).gift ? mailCell((s.mail || {}).gift, s.giftClaimedAt ? "activated " + date(s.giftClaimedAt) : "not activated") : `${date(s.giftEmailAt)}<span class="sub">${s.giftClaimedAt ? "activated " + esc(date(s.giftClaimedAt)) : "not activated"}</span>`) : dash), csv: (s) => (s.giftEmailAt ? ((s.mail || {}).gift ? (s.mail || {}).gift.state : "sent") : "") },
+        { key: "reviewEmailAt", label: "Review email", v: (s) => (s.reviewEmailAt ? ((s.mail || {}).review ? mailCell((s.mail || {}).review) : date(s.reviewEmailAt)) : s.stage === "review_scheduled" ? `<span class="muted">not sent yet</span>` : dash), csv: (s) => (s.reviewEmailAt ? ((s.mail || {}).review ? (s.mail || {}).review.state : "sent") : "") },
         { key: "review", label: "Their review", sort: (s) => (s.review ? s.review.rating : -1), v: (s) => (s.review ? `${stars(s.review.rating)}<span class="sub">${date(s.review.createdAt)}</span>` : dash), csv: (s) => (s.review ? s.review.rating : "") },
         { key: "act", label: "", sort: false, csv: () => "",
           v: (s) => (s.status !== "live" || s.emailOptOutBy === "owner" ? "" : `<button class="btn sm" data-gleave="${esc(s.instanceId)}" data-v="${s.emailOptOut ? 0 : 1}">${s.emailOptOut ? "Put back" : "Leave out"}</button>`) },
       ] }) });
 }
 
+/* Every campaign email, newest first, with what Brevo reported (read every 30 min and when a site is opened). */
+function giftEmails(g) {
+  if (!g || g.error || !g.emails) return "";
+  const c = g.emailCounts;
+  return `${sec("Emails sent", { sub: `${fmt(c.sent)} sent · ${fmt(c.delivered)} delivered · ${fmt(c.opened)} opened · ${fmt(c.clicked)} clicked${c.problems ? ` · ${fmt(c.problems)} with a problem` : ""}`,
+      info: "<p>Read from Brevo: “Delivered” means the recipient's mail server accepted it. “Opened” counts only real opens: Apple Mail pre-loads pictures for its users, shown as “Auto-loaded”, and many mail apps block them, so a click is the only sure sign. Brevo keeps 30 days of reports.</p>",
+      act: `<button class="btn sm" data-gmailrefresh>${icon("refresh")}Check with Brevo</button>` })}
+    ${card({ id: "g-emails", flush: true, body: table({ rows: g.emails, noun: "emails", searchPh: "Search site, email or subject…", search: (e) => [e.siteName, e.siteUrl, e.to, e.subject].join(" "), sort: { key: "sentAt", dir: "desc" }, csv: "wix-emails-sent.csv", empty: "No email sent yet.",
+      cols: [
+        { key: "sentAt", label: "Sent", v: (e) => `${dt(e.sentAt)}<span class="sub">${ago(e.sentAt)}</span>`, csv: (e) => e.sentAt },
+        { key: "siteName", label: "Site", v: (e) => `<a href="#" data-site="${esc(e.instanceId)}"><strong>${esc(e.siteName || (e.siteRemoved ? "Removed site" : "Unnamed site"))}</strong></a>${e.to ? `<span class="sub mono">${esc(e.to)}</span>` : ""}`, csv: (e) => e.siteName || "" },
+        { key: "kind", label: "Email", v: (e) => `${esc(MAIL_KIND[e.kind] || e.kind)}${e.subject ? `<span class="sub">${esc(e.subject)}</span>` : ""}`, csv: (e) => e.kind },
+        { key: "state", label: "Status", v: (e) => `${mailBadge(e)}<span class="sub">${esc(e.problem ? e.problemReason || "" : mailDetail(e))}</span>`, csv: (e) => e.state },
+        { key: "opens", label: "Opens", r: true, v: (e) => fmt(e.opens), csv: (e) => e.opens },
+        { key: "clicks", label: "Clicks", r: true, v: (e) => fmt(e.clicks), csv: (e) => e.clicks },
+      ] }) })}`;
+}
+
 function bindGift(ctx, B, g) {
   if (!g || g.error) return;
   const root = pageEl(ctx), R = g.rules;
+  const mr = root.querySelector("[data-gmailrefresh]");
+  if (mr) mr.onclick = async () => {
+    const r = await act(mr, () => send(B + "/early-gift/emails/refresh", "POST"), (x) => `Checked ${plural(x.checked, "email")} with Brevo${x.error ? " (stopped: " + x.error + ")" : ""}`);
+    if (r) { CACHE.delete(B + "/early-gift"); rerender(); }
+  };
   const run = root.querySelector("[data-grun]");
   if (run) run.onclick = async () => {
     const on = run.dataset.grun === "1";
@@ -4343,7 +4389,8 @@ async function pageWix(ctx) {
             { key: "state", label: "Status", sort: (r) => reviewState(r), v: (r) => { const [l, t] = REVIEW_STATE[reviewState(r)]; return `<span class="bdg ${t}">${esc(l)}</span>${r.unpublishedAt ? `<span class="sub">${date(r.unpublishedAt)}</span>` : ""}${r.reported ? `<span class="sub">${plural(r.reported, "report")}</span>` : ""}`; }, csv: (r) => reviewState(r) },
             { key: "replies", label: "Reply", sort: (r) => r.replies.length, v: reply, csv: (r) => (r.replies.length ? "replied" : "") },
           ] }) })}
-      ${giftSites(g)}`);
+      ${giftSites(g)}
+      ${giftEmails(g)}`);
     const fb = pageEl(ctx).querySelector("[data-rvfresh]");
     if (fb) fb.onclick = async () => { const r = await act(fb, () => get(B + "/app-reviews?fresh=1", { fresh: true }), (x) => (x.error ? "Wix did not answer" : `Read ${plural(x.reviews.length, "review")} from Wix`)); if (r) { CACHE.delete(B + "/app-reviews"); CACHE.delete(B + "/early-gift"); rerender(); } };
     bindGift(ctx, B, g);
@@ -4484,6 +4531,12 @@ async function renderSite(id) {
               <button class="btn sm" data-wsrev="${s.revenueExcluded ? "0" : "1"}" title="${s.revenueExcluded ? "Count this site's plan in MRR and paying sites again" : "Your own or a comped site: keep the plan, leave it out of MRR and paying sites"}">${s.revenueExcluded ? "Count as paying again" : "Not paying (own or comp site)"}</button></div>`
           + (s.status === "live" ? "" : `<p class="note" style="margin-top:10px">Removed ${date(s.removedAt)}: only the plan and dates are kept.</p>`) })}
       </div>
+      ${sec("Emails", { sub: "sent to the owner by the early-user campaign" })}
+      ${card({ flush: true, body: table({ rows: d.emails || [], page: 0, sort: { key: "sentAt", dir: "desc" }, empty: s.emailOptOut ? "No email sent: this site is out of the campaign." : "No email sent to this site yet.", cols: [
+        { key: "sentAt", label: "Sent", v: (e) => `${dt(e.sentAt)}<span class="sub">${ago(e.sentAt)}</span>` },
+        { key: "kind", label: "Email", v: (e) => `${esc(MAIL_KIND[e.kind] || e.kind)}${e.subject ? `<span class="sub">${esc(e.subject)}</span>` : ""}` },
+        { key: "state", label: "Status", v: (e) => `${mailBadge(e)}<span class="sub">${esc(e.problem ? e.problemReason || "" : mailDetail(e))}</span>` },
+      ] }) })}
       ${sec("Google businesses")}
       ${card({ flush: true, body: table({ rows: d.businesses, page: 0, empty: "No business connected.", cols: [
         { key: "name", label: "Business", v: (b) => `${b.mapsUrl ? `<a href="${esc(b.mapsUrl)}" target="_blank" rel="noopener">${esc(b.name)}</a>` : esc(b.name)}<span class="sub">${esc(sourceLabel(b.source))}${b.connection && b.connection.googleEmail ? " · " + esc(b.connection.googleEmail) : ""}</span>` },
