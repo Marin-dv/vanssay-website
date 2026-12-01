@@ -4029,21 +4029,21 @@ const sourceLabel = (src) => (src === "gbp" ? "Business Profile" : "Google searc
 function dayRange(n) { const out = []; for (let i = n - 1; i >= 0; i--) out.push(new Date(Date.now() - i * 86400000).toISOString().slice(0, 10)); return out; }
 
 /* Early-user gift campaign (Wix backend services/earlyGift.ts), on the Reviews tab: a free Pro
-   year by email to Free sites; then 3 "How's Pro going?" check-ins (every 3 days) for the sites
-   that activated it, or one review request 5 days later for those that didn't; and a notice 3
-   weeks before a gift ends. Start, stop, cap and follow it here. */
+   year by email to Free sites; then 3 review requests (5 days later, then 7 days apart); and a
+   notice 3 weeks before a gift ends. Start, stop, cap and follow it here. */
 const GIFT_STAGE = {
   queued: ["In line for the gift", "pro"], too_new: ["Installed < 24h", ""], paying: ["Paying: no gift", ""], own_site: ["Own or comped", ""],
   no_email: ["No owner email", ""], left_out: ["Left out", "warn"], unsubscribed: ["Unsubscribed", "crit"], removed: ["Removed the app", "crit"],
-  review_scheduled: ["Gift sent · review email next", "pro"], no_business: ["Review waits for a business", "warn"], review_due: ["Review email due", "pro"],
-  checkin_scheduled: ["Activated · check-in next", "pro"], checkin_no_business: ["Check-in waits for a business", "warn"], checkin_due: ["Check-in due", "pro"],
-  checkins_done: ["Activated · check-ins done", "good"], reviewed: ["Already reviewed", "good"], done: ["Both emails sent", "good"],
+  review_scheduled: ["Review request next", "pro"], no_business: ["Review waits for a business", "warn"], review_due: ["Review request due", "pro"],
+  reviews_done: ["All review requests sent", "good"], reviewed: ["Already reviewed", "good"],
 };
-const giftStage = (s) => { const [l, t] = GIFT_STAGE[s.stage] || [s.stage, ""]; return `<span class="bdg ${t}">${esc(l)}</span>${s.nextAt ? `<span class="sub">${s.stage === "too_new" ? "from" : s.stage === "review_scheduled" ? "review email on" : s.stage === "checkin_scheduled" ? `check-in ${(s.checkinCount || 0) + 1} on` : "on"} ${esc(dt(s.nextAt))}</span>` : ""}`; };
+const giftStage = (s) => { const [l, t] = GIFT_STAGE[s.stage] || [s.stage, ""]; return `<span class="bdg ${t}">${esc(l)}</span>${s.nextAt ? `<span class="sub">${s.stage === "too_new" ? "from" : s.stage === "review_scheduled" ? `request ${(s.reviewCount || 0) + 1} on` : "on"} ${esc(dt(s.nextAt))}</span>` : ""}`; };
 const dash = `<span class="muted">–</span>`;
 /* What Brevo reports about one campaign email (backend services/emailTracking.ts). Opens are not
    proof of reading (Apple Mail pre-loads pictures): a click is the only sure sign. */
-const MAIL_KIND = { gift: "Gift", review: "Review request", checkin1: "Pro check-in 1", checkin2: "Pro check-in 2", checkin3: "Pro check-in 3", ending: "Ending notice" };
+const MAIL_KIND = { gift: "Gift", review1: "Review request 1", review2: "Review request 2", review3: "Review request 3", ending: "Ending notice", review: "Review request (old)", checkin1: "Pro check-in 1 (old)", checkin2: "Pro check-in 2 (old)", checkin3: "Pro check-in 3 (old)" };
+/* The latest review request a site got, old kinds included. */
+const lastReviewMail = (s) => Object.entries(s.mail || {}).filter(([k]) => /^(review|checkin)/.test(k)).map(([, m]) => m).sort((a, b) => String(b.sentAt).localeCompare(String(a.sentAt)))[0];
 const MAIL_PROBLEM = { hard_bounce: "Bounced: address invalid", soft_bounce: "Bounced: inbox full or down", blocked: "Blocked", spam: "Marked as spam", invalid: "Invalid address", unsubscribed: "Unsubscribed from it", deferred: "Delayed", error: "Error" };
 function mailBadge(m) {
   if (!m) return "";
@@ -4074,7 +4074,7 @@ function giftSection(g) {
   const alerts = [
     !g.mail.configured ? alertBox("critical", "Emails are not set up", "BREVO_API_KEY is missing from the Wix backend's .env: nothing can be sent until it is added.") : "",
     s.lastError ? alertBox("warning", "The last run hit an error", `${s.lastError} (${ago(s.lastErrorAt)}). It tries again every ${R.tickMinutes} minutes.`) : "",
-    !s.running && s.stopReason ? alertBox("info", s.stopReason, `Stopped ${ago(s.stoppedAt)}. Links already sent keep working until they expire, and the check-ins and the notice before a gift ends still go out.`) : "",
+    !s.running && s.stopReason ? alertBox("info", s.stopReason, `Stopped ${ago(s.stoppedAt)}. Links already sent keep working until they expire, and review requests to activated sites and the notice before a gift ends still go out.`) : "",
   ].join("");
   const rate = c.giftSent ? Math.round((c.claimed / c.giftSent) * 100) + "%" : "–";
   const started = Boolean(s.firstStartedAt);
@@ -4083,19 +4083,17 @@ function giftSection(g) {
     ${kpis([
       { label: "Gift emails sent", value: fmt(c.giftSent), sub: `${fmt(c.queued)} in line · ${fmt(c.tooNew)} installed < 24h`, hero: true },
       { label: "Gifts activated", value: fmt(c.claimed), sub: `${rate} of the emails · ${fmt(c.activeGifts)} on Pro now` },
-      { label: "Pro check-ins sent", value: fmt(c.checkinsSent), sub: `to ${plural(c.checkinSites, "site")} · ${fmt(c.checkinScheduled)} scheduled · ${fmt(c.checkinDue)} due · ${fmt(c.checkinWaitingForBusiness)} wait for a business` },
-      { label: "Review emails sent", value: fmt(c.reviewSent), sub: `not activated · ${fmt(c.reviewScheduled)} waiting for day ${R.reviewDelayDays} · ${fmt(c.reviewDue)} due · ${fmt(c.waitingForBusiness)} wait for a business` },
+      { label: "Review requests sent", value: fmt(c.reviewSent), sub: `to ${plural(c.reviewSites, "site")} · ${fmt(c.reviewScheduled)} scheduled · ${fmt(c.reviewDue)} due · ${fmt(c.waitingForBusiness)} wait for a business` },
       { label: "App Market reviews since start", value: started ? fmt(rv.sinceStart) + (rv.sinceStartAvg ? `<small>${rv.sinceStartAvg.toFixed(1)}★</small>` : "") : "–",
         sub: rv.error ? "Wix did not answer" : started ? `${fmt(rv.fromRecipients)} from emailed sites${rv.fromRecipientsAvg ? ` (${rv.fromRecipientsAvg.toFixed(1)}★)` : ""} · ${fmt(rv.fromClaimers || 0)} from activated ones` : "not started yet" },
     ])}
     ${card({ title: "How it runs", cls: "mb",
-      info: "<p>Wix's review policy bans discounts, trials or gifts in exchange for reviews. So the gift asks for nothing and never depends on a review, every ask says “honest, good or bad” (never “if you're happy”), and the last check-in says the Pro year stays either way. The review email to sites that did not activate never mentions the gift.</p>",
+      info: "<p>Wix's review policy bans discounts, trials or gifts in exchange for reviews. So the gift asks for nothing and never depends on a review, every ask says “honest, good or bad” (never “if you're happy”), and no review request mentions the gift.</p>",
       body: `<ul class="note" style="margin:0 0 0 18px;padding:0;display:grid;gap:6px">
           <li>Every ${R.tickMinutes} minutes, at most ${R.perTick} emails, from ${esc(g.mail.from)}. Replies go to ${esc(g.mail.replyTo)}.</li>
           <li><b>Gift:</b> each Free site installed ${R.minInstallHours}h+ ago gets one email with a free Pro year, activated from a link that works ${R.claimDays} days. Paying, own and comped sites are skipped. Starting leaves out your own sites (your email or any @vanssay.net).</li>
-          <li><b>Pro check-ins</b> (activated): “How's Pro going so far?”, ${R.checkinEveryDays} days after activation and then every ${R.checkinEveryDays} days, ${R.checkins} in all, each asking for an App Market review. They stop once the site has reviewed, and go on while the campaign is stopped.</li>
-          <li><b>Review request</b> (not activated): one email ${R.reviewDelayDays} days after the gift email.</li>
-          <li>Review asks wait until the site has a Google business and skip sites that already reviewed.</li>
+          <li><b>Review requests:</b> ${R.reviewEmails} emails to every site that got the gift email: ${R.reviewDelayDays} days after activation (or after the gift email), then every ${R.reviewGapDays} days. While stopped, only sites that activated keep getting them.</li>
+          <li>Review requests wait until the site has a Google business. An owner who reviewed gets no more gift or review emails, on any of their sites.</li>
           <li><b>Ending notice:</b> ${R.endingNoticeDays} days before a gift ends, even while stopped.</li>
         </ul>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px">
@@ -4112,7 +4110,7 @@ function giftSites(g) {
   if (!g || g.error) return "";
   const rows = g.sites.filter((s) => s.status === "live" || s.giftEmailAt);
   return card({ id: "g-sites", title: "Sites in the early-user gift", sub: plural(rows.length, "site"), flush: true,
-    info: "<p>Every live site, plus removed ones that got an email. “Leave out” stops all campaign emails to a site (and its review email if still pending). A site whose owner unsubscribed stays out.</p>",
+    info: "<p>Every live site, plus removed ones that got an email. “Leave out” stops all campaign emails to a site (review requests included). A site whose owner unsubscribed stays out.</p>",
     body: table({ rows, noun: "sites", searchPh: "Search site or email…", search: (s) => [s.siteName, s.siteUrl, s.ownerEmail].join(" "), sort: { key: "installedAt", dir: "asc" }, csv: "wix-early-gift.csv", empty: "No site yet.",
       cols: [
         { key: "siteName", label: "Site", v: siteCell, csv: (s) => s.siteName || "" },
@@ -4121,8 +4119,7 @@ function giftSites(g) {
         { key: "plan", label: "Plan", v: (s) => `${wixPlanBadge(s.plan)}${s.giftActive ? ` <span class="bdg pro">Pro gift</span><span class="sub">until ${esc(date(s.giftProUntil))}</span>` : ""}`, csv: (s) => s.plan + (s.giftActive ? " + gift" : "") },
         { key: "stage", label: "Where it is", v: giftStage, csv: (s) => s.stage },
         { key: "giftEmailAt", label: "Gift email", v: (s) => (s.giftEmailAt ? ((s.mail || {}).gift ? mailCell((s.mail || {}).gift, s.giftClaimedAt ? "activated " + date(s.giftClaimedAt) : "not activated") : `${date(s.giftEmailAt)}<span class="sub">${s.giftClaimedAt ? "activated " + esc(date(s.giftClaimedAt)) : "not activated"}</span>`) : dash), csv: (s) => (s.giftEmailAt ? ((s.mail || {}).gift ? (s.mail || {}).gift.state : "sent") : "") },
-        { key: "reviewEmailAt", label: "Review email", v: (s) => (s.reviewEmailAt ? ((s.mail || {}).review ? mailCell((s.mail || {}).review) : date(s.reviewEmailAt)) : s.stage === "review_scheduled" ? `<span class="muted">not sent yet</span>` : dash), csv: (s) => (s.reviewEmailAt ? ((s.mail || {}).review ? (s.mail || {}).review.state : "sent") : "") },
-        { key: "checkinCount", label: "Pro check-ins", v: (s) => { const n = s.checkinCount || 0, m = (s.mail || {})["checkin" + n]; return n ? (m ? mailCell(m, `${n} of ${g.rules.checkins} sent`) : `${n} of ${g.rules.checkins} sent<span class="sub">last ${esc(date(s.lastCheckinAt))}</span>`) : s.giftClaimedAt ? `<span class="muted">none yet</span>` : dash; }, csv: (s) => s.checkinCount || 0 },
+        { key: "reviewCount", label: "Review requests", v: (s) => { const n = s.reviewCount || 0, m = lastReviewMail(s), of = `${n} of ${g.rules.reviewEmails} sent`; return n ? (m ? mailCell(m, of) : `${of}<span class="sub">last ${esc(date(s.lastReviewEmailAt))}</span>`) : s.giftEmailAt ? `<span class="muted">none yet</span>` : dash; }, csv: (s) => s.reviewCount || 0 },
         { key: "review", label: "Their review", sort: (s) => (s.review ? s.review.rating : -1), v: (s) => (s.review ? `${stars(s.review.rating)}<span class="sub">${date(s.review.createdAt)}</span>` : dash), csv: (s) => (s.review ? s.review.rating : "") },
         { key: "act", label: "", sort: false, csv: () => "",
           v: (s) => (s.status !== "live" || s.emailOptOutBy === "owner" ? "" : `<button class="btn sm" data-gleave="${esc(s.instanceId)}" data-v="${s.emailOptOut ? 0 : 1}">${s.emailOptOut ? "Put back" : "Leave out"}</button>`) },
@@ -4159,11 +4156,11 @@ function bindGift(ctx, B, g) {
   if (run) run.onclick = async () => {
     const on = run.dataset.grun === "1";
     if (on && !(await ask({ title: "Start the early-user gift?",
-      body: `${esc(plural(g.counts.queued, "Free site"))} in line get the gift email, at most ${R.perTick} every ${R.tickMinutes} minutes, starting now. Those that activate it get ${R.checkins} check-ins asking for a review, the others one review request ${R.reviewDelayDays} days later. Your own sites are left out first. You can stop it at any time.`,
+      body: `${esc(plural(g.counts.queued, "Free site"))} in line get the gift email, at most ${R.perTick} every ${R.tickMinutes} minutes, starting now. Then ${R.reviewEmails} review requests follow: ${R.reviewDelayDays} days later, then every ${R.reviewGapDays} days. Your own sites are left out first. You can stop it at any time.`,
       confirm: "Start" }))) return;
     const r = await act(run, () => send(B + "/early-gift", "POST", { running: on }), (x) => (on
       ? `Started${x.run ? `: ${plural(x.run.gifts, "gift email")} sent` : ""}${x.ownSitesLeftOut ? ` · ${plural(x.ownSitesLeftOut, "own site")} left out` : ""}${x.run && x.run.error ? ` · error: ${x.run.error}` : ""}`
-      : "Stopped: no new gift or review emails (check-ins and ending notices go on)"));
+      : "Stopped: no new gift emails (activated sites keep getting review requests and ending notices)"));
     if (r) rerender();
   };
   const tb = root.querySelector("[data-gtest]");
@@ -4179,14 +4176,13 @@ function bindGift(ctx, B, g) {
   if (pv) pv.addEventListener("toggle", async () => {
     if (!pv.open || pv.dataset.loaded) return;
     pv.dataset.loaded = "1";
-    const box = pv.querySelector(".gprev"), every = R.checkinEveryDays;
-    const kinds = ["gift", "checkin1", "checkin2", "checkin3", "review", "ending"];
-    const names = ["Gift (day 0)", `Pro check-in 1 (${every} days after activating)`, `Pro check-in 2 (${2 * every} days after)`, `Pro check-in 3 (${3 * every} days after)`,
-      `Review request, not activated (day ${R.reviewDelayDays})`, `Ending notice (${R.endingNoticeDays} days before the end)`];
+    const box = pv.querySelector(".gprev"), day = (n) => R.reviewDelayDays + n * R.reviewGapDays;
+    const kinds = ["gift", "review1", "review2", "review3", "ending"];
+    const names = ["Gift (day 0)", `Review request 1 (day ${day(0)})`, `Review request 2 (day ${day(1)})`, `Review request 3 (day ${day(2)})`, `Ending notice (${R.endingNoticeDays} days before the end)`];
     try {
       const all = await Promise.all(kinds.map((k) => get(B + "/early-gift/preview?kind=" + k, { quiet: true })));
       box.innerHTML = all.map((m, i) => `<div style="margin:0 0 18px"><p class="note" style="margin:0 0 6px"><b>${esc(names[i])}</b> · subject: ${esc(m.subject)}</p>
-        <iframe title="${esc(m.subject)}" sandbox srcdoc="${esc(m.html)}" style="display:block;width:100%;height:470px;border:1px solid var(--line);border-radius:10px;background:#fff"></iframe></div>`).join("")
+        <iframe title="${esc(m.subject)}" sandbox srcdoc="${esc(m.html)}" style="display:block;width:100%;height:640px;border:1px solid var(--line);border-radius:10px;background:#fff"></iframe></div>`).join("")
         + `<p class="note" style="margin:0">Made up for the preview (“Sample Bakery”): its buttons lead nowhere.</p>`;
     } catch (e) { box.innerHTML = empty("Preview unavailable: " + esc(e.message), "alertc"); }
   });
