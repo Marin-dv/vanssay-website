@@ -7,6 +7,7 @@
  *   router-account.html       Router                    <body data-product="router">
  *   instagram-account.html    Instagram Feed            <body data-product="instagram">
  *   maintenance-account.html  Maintenance Mode          <body data-product="maintenance">
+ *   reviews-framer-account.html  Google Reviews 2027 (Framer)  <body data-product="reviews-framer">
  *
  * Identity and billing live on the Accounts service (the reviews backend), so
  * every page signs in against the same API and shares ONE token key. The pages
@@ -114,8 +115,24 @@
       lifetime: { price: "$59", from: ["free"], desc: "Everything in Pro, paid once: all future updates, on every project you own." },
       fine: "One plan covers every Framer project you own. Cancel any time, in two clicks.",
     },
+    // Google Reviews 2027, the second Framer reviews plugin (products/reviews-framer, 2026-12-03).
+    // Same plans as Reviews for Webflow; Starter ↔ Pro changes the live subscription, so the portal does it.
+    "reviews-framer": {
+      name: "Google Reviews 2027", short: "Google Reviews 2027", page: "reviews-framer-account", site: "/google-reviews/framer/", color: "#1a73e8", soft: "#e8f0fe",
+      tagline: "Every Google review, official API",
+      setup: "Bring in your Google reviews and insert widgets with the Google Reviews 2027 plugin in Framer.",
+      upgradeVia: "portal", trialDays: 7,
+      tiers: [
+        { key: "free", name: "Free", feats: ["Every layout and setting", "Shows on your .framer.website address", "1 Google business", "Small “Google reviews by Vanssay” link"] },
+        { key: "starter", name: "Starter", price: { month: "$7.99", year: "$79.90" }, choice: { month: "starter", year: "starterYearly" },
+          feats: ["Shows on your own domain", "1 Google business", "Client sign-in link", "No Vanssay link"] },
+        { key: "pro", name: "Pro", price: { month: "$17.99", year: "$179.90" }, choice: { month: "pro", year: "proYearly" },
+          feats: ["Up to 10 Google businesses", "Several locations in one widget", "Client sign-in link", "Priority support"] },
+      ],
+      fine: "Paid plans start with a 7-day free trial, and yearly plans include 2 months free. Cancel any time in Stripe’s billing portal.",
+    },
   };
-  const KEYS = ["reviews", "geoblock", "router", "instagram", "maintenance"];
+  const KEYS = ["reviews", "geoblock", "router", "instagram", "maintenance", "reviews-framer"];
 
   // ── helpers ────────────────────────────────────────────────────────────────
   const $ = (id) => document.getElementById(id);
