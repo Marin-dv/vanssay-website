@@ -795,7 +795,7 @@ const PRODUCTS = [
   { key: "router",    label: "Router",    route: "router",    base: "/router",    icon: "signpost", c: "--c-router",    cache: true,  activity: ["/admin/sites", "sites"], tiers: ["free", "pro", "ultra"],    platforms: ["framer"], billing: "accounts" },
   { key: "reviews-webflow", label: "Reviews for Webflow", route: "reviews-webflow", base: "/reviews-webflow", icon: "star", c: "--c-rwf", cache: false, activity: null, tiers: ["free", "starter", "pro"], platforms: ["webflow"], billing: "accounts" },
   { key: "reviews-wix", label: "Google Reviews 2027", route: "reviews-wix", base: "/reviews-wix", icon: "star", c: "--c-rwx", cache: false, activity: null, tiers: [], platforms: ["wix"], billing: "wix" },
-  { key: "reviews-framer", label: "Google Reviews 2027 · Framer", route: "reviews-framer", base: "/reviews-framer", icon: "star", c: "--c-rfr", cache: false, activity: null, tiers: ["free", "starter", "pro"], platforms: ["framer"], billing: "accounts" },
+  { key: "reviews-framer", label: "Google Reviews 2027 · Framer", nav: "Reviews 2027", route: "reviews-framer", base: "/reviews-framer", icon: "star", c: "--c-rfr", cache: false, activity: null, tiers: ["free", "starter", "pro"], platforms: ["framer"], billing: "accounts" },
 ];
 const PROD = Object.fromEntries(PRODUCTS.map((p) => [p.key, p]));
 // Products with Vanssay accounts: the Users page, the account drawer and the plan overrides.
@@ -1819,7 +1819,8 @@ function rollup(rows, keyOf, add) {
    platforms (one row each, however many products they carry), so it stays short
    as platforms are added; on one platform it lists that platform's products.
    Users disappears where no product has Vanssay accounts (Wix: sites only). */
-const productItem = (p) => ({ id: p.route, label: p.label, icon: p.icon, c: p.c });
+// `nav`: a shorter sidebar name, when the full one would be cut (the section already says the platform).
+const productItem = (p) => ({ id: p.route, label: p.nav || p.label, icon: p.icon, c: p.c });
 function navGroups() {
   const showUsers = scopedAcct().length > 0;
   const products = SCOPE === "all"
@@ -4007,6 +4008,14 @@ const RFR_TABS = [["overview", "Overview"], ["accounts", "Accounts"], ["widgets"
 const RFR_LISTING = "https://www.framer.com/marketplace/plugins/google-reviews-2027/";
 const RFR_LAYOUTS = { grid: "Grid", slider: "Slider", masonry: "Masonry", marquee: "Marquee", list: "List", ratingcard: "Rating card", badge: "Badge", ratingstrip: "Rating strip", floating: "Floating card", floatingbadge: "Floating badge" };
 const rfrSite = (s) => `<a href="https://${esc(s.host)}" target="_blank" rel="noopener">${esc(s.host)}</a>${s.zone === "custom" ? (s.shown ? ` <span class="bdg good" title="Own domain, shown (paid plan)">own domain</span>` : ` <span class="bdg warn" title="Own domain: the Free plan hides the widget there">hidden by Free</span>`) : ""}`;
+// Plan mix among the accounts that use the plugin (Accounts alone would count every shared account as Free).
+function rfrPlanMix(bill, d, p) {
+  if (!bill) return empty("Billing unavailable.");
+  const pl = bill.plans, users = d ? Math.max(d.owners.accounts, pl.paid) : pl.paid;
+  const rows = [["Free", Math.max(0, users - pl.paid)], ["Starter", pl.starter], ["Pro", pl.pro], ["Gifted", pl.gifted]]
+    .filter(([, n], i) => n || i === 0).map(([label, n]) => ({ label, value: n || 0, c: label === "Free" ? "--c-other" : p.c }));
+  return barList(rows, { keepZero: true }) + `<div class="kv" style="margin-top:8px"><span>Paid of the accounts using it</span><span>${pctOf(pl.paid, users, 1)}</span></div>`;
+}
 const rfrSites = (list) => (list.length ? list.map(rfrSite).join("<br>") : `<span class="muted">not published yet</span>`);
 async function pageReviewsFramer(ctx) {
   const p = PROD["reviews-framer"], tab = ctx.r.tab, B = p.base + "/admin";
@@ -4031,7 +4040,7 @@ async function pageReviewsFramer(ctx) {
       ${!bill ? card({ body: unavailable("Billing", rs[0]), cls: "mb" }) : ""}
       ${!d ? card({ body: unavailable("The Framer backend", rs[1]), cls: "mb" }) : ""}
       <div class="grid g2">
-        ${card({ title: "Plan mix", body: planMix(bill, p) })}
+        ${card({ title: "Plan mix", info: "<p>Vanssay accounts are shared by every plugin, so Free here counts only the accounts that built something with this one.</p>", body: rfrPlanMix(bill, d, p) })}
         ${card({ title: "Layouts in use", body: layouts.length ? barList(layouts, { keepZero: true }) : empty("No widget yet.") })}
         ${d ? card({ title: "Last 30 days", body: minis([[fmt(d.new30d.guests), "new guests"], [fmt(d.new30d.businesses), "businesses added"], [fmt(d.new30d.widgets), "widgets made"], [`${fmt(d.invites.used)} / ${fmt(d.invites.created)}`, "client links used"]]) }) : ""}
         ${d ? card({ title: "Widgets", body: `<div class="kv"><span>Combined feeds (several locations)</span><span>${fmt(d.widgetsBy.combined)}</span></div><div class="kv"><span>Paused</span><span>${fmt(d.widgetsBy.paused)}</span></div><div class="kv"><span>Google connections</span><span>${fmt(d.connections)}</span></div>
