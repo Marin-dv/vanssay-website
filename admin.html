@@ -38,7 +38,7 @@
       --crit:#c22a2a; --crit-mark:#d03b3b; --crit-soft:#fce9e9;
       --pink:#b4235f; --pink-soft:#fde9f1;
       --c-reviews:#2a78d6; --c-instagram:#e87ba4; --c-bouncer:#008300; --c-router:#6250d6; --c-grl:#eda100;
-      --c-rwf:#0f8f8f; --c-rwx:#b04a1f;
+      --c-rwf:#0f8f8f; --c-rwx:#b04a1f; --c-rfr:#a3329e;
       --c-framer:#0a7cff; --c-webflow:#4353ff; --c-wix:#1d1d1f; --c-web:#7a7980;
       --c-vpn:#2a78d6; --c-ink:#2a2930; --c-ctx:#dcdbd6; --c-accent:#2b50ff; --c-other:#a9a8a2;
       --grid:#edece8; --axis:#cdccc6; --band:rgba(22,21,27,.045);
@@ -64,7 +64,7 @@
         --crit:#f27272; --crit-mark:#d03b3b; --crit-soft:rgba(208,59,59,.18);
         --pink:#f28bb5; --pink-soft:rgba(213,81,129,.18);
         --c-reviews:#3987e5; --c-instagram:#d55181; --c-bouncer:#008300; --c-router:#9085e9; --c-grl:#c98500;
-        --c-rwf:#2fb3b3; --c-rwx:#e0703f;
+        --c-rwf:#2fb3b3; --c-rwx:#e0703f; --c-rfr:#d26acd;
         --c-framer:#4da3ff; --c-webflow:#7c86ff; --c-wix:#e9e9ec; --c-web:#8e8d95;
         --c-vpn:#3987e5; --c-ink:#e4e4e8; --c-ctx:#34343a; --c-accent:#5b7cff; --c-other:#5c5c63;
         --grid:#222226; --axis:#3a3a40; --band:rgba(255,255,255,.05);
@@ -85,7 +85,7 @@
       --crit:#f27272; --crit-mark:#d03b3b; --crit-soft:rgba(208,59,59,.18);
       --pink:#f28bb5; --pink-soft:rgba(213,81,129,.18);
       --c-reviews:#3987e5; --c-instagram:#d55181; --c-bouncer:#008300; --c-router:#9085e9; --c-grl:#c98500;
-      --c-rwf:#2fb3b3; --c-rwx:#e0703f;
+      --c-rwf:#2fb3b3; --c-rwx:#e0703f; --c-rfr:#d26acd;
       --c-framer:#4da3ff; --c-webflow:#7c86ff; --c-wix:#e9e9ec; --c-web:#8e8d95;
       --c-vpn:#3987e5; --c-ink:#e4e4e8; --c-ctx:#34343a; --c-accent:#5b7cff; --c-other:#5c5c63;
       --grid:#222226; --axis:#3a3a40; --band:rgba(255,255,255,.05);
@@ -795,6 +795,7 @@ const PRODUCTS = [
   { key: "router",    label: "Router",    route: "router",    base: "/router",    icon: "signpost", c: "--c-router",    cache: true,  activity: ["/admin/sites", "sites"], tiers: ["free", "pro", "ultra"],    platforms: ["framer"], billing: "accounts" },
   { key: "reviews-webflow", label: "Reviews for Webflow", route: "reviews-webflow", base: "/reviews-webflow", icon: "star", c: "--c-rwf", cache: false, activity: null, tiers: ["free", "starter", "pro"], platforms: ["webflow"], billing: "accounts" },
   { key: "reviews-wix", label: "Google Reviews 2027", route: "reviews-wix", base: "/reviews-wix", icon: "star", c: "--c-rwx", cache: false, activity: null, tiers: [], platforms: ["wix"], billing: "wix" },
+  { key: "reviews-framer", label: "Google Reviews 2027 · Framer", route: "reviews-framer", base: "/reviews-framer", icon: "star", c: "--c-rfr", cache: false, activity: null, tiers: ["free", "starter", "pro"], platforms: ["framer"], billing: "accounts" },
 ];
 const PROD = Object.fromEntries(PRODUCTS.map((p) => [p.key, p]));
 // Products with Vanssay accounts: the Users page, the account drawer and the plan overrides.
@@ -2072,8 +2073,9 @@ async function loadAttention(fresh) {
       get("/admin/compliance", o), get("/router/admin/diagnostics", { ...o, ttl: 60000 }), get("/admin/diagnostics", o),
       get("/instagram/admin/outreach", o), get("/instagram/admin/free-on-domain", o), get("/admin/suggestions?limit=200", o),
       get("/admin/expenses", o), get("/instagram/admin/expenses", o), wixOverview(o),
+      get(PROD["reviews-framer"].base + "/admin/overview", o),
     ]);
-    const [comp, rdiag, diag, reach, freeDom, sug, rexp, iexp, wix] = rs.map(val);
+    const [comp, rdiag, diag, reach, freeDom, sug, rexp, iexp, wix, rfr] = rs.map(val);
     const items = [], meta = {};
     if (comp) {
       const today = comp.today;
@@ -2122,6 +2124,13 @@ async function loadAttention(fresh) {
       if (fresh) items.push({ ...W, level: "info", title: `${plural(fresh, "new Wix install")} this week`, detail: `${fmt(wix.installs.live)} live installs in all, ${fmt(wix.plans.paid)} paying.`, href: "#/reviews-wix/sites" });
       meta["reviews-wix"] = wn ? ["warn", wn] : fresh || bought ? ["info", fresh + bought] : null;
     }
+    if (rfr && rfr.sites) {
+      const F = { k: "Framer", prod: "reviews-framer" };
+      const bad = rfr.businessesBy.needsAttention, hidden = rfr.sites.customHidden;
+      if (bad) items.push({ ...F, level: "warning", title: `${plural(bad, "Google connection")} to look at in Google Reviews 2027 (Framer)`, detail: "A sync error, or a Google account that has to sign in again. Widgets keep the last reviews they had.", href: "#/reviews-framer/accounts" });
+      if (hidden) items.push({ ...F, level: "info", title: `${plural(hidden, "own domain")} hiding a free Google Reviews 2027 widget`, detail: "Built and published, but the Free plan only shows on .framer.website addresses: the warmest upgrade conversations.", href: "#/reviews-framer/sites" });
+      meta["reviews-framer"] = bad ? ["warn", bad] : hidden ? ["info", hidden] : null;
+    }
     if (sug) {
       const wk = (sug.recent || []).filter((s) => Date.now() - new Date(s.createdAt) < 7 * 86400000).length;
       if (wk) items.push({ level: "info", title: `${plural(wk, "new plugin idea")} this week`, detail: "From the “Suggest a plugin” form on vanssay.net.", href: "#/suggestions", k: "Growth" });
@@ -2154,7 +2163,7 @@ function paintAttentionMeta() {
   const m = { ...(ATTN.meta || {}) };
   const its = scopedAttention(), urgent = its.filter((x) => x.level !== "info").length;
   m.home = urgent ? [its.some((x) => x.level === "critical") ? "crit" : "warn", urgent] : null;
-  for (const id of ["home", "compliance", "instagram", "reviews-wix", "suggestions", "costs"]) setMeta(id, m[id] ? `<span class="cnt ${m[id][0]}">${esc(m[id][1])}</span>` : "");
+  for (const id of ["home", "compliance", "instagram", "reviews-wix", "reviews-framer", "suggestions", "costs"]) setMeta(id, m[id] ? `<span class="cnt ${m[id][0]}">${esc(m[id][1])}</span>` : "");
   setMeta("system", m.system ? `<span class="sdot ${m.system === "good" ? "" : m.system}" title="${m.system === "good" ? "All good" : "Needs a look"}"></span>` : "");
 }
 function setMeta(id, html) { const el = document.querySelector(`[data-meta="${id}"]`); if (el) el.innerHTML = html || ""; }
@@ -2367,6 +2376,7 @@ async function renderDrawer(id, prefer, keep) {
     geoblock: (dets.geoblock && dets.geoblock.plan !== "free") || bSites.length > 0,
     router: (dets.router && dets.router.plan !== "free") || rSites.length > 0,
     "reviews-webflow": !!dets["reviews-webflow"] && dets["reviews-webflow"].plan !== "free",
+    "reviews-framer": !!dets["reviews-framer"] && dets["reviews-framer"].plan !== "free",
   };
   const allSubs = ACCT_PRODUCTS.flatMap((p) => (dets[p.key] ? dets[p.key].subscriptions : []).map((s) => ({ ...s, product: p })));
   const days = Math.floor((Date.now() - new Date(u.createdAt)) / 86400000);
@@ -2900,6 +2910,7 @@ async function pageHome(ctx) {
     geoblock: (b, d) => d ? [["Protected sites", `${fmt(d.configs.total)} <span class="muted">(${fmt(d.configs.vpnEnabled)} VPN)</span>`], ["Blocked · mo", fmt(d.thisMonth.blocked)], ["Checked · mo", fmt(d.thisMonth.visits)]] : [["Domain data", "unavailable"]],
     router: (b, d) => d ? [["Routed sites", `${fmt(d.configs.enabled)} on <span class="muted">/ ${fmt(d.configs.total)}</span>`], ["Redirects · mo", fmt(d.thisMonth.redirected)], ["Checked · mo", fmt(d.thisMonth.visits)]] : [["Domain data", "unavailable"]],
     "reviews-webflow": (b, d) => d ? [["Businesses", fmt(d.businesses)], ["Reviews synced", fmt(d.reviews)], ["Widgets", fmt(d.widgets)]] : [["Domain data", "unavailable"]],
+    "reviews-framer": (b, d) => d && d.widgetsBy ? [["Businesses", `${fmt(d.businesses)} <span class="muted">· ${fmt(d.reviews)} reviews</span>`], ["Live widgets · 30d", `${fmt(d.widgetsBy.live30d)} <span class="muted">/ ${fmt(d.widgets)}</span>`], ["Published sites", `${fmt(d.sites.total)}${d.sites.customHidden ? ` <span class="muted">· ${fmt(d.sites.customHidden)} hidden by Free</span>` : ""}`]] : [["Domain data", "unavailable"]],
     "reviews-wix": (b, d) => d ? [["Live installs", `${fmt(d.installs.live)} <span class="muted">· +${fmt(d.installs.newThisMonth)} this month</span>`], ["Widget views · 30d", fmt(d.views.last30d)], ["Aria calls · 30d", fmt(d.aria.last30d)]] : [["Domain data", "unavailable"]],
   };
 
@@ -3983,6 +3994,128 @@ async function pageReviewsWebflow(ctx) {
           { key: "plan", label: "Plan", v: (u) => planBadge(u.plan, u.billing, p.key) },
           { key: "platform", label: "Signed up on", v: (u) => platformBadge(u.platform), csv: (u) => platformLabel(u.platform) },
           { key: "createdAt", label: "Joined", v: (u) => `${date(u.createdAt)}<span class="sub">${ago(u.createdAt)}</span>`, csv: (u) => u.createdAt },
+        ] }) })}`);
+  }
+}
+
+/* ── Google Reviews 2027 (Framer) ──────────────────────────────────────────────
+   The Framer plugin (products/reviews-framer, launched 2026-12-03). Accounts and
+   Stripe billing go through Vanssay Accounts (product reviews-framer); the plugin's
+   own backend answers guests, Google connections, businesses, widgets, the Framer
+   projects they were inserted into and the published sites that load them. */
+const RFR_TABS = [["overview", "Overview"], ["accounts", "Accounts"], ["widgets", "Widgets"], ["sites", "Sites"]];
+const RFR_LISTING = "https://www.framer.com/marketplace/plugins/google-reviews-2027/";
+const RFR_LAYOUTS = { grid: "Grid", slider: "Slider", masonry: "Masonry", marquee: "Marquee", list: "List", ratingcard: "Rating card", badge: "Badge", ratingstrip: "Rating strip", floating: "Floating card", floatingbadge: "Floating badge" };
+const rfrSite = (s) => `<a href="https://${esc(s.host)}" target="_blank" rel="noopener">${esc(s.host)}</a>${s.zone === "custom" ? (s.shown ? ` <span class="bdg good" title="Own domain, shown (paid plan)">own domain</span>` : ` <span class="bdg warn" title="Own domain: the Free plan hides the widget there">hidden by Free</span>`) : ""}`;
+const rfrSites = (list) => (list.length ? list.map(rfrSite).join("<br>") : `<span class="muted">not published yet</span>`);
+async function pageReviewsFramer(ctx) {
+  const p = PROD["reviews-framer"], tab = ctx.r.tab, B = p.base + "/admin";
+  const head = () => productHead(p, "The Google Reviews 2027 plugin on the Framer Marketplace: guests and Vanssay accounts, Stripe plans, official Google Business Profile import.", RFR_TABS, tab,
+    `<a class="btn sm" href="${RFR_LISTING}" target="_blank" rel="noopener">${icon("ext")}Listing</a>`);
+  // Accounts users by id: the plugin's backend only knows ids.
+  const usersById = async () => { const d = await acct("/users?pageSize=1000", p.key); return new Map(d.users.map((u) => [u.id, u])); };
+  const ownerCell = (id, kind, users) => { const u = users.get(id); return u ? esc(u.email) : kind === "guest" ? `<span class="muted">Guest, not signed in</span>` : `<span class="muted">${esc(id.slice(0, 8))}…</span>`; };
+
+  if (tab === "overview") {
+    const rs = await Promise.allSettled([acct("/overview", p.key), get(B + "/overview")]);
+    if (!ctx.live()) return;
+    const [bill, dom] = rs.map(val);
+    const d = dom && dom.widgetsBy ? dom : null;
+    const layouts = d ? Object.entries(d.widgetsBy.layouts).sort((a, b) => b[1] - a[1]).map(([k, n]) => ({ label: RFR_LAYOUTS[k] || k, value: n, c: p.c })) : [];
+    paint(ctx, `${head()}
+      ${kpis([...billingKpis(bill, p),
+        d ? { label: "Accounts using it", value: fmt(d.owners.accounts), sub: `${fmt(d.owners.guests)} guests not signed in · ${fmt(d.claimed)} guests signed in later`, href: "#/reviews-framer/accounts" } : null,
+        d ? { label: "Live widgets · 30 days", value: fmt(d.widgetsBy.live30d), sub: `${plural(d.widgets, "widget")} · ${plural(d.projects, "Framer project")}`, href: "#/reviews-framer/widgets" } : null,
+        d ? { label: "Businesses", value: fmt(d.businesses), sub: `${fmt(d.businessesBy.gbp)} Business Profile · ${fmt(d.businessesBy.places)} search · ${plural(d.reviews, "review")}` } : null,
+        d ? { label: "Published sites", value: fmt(d.sites.total), sub: `${fmt(d.sites.framer)} .framer address · ${fmt(d.sites.custom)} own domain${d.sites.customHidden ? ` (${fmt(d.sites.customHidden)} hidden by Free)` : ""}`, href: "#/reviews-framer/sites" } : null])}
+      ${!bill ? card({ body: unavailable("Billing", rs[0]), cls: "mb" }) : ""}
+      ${!d ? card({ body: unavailable("The Framer backend", rs[1]), cls: "mb" }) : ""}
+      <div class="grid g2">
+        ${card({ title: "Plan mix", body: planMix(bill, p) })}
+        ${card({ title: "Layouts in use", body: layouts.length ? barList(layouts, { keepZero: true }) : empty("No widget yet.") })}
+        ${d ? card({ title: "Last 30 days", body: minis([[fmt(d.new30d.guests), "new guests"], [fmt(d.new30d.businesses), "businesses added"], [fmt(d.new30d.widgets), "widgets made"], [`${fmt(d.invites.used)} / ${fmt(d.invites.created)}`, "client links used"]]) }) : ""}
+        ${d ? card({ title: "Widgets", body: `<div class="kv"><span>Combined feeds (several locations)</span><span>${fmt(d.widgetsBy.combined)}</span></div><div class="kv"><span>Paused</span><span>${fmt(d.widgetsBy.paused)}</span></div><div class="kv"><span>Google connections</span><span>${fmt(d.connections)}</span></div>
+          <p class="note" style="margin-top:8px">A widget is live when a published site loaded it in the last 30 days. Framer's editor, canvas and screenshots don't count.</p>` }) : ""}
+      </div>`);
+    return;
+  }
+
+  if (tab === "accounts") {
+    const [users, od] = await Promise.all([usersById(), get(B + "/owners")]);
+    if (!ctx.live()) return;
+    const owners = od.owners;
+    // Paying accounts that haven't built anything yet still belong here.
+    const seen = new Set(owners.map((o) => o.id));
+    const payingIdle = [...users.values()].filter((u) => u.plan && u.plan !== "free" && !seen.has(u.id)).map((u) => ({ id: u.id, kind: "account", googleEmails: [], businesses: [], widgets: 0, live30d: 0, projects: [], sites: [], firstSeen: null, lastActive: null }));
+    const rows = [...owners, ...payingIdle].map((o) => ({ ...o, user: users.get(o.id) || null }));
+    const accts = rows.filter((r) => r.kind === "account");
+    paint(ctx, `${head()}
+      ${kpis([
+        { label: "Accounts", value: fmt(accts.length), sub: "signed in, with something built or a paid plan" },
+        { label: "Guests", value: fmt(rows.length - accts.length), sub: "built something without signing in" },
+        { label: "Paying", value: fmt(accts.filter((r) => r.user && r.user.plan && r.user.plan !== "free").length) },
+        { label: "With a live widget", value: fmt(rows.filter((r) => r.live30d > 0).length), sub: "loaded on a published site in 30 days" },
+      ])}
+      ${card({ flush: true, body: table({ rows, noun: "owners", searchPh: "Search email, Google account, business or site…", search: (r) => [r.user ? r.user.email : "guest", ...r.googleEmails, ...r.businesses.map((b) => b.name), ...r.sites.map((s) => s.host), ...r.projects].join(" "), sort: { key: "lastActive", dir: "desc" }, csv: "reviews-framer-accounts.csv",
+        onRow: (r) => (r.user ? openUser(r.id, p.key) : null), empty: "Nobody has used it yet.",
+        cols: [
+          { key: "email", label: "Account", sort: (r) => (r.user ? r.user.email : "~"), v: (r) => (r.user ? `<strong>${esc(r.user.email)}</strong>` : ownerCell(r.id, r.kind, users)) + (r.googleEmails.length ? `<span class="sub">Google: ${esc(r.googleEmails.join(", "))}</span>` : ""), csv: (r) => (r.user ? r.user.email : r.kind) },
+          { key: "plan", label: "Plan", sort: (r) => (r.user ? ["free", "starter", "pro"].indexOf(r.user.plan) : -1), v: (r) => (r.user ? planBadge(r.user.plan, r.user.billing, p.key) : `<span class="muted">–</span>`), csv: (r) => (r.user ? r.user.plan : "") },
+          { key: "businesses", label: "Businesses", sort: (r) => r.businesses.length, v: (r) => (r.businesses.length ? r.businesses.map((b) => `${esc(b.name)}${b.syncStatus !== "ok" ? ` <span class="bdg warn" title="${esc(b.syncStatus)}">!</span>` : ""}<span class="sub">${b.source === "gbp" ? "Business Profile" : "Search"} · ${fmt(b.reviews)} reviews</span>`).join("") : `<span class="muted">–</span>`), csv: (r) => r.businesses.map((b) => b.name).join("; ") },
+          { key: "widgets", label: "Widgets", r: true, v: (r) => (r.widgets ? `${fmt(r.widgets)}<span class="sub">${fmt(r.live30d)} live</span>` : `<span class="muted">–</span>`) },
+          { key: "sites", label: "Published on", sort: (r) => r.sites.length, v: (r) => rfrSites(r.sites) + (r.projects.length ? `<span class="sub">Framer: ${esc(r.projects.join(", "))}</span>` : ""), csv: (r) => r.sites.map((s) => s.host).join("; ") },
+          { key: "lastActive", label: "Last active", v: (r) => (r.lastActive ? ago(r.lastActive) : `<span class="muted">–</span>`), csv: (r) => r.lastActive || "" },
+          { key: "firstSeen", label: "Started", v: (r) => (r.firstSeen ? date(r.firstSeen) : r.user ? date(r.user.createdAt) : "–"), csv: (r) => r.firstSeen || "" },
+        ] }) })}`);
+    return;
+  }
+
+  if (tab === "widgets" || tab === "sites") {
+    const [users, wd] = await Promise.all([usersById(), get(B + "/widgets")]);
+    if (!ctx.live()) return;
+    const widgets = wd.widgets;
+    if (tab === "widgets") {
+      paint(ctx, `${head()}
+        ${kpis([
+          { label: "Widgets", value: fmt(widgets.length), sub: `${fmt(widgets.filter((w) => w.paused).length)} paused` },
+          { label: "Live · 30 days", value: fmt(widgets.filter((w) => w.lastSeenAt && Date.now() - new Date(w.lastSeenAt) < 30 * 86400000).length), sub: "loaded on a published site" },
+          { label: "Inserted in Framer", value: fmt(widgets.filter((w) => w.projects.length).length), sub: plural(new Set(widgets.flatMap((w) => w.projects)).size, "project") },
+          { label: "Combined feeds", value: fmt(widgets.filter((w) => w.businesses.length > 1).length), sub: "several locations, Pro" },
+        ])}
+        ${card({ flush: true, body: table({ rows: widgets, noun: "widgets", searchPh: "Search widget, owner, business or site…", search: (w) => [w.name, w.id, ownerCell(w.owner, w.ownerKind, users), ...w.businesses, ...w.projects, ...w.sites.map((s) => s.host)].join(" "), sort: { key: "updatedAt", dir: "desc" }, csv: "reviews-framer-widgets.csv",
+          onRow: (w) => (users.get(w.owner) ? openUser(w.owner, p.key) : null), empty: "No widget yet.",
+          cols: [
+            { key: "name", label: "Widget", v: (w) => `<strong>${esc(w.name)}</strong>${w.paused ? ` <span class="bdg">paused</span>` : ""}<span class="sub"><code>${esc(w.id)}</code></span>` },
+            { key: "owner", label: "Owner", v: (w) => ownerCell(w.owner, w.ownerKind, users), csv: (w) => (users.get(w.owner) || {}).email || w.ownerKind },
+            { key: "layout", label: "Layout", v: (w) => esc(RFR_LAYOUTS[w.layout] || w.layout) },
+            { key: "businesses", label: "Businesses", sort: (w) => w.businesses.length, v: (w) => esc(w.businesses.join(", ")) || `<span class="muted">–</span>`, csv: (w) => w.businesses.join("; ") },
+            { key: "projects", label: "Framer project", sort: (w) => w.projects.length, v: (w) => (w.projects.length ? esc(w.projects.join(", ")) : `<span class="muted">not inserted</span>`), csv: (w) => w.projects.join("; ") },
+            { key: "sites", label: "Published on", sort: (w) => w.sites.length, v: (w) => rfrSites(w.sites), csv: (w) => w.sites.map((s) => s.host).join("; ") },
+            { key: "lastSeenAt", label: "Last loaded", v: (w) => (w.lastSeenAt ? ago(w.lastSeenAt) : `<span class="muted">–</span>`), csv: (w) => w.lastSeenAt || "" },
+            { key: "updatedAt", label: "Edited", v: (w) => `${ago(w.updatedAt)}<span class="sub">made ${date(w.createdAt)}</span>`, csv: (w) => w.updatedAt },
+          ] }) })}`);
+      return;
+    }
+    // Sites: one row per published address and widget.
+    const sites = widgets.flatMap((w) => w.sites.map((s) => ({ ...s, widget: w })));
+    const hosts = new Set(sites.map((s) => s.host));
+    const hidden = new Set(sites.filter((s) => s.zone === "custom" && !s.shown).map((s) => s.host));
+    paint(ctx, `${head()}
+      ${kpis([
+        { label: "Published sites", value: fmt(hosts.size), sub: "addresses that loaded a widget" },
+        { label: ".framer addresses", value: fmt(new Set(sites.filter((s) => s.zone === "framer").map((s) => s.host)).size), sub: "shown on every plan" },
+        { label: "Own domains", value: fmt(new Set(sites.filter((s) => s.zone === "custom").map((s) => s.host)).size), sub: "Starter or Pro to show" },
+        { label: "Hidden by Free", value: fmt(hidden.size), sub: "built and published: upgrade leads" },
+      ])}
+      ${card({ flush: true, body: table({ rows: sites, noun: "sites", searchPh: "Search site, widget or owner…", search: (s) => [s.host, s.widget.name, ownerCell(s.widget.owner, s.widget.ownerKind, users)].join(" "), sort: { key: "lastSeenAt", dir: "desc" }, csv: "reviews-framer-sites.csv",
+        onRow: (s) => (users.get(s.widget.owner) ? openUser(s.widget.owner, p.key) : null), empty: "No widget has been published yet.",
+        cols: [
+          { key: "host", label: "Site", v: (s) => rfrSite(s) },
+          { key: "zone", label: "Kind", v: (s) => (s.zone === "framer" ? "Framer address" : "Own domain"), csv: (s) => s.zone },
+          { key: "shown", label: "Shown", v: (s) => (s.shown ? "Yes" : `<span class="bdg warn">No, Free plan</span>`), csv: (s) => (s.shown ? "yes" : "no") },
+          { key: "widget", label: "Widget", sort: (s) => s.widget.name, v: (s) => `${esc(s.widget.name)}<span class="sub">${esc(RFR_LAYOUTS[s.widget.layout] || s.widget.layout)}</span>`, csv: (s) => s.widget.name },
+          { key: "owner", label: "Owner", sort: (s) => s.widget.owner, v: (s) => ownerCell(s.widget.owner, s.widget.ownerKind, users), csv: (s) => (users.get(s.widget.owner) || {}).email || s.widget.ownerKind },
+          { key: "lastSeenAt", label: "Last loaded", v: (s) => ago(s.lastSeenAt), csv: (s) => s.lastSeenAt },
         ] }) })}`);
   }
 }
@@ -5145,6 +5278,7 @@ const PAGES = {
   bouncer: { title: "Bouncer", render: pageBouncer, tabs: GEO_TABS },
   router: { title: "Router", render: pageRouter, tabs: GEO_TABS },
   "reviews-webflow": { title: "Reviews for Webflow", render: pageReviewsWebflow, tabs: RWF_TABS },
+  "reviews-framer": { title: "Google Reviews 2027 · Framer", render: pageReviewsFramer, tabs: RFR_TABS },
   "reviews-wix": { title: "Google Reviews 2027", render: pageWix, tabs: WX_TABS },
   "google-reviews-live": { title: "Google Reviews Live", render: pageComponent },
   website: { title: "Website", render: pageWebsite },
