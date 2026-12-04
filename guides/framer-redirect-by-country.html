@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="guide.css?v=2" />
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Can Framer redirect visitors based on their country?","acceptedAnswer":{"@type":"Answer","text":"Not natively. Framer's redirects are static path rules. Country-based routing needs a plugin like Router, which detects the visitor's country server-side and sends them to the page you choose."}},
+{"@type":"Question","name":"Can Framer redirect visitors based on their country?","acceptedAnswer":{"@type":"Answer","text":"Only with Advanced Hosting or Enterprise, through Framer's Firewall (country and path rules, no VPN detection or language routing). On other plans you need a plugin like Router, which detects the visitor's country server-side and sends them to the page you choose."}},
 {"@type":"Question","name":"Do geo-redirects hurt SEO?","acceptedAnswer":{"@type":"Answer","text":"Forced automatic redirects can. Google recommends letting users and crawlers reach any version and suggesting rather than forcing. A dismissible suggestion banner is the SEO-safe pattern."}},
 {"@type":"Question","name":"Can I redirect by language instead of country?","acceptedAnswer":{"@type":"Answer","text":"Yes. Router can route on browser language as well as country or region, which is often the better signal for choosing a language version."}}]}
 </script>
@@ -54,20 +54,20 @@
 <article>
 <p class="eyebrow">Framer guide</p>
 <h1>How to redirect Framer visitors by country</h1>
-<p class="lead">A French visitor lands on your English homepage. A US visitor lands on your EU pricing. Geo-redirects fix this, but Framer can't do them natively, and the copy-paste JavaScript hacks come with SEO costs. Here's the right way.</p>
+<p class="lead">A French visitor lands on your English homepage. A US visitor lands on your EU pricing. Geo-redirects fix this. Framer only does them on some plans, and the copy-paste JavaScript hacks come with SEO costs. Here's the right way.</p>
 
 <div class="byline">
   <span class="av"><svg width="18" height="18" viewBox="0 0 40 40" aria-hidden="true"><path d="M6,4H15L27,36H18Z" fill="#4b4b52"/><path d="M34,4H25L13,36H22Z" fill="#22c55e"/></svg></span>
   <div>By the <b>Vanssay team</b>. We build Router, the plugin used below, and we've flagged where you can do this without any plugin at all.</div>
 </div>
-<p class="meta">Updated July 2026 · 4 min read</p>
+<p class="meta">Updated December 2026 · 4 min read</p>
 <div class="compat">
   <span><svg class="i-framer" width="12" height="18" viewBox="0 0 24 36" aria-hidden="true"><path fill="#16151b" d="M0 0h24v12H12zM0 12h12l12 12H12v12L0 24z"/></svg>Works on any Framer site</span>
   <span>No code · no DNS changes</span>
 </div>
 
 <h2 id="native">What Framer can and can't do</h2>
-<p>Framer's built-in redirects map one path to another, static rules, the same for every visitor. Localization gives you translated pages, but nothing routes a visitor to the right one based on where they are. For country-, region- or language-based routing you need logic that runs per visitor.</p>
+<p>Framer's standard redirects map one path to another, the same for every visitor. Since October 2026, Framer's Firewall can also block or redirect by country and path. It needs the Advanced Hosting add-on or an Enterprise plan, and it has no VPN detection. If you have it and a plain country redirect is all you need, use it. It does not route by browser language, and Localization alone doesn't send visitors to the right page. On other plans, or for language routing, VPN-aware rules or a suggestion banner, you need a plugin like Router. Router works on every Framer plan. Its free plan redirects by country. Language rules, VPN rules and the banner start with Pro.</p>
 
 <h2 id="hack">The JavaScript hack, and why to skip it</h2>
 <p>The common workaround is custom code: call a free geolocation API, then <code>window.location = …</code>. It works in a demo and degrades in production: the original page flashes before the jump, free geo APIs rate-limit right when traffic spikes, and, worst, <a href="https://developers.google.com/search/docs/specialty/international/locale-adaptive-pages" target="_blank" rel="noopener">forced client-side redirects are exactly what Google's internationalization guidance warns against</a>. Googlebot crawls mostly from US IPs; if every US visit gets bounced, that's what gets crawled, and your other versions suffer.</p>
