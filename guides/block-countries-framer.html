@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>How to Block Countries on a Framer Site (2026 Guide)</title>
-<meta name="description" content="Framer has no built-in geoblocking. Here are the three ways to block visitors by country on a Framer site, a plugin, Cloudflare, or custom code, with an honest look at when each is the right choice." />
+<meta name="description" content="Framer's built-in Firewall only comes with Advanced Hosting. Here is how to block visitors by country on any Framer site (Framer Firewall, a plugin, Cloudflare, or custom code) with an honest look at when each is the right choice." />
 <link rel="canonical" href="https://vanssay.net/guides/block-countries-framer.html" />
 <link rel="icon" href="/favicon-guide.ico" sizes="any" />
 <link rel="icon" type="image/png" href="/favicon-guide-48.png" sizes="48x48" />
@@ -19,10 +19,10 @@
 <link rel="stylesheet" href="guide.css?v=2" />
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Does Framer have built-in country blocking?","acceptedAnswer":{"@type":"Answer","text":"No. Framer has no native geoblocking feature. To block visitors by country you need a marketplace plugin like Bouncer, a CDN-level rule (Cloudflare), or custom code."}},
+{"@type":"Question","name":"Does Framer have built-in country blocking?","acceptedAnswer":{"@type":"Answer","text":"Only on some plans. Since October 2026 Framer's Firewall can block or redirect by country and path, but it comes with the Advanced Hosting add-on or an Enterprise plan and has no VPN detection. On other plans you need a marketplace plugin like Bouncer, a CDN-level rule (Cloudflare), or custom code."}},
 {"@type":"Question","name":"What is the easiest way to block a country in Framer?","acceptedAnswer":{"@type":"Answer","text":"Install the Bouncer plugin, pick the countries to block, choose a block screen, and publish. It takes about two minutes and needs no DNS changes or code."}},
 {"@type":"Question","name":"Can visitors bypass country blocking with a VPN?","acceptedAnswer":{"@type":"Answer","text":"A plain country block reads the visitor's IP, so a VPN can route around it. VPN and proxy detection (a paid feature) catches the common cases."}},
-{"@type":"Question","name":"Will geoblocking hurt my Framer SEO?","acceptedAnswer":{"@type":"Answer","text":"Search engines crawl mostly from US IPs, so as long as you don't block the US your pages keep getting indexed."}}]}
+{"@type":"Question","name":"Will geoblocking hurt my Framer SEO?","acceptedAnswer":{"@type":"Answer","text":"Not with Bouncer: verified Google, Bing and Apple crawlers are always let through, even from a blocked country. With other methods, search engines crawl mostly from US IPs, so avoid blocking the US."}}]}
 </script>
 <link rel="stylesheet" href="/assets/chrome.css?v=1" />
 <script defer src="/assets/chrome.js?v=1"></script>
@@ -55,20 +55,20 @@
 <article>
 <p class="eyebrow">Framer guide</p>
 <h1>How to block countries on a Framer site</h1>
-<p class="lead">Framer has no setting for blocking visitors by country. If you need to keep visitors from certain countries out, for licensing, legal, compliance, or spam reasons, there are three ways to do it. This walks through all three and, honestly, when each one is the right choice.</p>
+<p class="lead">Framer's own Firewall can block countries, but only with the Advanced Hosting add-on or an Enterprise plan. If you need to keep visitors from certain countries out, for licensing, legal, compliance, or spam reasons, and you're on any other plan, there are three ways to do it. This walks through all three and, honestly, when each one is the right choice.</p>
 
 <div class="byline">
   <span class="av"><svg width="18" height="18" viewBox="0 0 40 40" aria-hidden="true"><path d="M6,4H15L27,36H18Z" fill="#4b4b52"/><path d="M34,4H25L13,36H22Z" fill="#22c55e"/></svg></span>
   <div>By the <b>Vanssay team</b>. Full disclosure: we build Bouncer, one of the three options below. We've kept this comparison straight, including the rows and situations where Bouncer is <em>not</em> the tool to reach for.</div>
 </div>
-<p class="meta">Updated July 2026 · 6 min read</p>
+<p class="meta">Updated December 2026 · 6 min read</p>
 <div class="compat">
   <span><svg class="i-framer" width="12" height="18" viewBox="0 0 24 36" aria-hidden="true"><path fill="#16151b" d="M0 0h24v12H12zM0 12h12l12 12H12v12L0 24z"/></svg>Works on any Framer site</span>
   <span><svg class="i-cf" width="24" height="13" viewBox="0 0 44 24" aria-hidden="true"><g fill="#F6821F"><ellipse cx="16" cy="13" rx="9" ry="8"/><ellipse cx="27" cy="11" rx="10" ry="9"/><rect x="11" y="13" width="29" height="9" rx="4.5"/><rect x="32" y="11" width="9" height="11" rx="4.5"/></g><ellipse cx="13" cy="10" rx="4.5" ry="3.5" fill="#FBAD41"/></svg>A simpler alternative to Cloudflare</span>
 </div>
 
-<h2 id="why">Why Framer can't do it on its own</h2>
-<p>Framer handles design, CMS, and hosting, but it exposes no control over visitor access by location. There is no "restrict by country" option in site settings, and its hosting won't let you add server rules. So the block has to come from one of three places: <strong>a plugin that checks each visitor as the page loads</strong>, <strong>a CDN sitting in front of your domain</strong>, or <strong>a script you write and maintain yourself</strong>. Here's how each behaves.</p>
+<h2 id="why">What Framer offers on its own</h2>
+<p>Since October 2026 Framer has a Firewall that blocks or redirects visitors by country and path. It comes with the Advanced Hosting add-on and Enterprise plans, it has no VPN or proxy detection, and it doesn't give you a branded block page. If you're already on Advanced Hosting and a plain country block is all you need, use it. On every other plan there is no "restrict by country" option in site settings, and the hosting won't let you add server rules. So the block has to come from one of three places: <strong>a plugin that checks each visitor as the page loads</strong>, <strong>a CDN sitting in front of your domain</strong>, or <strong>a script you write and maintain yourself</strong>. Here's how each behaves.</p>
 
 <h2 id="plugin">Method 1: a geoblocking plugin</h2>
 <p>A plugin like Bouncer checks the visitor's country on the server as the page loads, then either lets the page render or replaces it with a block screen. Setup is done inside Framer, with no DNS changes. In the plugin you pick the countries to block (or switch to allowlist mode and name the only ones allowed), and choose what a blocked visitor sees.</p>
@@ -121,10 +121,12 @@
 <tr><td>No DNS / nameserver changes</td><td class="yes">Yes</td><td class="no">Move nameservers</td><td class="yes">Yes</td></tr>
 <tr><td>Works with Framer's recommended setup</td><td class="yes">Yes</td><td class="no">No (needs proxy on)</td><td class="yes">Yes</td></tr>
 <tr><td>Set up &amp; managed inside Framer</td><td class="yes">Yes</td><td class="no">Separate dashboard</td><td class="no">Hand-coded</td></tr>
-<tr><td>Hides content server-side</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="no">No (client-side)</td></tr>
+<tr><td>Block decision made server-side</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="no">No (client-side)</td></tr>
+<tr><td>Page never sent to blocked visitors</td><td class="no">No (covered by an overlay)</td><td class="yes">Yes</td><td class="no">No</td></tr>
+<tr><td>Search crawlers always let through</td><td class="yes">Yes (verified)</td><td>With extra rules</td><td>DIY</td></tr>
 <tr><td>Block page matches your site</td><td class="yes">Yes</td><td class="no">Paid only (generic error)</td><td>DIY</td></tr>
 <tr><td>Custom loading + block screens</td><td class="yes">Yes</td><td class="no">No</td><td>DIY</td></tr>
-<tr><td>Per-page / per-section rules</td><td class="yes">Yes</td><td class="no">Domain-wide only</td><td>DIY</td></tr>
+<tr><td>Per-page rules</td><td class="yes">Yes</td><td class="no">Domain-wide only</td><td>DIY</td></tr>
 <tr><td>VPN / proxy detection</td><td class="yes">Yes (Pro)</td><td class="no">Not on free plan</td><td class="no">No</td></tr>
 <tr><td>Unlimited countries on the free plan</td><td class="no">No (3, then Pro)</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
 <tr><td>Also does edge DDoS / firewall</td><td class="no">No</td><td class="yes">Yes</td><td class="no">No</td></tr>
@@ -142,9 +144,9 @@
 </div>
 
 <h2 id="faq">Common questions</h2>
-<details><summary>Does Framer have built-in country blocking?</summary><p>No. There's no geoblocking setting in Framer. You add it with a plugin, a CDN rule, or custom code, the three methods above.</p></details>
+<details><summary>Does Framer have built-in country blocking?</summary><p>Only with Advanced Hosting or Enterprise, through Framer's Firewall (country and path rules, no VPN detection). On other plans you add it with a plugin, a CDN rule, or custom code, the three methods above.</p></details>
 <details><summary>Can visitors get around it with a VPN?</summary><p>A plain country block reads the visitor's IP, so a VPN can route around it. VPN and proxy detection (a paid feature in Bouncer, and a paid add-on in Cloudflare) catches the common cases.</p></details>
-<details><summary>Will blocking countries hurt my SEO?</summary><p>Search engines crawl mostly from US IP addresses, so as long as you don't block the US your pages keep getting indexed. Google's guidance on <a href="https://developers.google.com/search/docs/specialty/international/locale-adaptive-pages" target="_blank" rel="noopener">locale-adaptive pages</a> covers how its crawler behaves.</p></details>
+<details><summary>Will blocking countries hurt my SEO?</summary><p>Not with Bouncer: it verifies Googlebot, Bingbot and Applebot by reverse DNS and always lets them through. With the other methods, remember that search engines crawl mostly from US IP addresses, so as long as you don't block the US your pages keep getting indexed. Google's guidance on <a href="https://developers.google.com/search/docs/specialty/international/locale-adaptive-pages" target="_blank" rel="noopener">locale-adaptive pages</a> covers how its crawler behaves.</p></details>
 <details><summary>Can I block just one page?</summary><p>With a plugin, yes, you choose the whole site or specific pages. A Cloudflare rule applies to the entire domain.</p></details>
 
 <p class="refs">Sources: <a href="https://developers.cloudflare.com/waf/custom-rules/" target="_blank" rel="noopener">Cloudflare WAF custom rules</a> · <a href="https://developers.google.com/search/docs/specialty/international/locale-adaptive-pages" target="_blank" rel="noopener">Google Search Central: locale-adaptive pages</a> · <a href="https://www.framer.com/help/" target="_blank" rel="noopener">Framer custom-domain help</a>.</p>
@@ -153,7 +155,7 @@
 <aside class="rail">
   <div class="toc-t">On this page</div>
   <nav>
-    <a href="#why">Why Framer can't do it</a>
+    <a href="#why">What Framer offers</a>
     <a href="#plugin">Method 1: a plugin</a>
     <a href="#cloudflare">Method 2: Cloudflare</a>
     <a href="#code">Method 3: custom code</a>

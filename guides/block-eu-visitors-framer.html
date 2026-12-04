@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="guide.css?v=2" />
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Can I block all EU visitors from my Framer site?","acceptedAnswer":{"@type":"Answer","text":"Yes. Framer has no built-in option, but the Bouncer plugin lets you add the EU/EEA countries to a block list; visitors from those countries then see a block screen instead of your site."}},
+{"@type":"Question","name":"Can I block all EU visitors from my Framer site?","acceptedAnswer":{"@type":"Answer","text":"Yes. Outside Framer's Advanced Hosting there is no built-in option, but the Bouncer plugin lets you add the EU/EEA countries to a block list; visitors from those countries then see a block screen instead of your site."}},
 {"@type":"Question","name":"Does blocking EU visitors make me GDPR-compliant?","acceptedAnswer":{"@type":"Answer","text":"Not by itself. GDPR applies based on whom you target and whose data you process, not just where traffic comes from. Geoblocking shows you don't offer services to the EU market, which several US publishers rely on, but it isn't a legal guarantee. Ask a lawyer."}},
 {"@type":"Question","name":"Which countries do I need to block for the EU?","acceptedAnswer":{"@type":"Answer","text":"The 27 EU member states, plus Iceland, Liechtenstein and Norway for full EEA coverage. The UK has its own UK GDPR, so many blockers include it too."}}]}
 </script>
@@ -71,7 +71,7 @@
 <p>You block the <strong>27 EU member states</strong>. For the full EEA (where GDPR also applies) add <strong>Iceland, Liechtenstein, and Norway</strong>. The UK is no longer in the EU but has its own near-identical UK GDPR, so most people who geoblock for this reason include the UK as well, call it 31 countries. Switzerland has its own data law (FADP) and is a judgment call.</p>
 
 <h2 id="setup">Setting it up on Framer</h2>
-<p>Framer has no geoblocking setting, so this comes from a plugin. With <a href="block-countries-framer.html">Bouncer</a>:</p>
+<p>Unless you're on Framer's Advanced Hosting (which includes its Firewall), there's no geoblocking setting, so this comes from a plugin. With <a href="block-countries-framer.html">Bouncer</a>:</p>
 <ol class="steps">
 <li><strong>Install Bouncer</strong> from the Framer marketplace.</li>
 <li><strong>Add the EU/EEA countries</strong> (and the UK if you're including it) to the block list. Or flip it around and <a href="restrict-framer-site-to-one-country.html">allowlist only the countries you actually serve</a>, simpler, and nothing slips through.</li>
