@@ -3631,7 +3631,7 @@ async function pageInstagram(ctx) {
             [pctOf(f.paying, fn.opened, 1), "open → paying"],
             [fmt(Math.max(0, f.accounts - f.paying)), "on Free right now"],
             [fmt(f.failed), "previews that failed"]])
-          + `<div style="margin-top:14px">${kv("Opened", fmt(fn.opened))}${kv("Saw a feed", fmt(fn.previewed))}${kv("Saw the paywall", fmt(fn.paywall))}${kv("Opened Stripe", fmt(fn.checkout))}${kv("Signed up", fmt(f.accounts))}${kv("Paying", fmt(f.paying))}</div>`
+          + `<div style="margin-top:14px">${kv("Opened in Framer", fmt(fn.opened))}${f.webOpened != null ? kv("Web app opens, not counted", fmt(f.webOpened)) : ""}${kv("Saw a feed", fmt(fn.previewed))}${kv("Saw the paywall", fmt(fn.paywall))}${kv("Opened Stripe", fmt(fn.checkout))}${kv("Signed up", fmt(f.accounts))}${kv("Paying", fmt(f.paying))}</div>`
           : unavailable("Funnel", rs[2]) })}
       </div>
       ${card({ title: "Plan mix", body: planMix(bill, p) })}`);
