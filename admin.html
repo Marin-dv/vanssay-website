@@ -4828,6 +4828,7 @@ async function pageWebsite(ctx) {
    framer-ranks' own buckets; "category" resolves per plugin, since each sits
    in its own Framer Marketplace category. */
 const RANK_CONTEXTS = [["global-paid", "Global · paid"], ["global-all", "Global · all"], ["category-paid", "Category · paid"], ["category-all", "Category · all"]];
+const RANK_ALWAYS_SHOWN = "reviews-framer";
 function resolveRankContext(wanted, plugin, latest) {
   if (wanted === "global-paid" || wanted === "global-all") return wanted;
   const suffix = wanted === "category-paid" ? "-paid" : "-all";
@@ -4844,7 +4845,8 @@ async function pageRanks(ctx) {
   if (!d.latestDay) {
     paint(ctx, `${pageHead({ title: "Marketplace ranks", sub: "Daily position on the Framer Marketplace, per plugin. Lower is better.", ctl: syncBtn })}${card({ body: empty("No snapshot yet. Fetch today's ranks to start the timeline.", "medal") })}`);
   } else {
-    const prods = PRODUCTS.filter((p) => d.series.some((r) => r.plugin === p.key));
+    // Google Reviews 2027 (Framer) always gets a tile, even before the backend tracks it.
+    const prods = PRODUCTS.filter((p) => p.key === RANK_ALWAYS_SHOWN || d.series.some((r) => r.plugin === p.key));
     const allDays = [...new Set(d.series.map((r) => r.day))].sort();
     const series = prods.map((p) => {
       const ctxName = resolveRankContext(rc, p.key, d.latest);
@@ -4854,7 +4856,7 @@ async function pageRanks(ctx) {
     const tiles = prods.map((p) => {
       const ctxName = resolveRankContext(rc, p.key, d.latest);
       const row = d.latest.find((r) => r.plugin === p.key && r.context === ctxName) || d.latest.find((r) => r.plugin === p.key);
-      if (!row) return null;
+      if (!row) return p.key === RANK_ALWAYS_SHOWN ? { label: p.label, c: p.c, value: "–", sub: "not ranked yet" } : null;
       const hist = d.series.filter((r) => r.plugin === p.key && r.context === row.context).map((r) => r.rank);
       const bestRank = hist.length ? Math.min(...hist) : row.rank;
       const dl = row.delta || 0;
