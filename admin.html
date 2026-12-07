@@ -37,7 +37,7 @@
       --warn:#965800; --warn-mark:#fab219; --warn-soft:#fcf1d8;
       --crit:#c22a2a; --crit-mark:#d03b3b; --crit-soft:#fce9e9;
       --pink:#b4235f; --pink-soft:#fde9f1;
-      --c-reviews:#2a78d6; --c-instagram:#e87ba4; --c-bouncer:#008300; --c-router:#6250d6; --c-grl:#eda100;
+      --c-reviews:#2a78d6; --c-instagram:#e87ba4; --c-bouncer:#008300; --c-router:#6250d6; --c-grl:#eda100; --c-hlc:#0f8f9c;
       --c-rwf:#0f8f8f; --c-rwx:#b04a1f; --c-rfr:#a3329e;
       --c-framer:#0a7cff; --c-webflow:#4353ff; --c-wix:#1d1d1f; --c-web:#7a7980;
       --c-vpn:#2a78d6; --c-ink:#2a2930; --c-ctx:#dcdbd6; --c-accent:#2b50ff; --c-other:#a9a8a2;
@@ -63,7 +63,7 @@
         --warn:#f2b640; --warn-mark:#fab219; --warn-soft:rgba(250,178,25,.14);
         --crit:#f27272; --crit-mark:#d03b3b; --crit-soft:rgba(208,59,59,.18);
         --pink:#f28bb5; --pink-soft:rgba(213,81,129,.18);
-        --c-reviews:#3987e5; --c-instagram:#d55181; --c-bouncer:#008300; --c-router:#9085e9; --c-grl:#c98500;
+        --c-reviews:#3987e5; --c-instagram:#d55181; --c-bouncer:#008300; --c-router:#9085e9; --c-grl:#c98500; --c-hlc:#1b9eab;
         --c-rwf:#2fb3b3; --c-rwx:#e0703f; --c-rfr:#d26acd;
         --c-framer:#4da3ff; --c-webflow:#7c86ff; --c-wix:#e9e9ec; --c-web:#8e8d95;
         --c-vpn:#3987e5; --c-ink:#e4e4e8; --c-ctx:#34343a; --c-accent:#5b7cff; --c-other:#5c5c63;
@@ -84,7 +84,7 @@
       --warn:#f2b640; --warn-mark:#fab219; --warn-soft:rgba(250,178,25,.14);
       --crit:#f27272; --crit-mark:#d03b3b; --crit-soft:rgba(208,59,59,.18);
       --pink:#f28bb5; --pink-soft:rgba(213,81,129,.18);
-      --c-reviews:#3987e5; --c-instagram:#d55181; --c-bouncer:#008300; --c-router:#9085e9; --c-grl:#c98500;
+      --c-reviews:#3987e5; --c-instagram:#d55181; --c-bouncer:#008300; --c-router:#9085e9; --c-grl:#c98500; --c-hlc:#1b9eab;
       --c-rwf:#2fb3b3; --c-rwx:#e0703f; --c-rfr:#d26acd;
       --c-framer:#4da3ff; --c-webflow:#7c86ff; --c-wix:#e9e9ec; --c-web:#8e8d95;
       --c-vpn:#3987e5; --c-ink:#e4e4e8; --c-ctx:#34343a; --c-accent:#5b7cff; --c-other:#5c5c63;
@@ -800,10 +800,15 @@ const PRODUCTS = [
 const PROD = Object.fromEntries(PRODUCTS.map((p) => [p.key, p]));
 // Products with Vanssay accounts: the Users page, the account drawer and the plan overrides.
 const ACCT_PRODUCTS = PRODUCTS.filter((p) => p.billing === "accounts");
-// A marketplace component sold through a Stripe Payment Link: no account, no
-// admin endpoints of its own, so it is not a PRODUCTS row (that list drives the
-// Users and plan-override UI). Its money still lands in /admin/sales byProduct.
-const COMPONENT = { key: "component:google-reviews-live", slug: "google-reviews-live", label: "Google Reviews Live", route: "google-reviews-live", icon: "box", c: "--c-grl", platforms: ["framer"] };
+// Marketplace components sold through a Stripe Payment Link: no account, no
+// admin endpoints of their own, so they are not PRODUCTS rows (that list drives the
+// Users and plan-override UI). Their money still lands in /admin/sales byProduct.
+// `style` ones are purely visual: they get their own "Style components" sidebar section.
+const component = (slug, label, c, style) => ({ key: "component:" + slug, slug, label, route: slug, icon: style ? "layers" : "box", c, style: !!style, platforms: ["framer"] });
+const COMPONENTS = [
+  component("google-reviews-live", "Google Reviews Live", "--c-grl"),
+  component("highlight-carousel", "Highlight Carousel", "--c-hlc", true),
+];
 const WIX_APP_ID = "23b74734-3899-4774-9aa9-d45c29dd64cf";
 
 /* ── Platform scope ───────────────────────────────────────────────────────────
@@ -816,18 +821,18 @@ let SCOPE = PLAT[store.get(SCOPE_KEY)] ? store.get(SCOPE_KEY) : "all";
 const inScope = (p) => SCOPE === "all" || (p.platforms || []).includes(SCOPE);
 const scopedProducts = () => PRODUCTS.filter(inScope);
 const scopedAcct = () => ACCT_PRODUCTS.filter(inScope);
-const componentInScope = () => inScope(COMPONENT);
+const scopedComponents = () => COMPONENTS.filter(inScope);
 const productsOn = (pf) => PRODUCTS.filter((p) => p.platforms.includes(pf));
 // Platforms that have something on them today (empty rows stay out of the picker).
 const livePlatforms = () => PLATFORM_LIST.filter((pl) => productsOn(pl.key).length || (pl.key === "framer"));
-const productOfRoute = (route) => PRODUCTS.find((p) => p.route === route) || (route === COMPONENT.route ? COMPONENT : null);
+const productOfRoute = (route) => PRODUCTS.find((p) => p.route === route) || COMPONENTS.find((c) => c.route === route) || null;
 const scopeLabel = () => (SCOPE === "all" ? "All platforms" : PLAT[SCOPE].label);
 // Stack order for money charts. A byProduct key that is none of these (a
 // product the admin no longer shows) is summed into "Other" so totals add up.
-const SALES_SERIES = PRODUCTS.map((p) => ({ key: p.key, label: p.label, c: p.c })).concat([{ key: COMPONENT.key, label: COMPONENT.label, c: COMPONENT.c }]);
+const SALES_SERIES = PRODUCTS.map((p) => ({ key: p.key, label: p.label, c: p.c })).concat(COMPONENTS.map((x) => ({ key: x.key, label: x.label, c: x.c })));
 // The same money under two names in /admin/sales byProduct: an invoiced component sale
 // carries its invoice's product (the slug), an older one folded in from Stripe "component:<slug>".
-const SALES_ALIASES = { [COMPONENT.key]: [COMPONENT.slug] };
+const SALES_ALIASES = Object.fromEntries(COMPONENTS.map((x) => [x.key, [x.slug]]));
 const salesOf = (row, key) => ((row.byProduct || {})[key] || 0) + sum(SALES_ALIASES[key] || [], (k) => (row.byProduct || {})[k] || 0);
 
 /* ── Small helpers ── */
@@ -1824,8 +1829,9 @@ const productItem = (p) => ({ id: p.route, label: p.nav || p.label, icon: p.icon
 function navGroups() {
   const showUsers = scopedAcct().length > 0;
   const products = SCOPE === "all"
-    ? { title: "Platforms", items: livePlatforms().map((pl) => ({ id: "pf:" + pl.key, label: pl.label, pf: pl, owns: productsOn(pl.key).map((p) => p.route).concat(pl.key === "framer" ? [COMPONENT.route] : []) })) }
-    : { title: PLAT[SCOPE].label, items: scopedProducts().map(productItem).concat(componentInScope() ? [productItem(COMPONENT)] : []) };
+    ? { title: "Platforms", items: livePlatforms().map((pl) => ({ id: "pf:" + pl.key, label: pl.label, pf: pl, owns: productsOn(pl.key).map((p) => p.route).concat(pl.key === "framer" ? COMPONENTS.filter((x) => !x.style).map((x) => x.route) : []) })) }
+    : { title: PLAT[SCOPE].label, items: scopedProducts().concat(scopedComponents().filter((x) => !x.style)).map(productItem) };
+  const style = { title: "Style components", items: scopedComponents().filter((x) => x.style).map(productItem) };
   return [
     { items: [{ id: "home", label: "Home", icon: "home" }].concat(showUsers ? [{ id: "users", label: "Users", icon: "users" }] : []) },
     { title: "Money", items: [
@@ -1835,6 +1841,7 @@ function navGroups() {
       { id: "costs", label: "Costs", icon: "coins" },
     ] },
     products,
+    ...(style.items.length ? [style] : []),
     { title: "Growth", items: [
       { id: "website", label: "Website", icon: "globe" },
       { id: "ranks", label: "Marketplace ranks", icon: "medal" },
@@ -1851,7 +1858,7 @@ function allNavItems() {
   const out = [];
   for (const g of navGroups()) if (g.title !== "Platforms" && !(g.items[0] && g.items[0].c)) g.items.forEach((it) => out.push({ ...it, group: g.title || "" }));
   if (!out.some((x) => x.id === "users")) out.splice(1, 0, { id: "users", label: "Users", icon: "users", group: "" });
-  PRODUCTS.concat([COMPONENT]).forEach((p) => out.push({ ...productItem(p), group: PLAT[p.platforms[0]].label }));
+  PRODUCTS.concat(COMPONENTS).forEach((p) => out.push({ ...productItem(p), group: p.style ? "Style components" : PLAT[p.platforms[0]].label }));
   return out;
 }
 const navItem = (id) => allNavItems().find((it) => it.id === id) || null;
@@ -1987,7 +1994,7 @@ function markNav(page) {
 function paintPicker() {
   const b = $("pf-btn"); if (!b) return;
   const pl = SCOPE === "all" ? null : PLAT[SCOPE];
-  const n = SCOPE === "all" ? PRODUCTS.length + 1 : scopedProducts().length + (componentInScope() ? 1 : 0);
+  const n = SCOPE === "all" ? PRODUCTS.length + COMPONENTS.length : scopedProducts().length + scopedComponents().length;
   b.innerHTML = `${platMark(pl)}<span class="t"><b>${esc(scopeLabel())}</b><span>${SCOPE === "all" ? `${plural(livePlatforms().length, "platform")} · ${plural(n, "product")}` : plural(n, "product")}</span></span>${icon("sort")}`;
 }
 let pickerEl = null;
@@ -1999,7 +2006,7 @@ function openPicker() {
   pickerEl = document.createElement("div");
   pickerEl.className = "pf-menu"; pickerEl.setAttribute("role", "menu"); pickerEl.setAttribute("aria-label", "Platform");
   pickerEl.innerHTML = row("all", null, "Totals across every marketplace") + `<hr>` + livePlatforms().map((pl) => {
-    const ps = productsOn(pl.key).concat(pl.key === "framer" ? [COMPONENT] : []);
+    const ps = productsOn(pl.key).concat(pl.key === "framer" ? COMPONENTS : []);
     return row(pl.key, pl, ps.map((p) => p.label).join(" · ") || "Nothing yet");
   }).join("");
   document.body.append(pickerEl);
@@ -2704,7 +2711,7 @@ function monthPace(s62) {
    (byProduct), so a platform's cash is the sum of its products'. Wix money never
    reaches Stripe: it shows as estimated MRR only. Instagram is one product on
    several platforms; its money cannot be split by platform and counts in each. */
-const scopedSalesKeys = () => scopedProducts().map((p) => p.key).concat(componentInScope() ? [COMPONENT.key] : []);
+const scopedSalesKeys = () => scopedProducts().map((p) => p.key).concat(scopedComponents().map((x) => x.key));
 const scopedCents = (row) => (SCOPE === "all" ? row.cents : sum(scopedSalesKeys(), (k) => salesOf(row, k)));
 const lastMonths = (n) => { const out = [], d = new Date(); for (let i = n - 1; i >= 0; i--) out.push(new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - i, 1)).toISOString().slice(0, 7)); return out; };
 // New sign-ups per month for the scope: Vanssay accounts (by the platform they signed up on) plus Wix installs.
@@ -2862,7 +2869,7 @@ async function pageHome(ctx) {
     const paid = sum(bills, (b) => b.plans.paid);
     // Recurring only: a Lifetime buyer has paid, but is subscribed to nothing.
     const subs = sum(bills, (b) => b.plans.starter + b.plans.pro + b.plans.ultra);
-    const comp = componentInScope() && cmp ? cmp.totals : null;
+    const comp = scopedComponents().length && cmp ? cmp.totals : null;
     const oneTime = sum(bills, (b) => (b.revenue.lifetimeRevenue || 0) + (b.revenue.addOnRevenue || 0)) + (comp ? comp.revenueCents / 100 : 0);
     const oneTimeN = sum(bills, (b) => (b.revenue.lifetimeCount || 0) + (b.revenue.addOnCount || 0)) + (comp ? comp.sales : 0);
     const gifted = sum(bills, (b) => b.plans.gifted || 0);
@@ -2929,7 +2936,7 @@ async function pageHome(ctx) {
     const [rs, ds, cmp, split] = await Promise.all([ovP, domP, cmpP, splitP]);
     const bills = {}, doms = {};
     PRODUCTS.forEach((p, i) => { bills[p.key] = val(rs[i]); doms[p.key] = val(ds[i]); });
-    const c = cmp && (cmp.components || []).find((x) => x.slug === COMPONENT.slug);
+    const dataOf = (x) => cmp && (cmp.components || []).find((y) => y.slug === x.slug);
     // Every platform: one card each, listing its products and what they bring in there.
     // A shared product (Instagram) shows on each platform only what its payers there bring.
     if (all) {
@@ -2942,7 +2949,7 @@ async function pageHome(ctx) {
           return `<a class="pl-r" href="#/${p.route}"${shared ? ` title="Also sold on ${esc(p.platforms.filter((k) => k !== pl.key).map((k) => PLAT[k].label).join(", "))}. ${b && b.split ? "Only what payers who signed up on " + esc(pl.label) + " bring." : "Could not be split by platform: the product's total."}"` : ""}><span class="pc${b && b.plans.paid ? " paid" : ""}" style="--c:var(${p.c})"><i></i>${esc(p.label)}</span>${shared && !(b && b.split) ? `<small class="muted">all platforms</small>` : ""}
             <span class="v">${b ? mrrLabel(b) : "–"}<small>/mo</small></span></a>`;
         });
-        if (pl.key === "framer") lines.push(`<a class="pl-r" href="#/${COMPONENT.route}"><span class="pc" style="--c:var(${COMPONENT.c})"><i></i>${esc(COMPONENT.label)}</span><span class="v">${c && !c.unavailable ? moneyCents(c.revenueCents) : "–"}<small>one-time</small></span></a>`);
+        if (pl.key === "framer") COMPONENTS.forEach((x) => { const c = dataOf(x); lines.push(`<a class="pl-r" href="#/${x.route}"><span class="pc" style="--c:var(${x.c})"><i></i>${esc(x.label)}</span><span class="v">${c && !c.unavailable ? moneyCents(c.revenueCents) : "–"}<small>one-time</small></span></a>`); });
         const paying = sum(ps, (p) => (on(p) ? on(p).plans.paid : 0));
         return card({ cls: "plcard", style: `--c:var(${pl.c})`, title: `<span class="row" style="gap:9px">${platMark(pl)}${esc(pl.label)}</span>`,
           act: `<button type="button" class="btn xs" data-scope="${pl.key}">Open${icon("right")}</button>`,
@@ -2960,12 +2967,12 @@ async function pageHome(ctx) {
         ${b ? kv(b.wix ? "Paying sites" : "Paying", `${fmt(b.plans.paid)} <span class="muted">· ${esc(planBreakdown(b.plans, p.key))}</span>`) : kv("Billing", "unavailable")}
         ${(rows[p.key] || (() => []))(b, b && b.wix ? b.raw : d).map(([k, v]) => kv(k, v)).join("")}</a>`;
     });
-    if (componentInScope()) {
-      const opened = c ? c.sales.length + c.abandoned : 0;
-      cards.push(`<a class="card pcard" href="#/${COMPONENT.route}" style="--c:var(${COMPONENT.c})">
-        <div class="pt"><span class="pi">${icon(COMPONENT.icon)}</span>${esc(COMPONENT.label)}${icon("arrow")}</div>
+    for (const x of scopedComponents()) {
+      const c = dataOf(x), opened = c ? c.sales.length + c.abandoned : 0;
+      cards.push(`<a class="card pcard" href="#/${x.route}" style="--c:var(${x.c})">
+        <div class="pt"><span class="pi">${icon(x.icon)}</span>${esc(x.label)}${icon("arrow")}</div>
         <div class="big">${c && !c.unavailable ? moneyCents(c.revenueCents) : "–"}<small>one-time</small></div>
-        ${c && !c.unavailable ? kv("Sales", fmt(c.sales.length)) + kv("Checkout conversion", pctOf(c.sales.length, opened)) + kv("Landing views", fmt(c.funnel ? c.funnel.landingViews : 0)) : kv("Stripe", c ? esc(c.unavailable) : "unavailable")}</a>`);
+        ${c && !c.unavailable ? kv("Sales", fmt(c.sales.length)) + kv("Checkout conversion", pctOf(c.sales.length, opened)) + (x.style ? kv("Checkouts opened", fmt(opened)) : kv("Landing views", fmt(c.funnel ? c.funnel.landingViews : 0))) : kv("Stripe", c ? esc(c.unavailable) : "unavailable")}</a>`);
     }
     return cards.join("");
   });
@@ -3092,10 +3099,12 @@ async function pageRevenue(ctx) {
   const ok = scopedProducts().filter((p) => bills[p.key]);
   const mrr = sum(ok, (p) => bills[p.key].revenue.mrr);
   const est = ok.some((p) => bills[p.key].estimated && bills[p.key].revenue.mrr > 0);
-  const c = componentInScope() && cmp && (cmp.components || []).find((x) => x.slug === COMPONENT.slug);
   const life = ok.filter((p) => bills[p.key].revenue.lifetimeRevenue).map((p) => ({ label: `${esc(p.label)} Lifetime`, sub: plural(bills[p.key].revenue.lifetimeCount, "licence"), value: bills[p.key].revenue.lifetimeRevenue, display: money(bills[p.key].revenue.lifetimeRevenue), c: p.c }));
   const adds = ok.filter((p) => bills[p.key].revenue.addOnRevenue).map((p) => ({ label: `${esc(p.label)} extra feeds`, sub: plural(bills[p.key].revenue.addOnCount, "slot"), value: bills[p.key].revenue.addOnRevenue, display: money(bills[p.key].revenue.addOnRevenue), c: p.c }));
-  const comps = c && c.revenueCents ? [{ label: esc(COMPONENT.label), sub: plural(c.sales.length, "sale"), value: c.revenueCents / 100, display: moneyCents(c.revenueCents), c: COMPONENT.c, href: "#/" + COMPONENT.route }] : [];
+  const comps = scopedComponents().flatMap((x) => {
+    const c = cmp && (cmp.components || []).find((y) => y.slug === x.slug);
+    return c && c.revenueCents ? [{ label: esc(x.label), sub: plural(c.sales.length, "sale"), value: c.revenueCents / 100, display: moneyCents(c.revenueCents), c: x.c, href: "#/" + x.route }] : [];
+  });
   const oneTimeRows = [...life, ...adds, ...comps].sort((x, y) => y.value - x.value);
   const oneTime = sum(oneTimeRows, (r) => r.value);
   const ss = salesSeries(d);
@@ -4732,19 +4741,20 @@ async function renderSite(id) {
   };
 }
 
-/* ── Google Reviews Live (component) ───────────────────────────────────────────
+/* ── Marketplace components ───────────────────────────────────────────
    A component is a file, not a service: paid for once through a Stripe Payment
    Link, downloaded, and never seen by our backend again. Stripe is the whole
    record from "checkout opened" onward. The listing's Buy button is Framer's,
    so a click on it is invisible to us; the only signals upstream of Stripe are
-   page views on vanssay.net, from the same counters as the Website page. */
+   page views on vanssay.net, from the same counters as the Website page. A style
+   component has no page of ours at all: it is sold from its listing. */
 async function pageComponent(ctx) {
-  const p = COMPONENT;
+  const p = COMPONENTS.find((x) => x.route === ctx.r.page);
   const d = await get("/admin/components");
   if (!ctx.live()) return;
   const c = (d.components || []).find((x) => x.slug === p.slug);
-  const head = pageHead({ title: p.label, sub: "A Framer component sold once through a Stripe Payment Link: no account, no subscription.", icon: p.icon, c: p.c,
-    ctl: c && c.page ? `<a class="btn sm" href="${esc(c.page)}" target="_blank" rel="noopener">${icon("ext")}Open the page</a>` : "" });
+  const head = pageHead({ title: p.label, sub: `A Framer ${p.style ? "style " : ""}component sold once through a Stripe Payment Link: no account, no subscription.`, icon: p.icon, c: p.c,
+    ctl: c && c.page ? `<a class="btn sm" href="${esc(c.page)}" target="_blank" rel="noopener">${icon("ext")}Open the ${p.style ? "listing" : "page"}</a>` : "" });
   if (!c) { paint(ctx, head + card({ body: empty("This component is not configured on the backend.", "box") })); return; }
   if (c.unavailable) { paint(ctx, head + card({ body: empty(esc(c.unavailable), "alertc") })); return; }
   const opened = c.sales.length + c.abandoned;
@@ -4755,22 +4765,22 @@ async function pageComponent(ctx) {
       { label: "Revenue", value: moneyCents(c.revenueCents), hero: true, sub: `${plural(c.sales.length, "sale")} · ${moneyCents(c.priceCents)} each` },
       { label: "Checkouts opened", value: fmt(opened), sub: `${fmt(c.abandoned)} left without paying` },
       { label: "Checkout conversion", value: pctOf(c.sales.length, opened), sub: "paid ÷ opened, the only funnel a link leaves" },
-      { label: "Landing page views", value: fmt(f.landingViews), sub: esc(c.landingPath || "") },
+      p.style ? { label: "Thanks page views", value: fmt(f.thanksViews), sub: esc(c.thanksPath || "") }
+        : { label: "Landing page views", value: fmt(f.landingViews), sub: esc(c.landingPath || "") },
     ])}
     <div class="grid g21 mb">
       ${card({ title: "Sales per month", body: chart({ keys: months.map((m) => m.month), gran: "month", height: 230, integer: true,
         series: [{ id: "s", label: "Sales", c: p.c, values: months.map((m) => m.sales) }], extra: (i) => [["Revenue", moneyCents(months[i].cents)]], empty: "No sales yet." }) })}
-      ${card({ title: "Signals before Stripe", info: "<p>The Buy button on the page is Framer's own, so a click on it is invisible to us. Page views and the setup-guide click come from the same beacon as the Website page (assets/track.js), counted over the page's lifetime.</p>",
+      ${card({ title: p.style ? "Checkout" : "Signals before Stripe", info: p.style ? "<p>Sold straight from its Marketplace listing, so the first thing we can see is the Stripe checkout. The thanks page is counted by the same beacon as the Website page.</p>" : "<p>The Buy button on the page is Framer's own, so a click on it is invisible to us. Page views and the setup-guide click come from the same beacon as the Website page (assets/track.js), counted over the page's lifetime.</p>",
         body: barList([
-          { label: "Read the landing page", value: f.landingViews },
-          { label: "Clicked the setup guide", sub: "wanted more before buying", value: f.guideClicks },
+          ...(p.style ? [] : [{ label: "Read the landing page", value: f.landingViews }, { label: "Clicked the setup guide", sub: "wanted more before buying", value: f.guideClicks }]),
           { label: "Opened a checkout", value: opened },
           { label: "Paid", value: c.sales.length },
           { label: "Reached the thanks page", sub: `vs ${fmt(c.sales.length)} paid in Stripe`, value: f.thanksViews },
         ], { c: p.c, max: Math.max(1, f.landingViews, opened), share: false, keepZero: true }) })}
     </div>
     ${card({ title: "Sales", flush: true, info: "<p>Read live from Stripe on every load: nothing about a component sale is stored here, so this cannot drift from the dashboard. <b>Paid</b> is what the session charged, not the list price. A refund is not deducted: Stripe still reports the session as paid.</p>",
-      body: table({ rows: c.sales, noun: "sales", sort: { key: "createdAt", dir: "desc" }, csv: "google-reviews-live-sales.csv", empty: "No sales yet.",
+      body: table({ rows: c.sales, noun: "sales", sort: { key: "createdAt", dir: "desc" }, csv: p.slug + "-sales.csv", empty: "No sales yet.",
         cols: [
           { key: "email", label: "Buyer", v: (x) => (x.email ? `<strong>${esc(x.email)}</strong>` : `<span class="muted">no email</span>`) },
           { key: "country", label: "Country", v: (x) => country(x.country) },
@@ -5301,7 +5311,7 @@ const PAGES = {
   "reviews-webflow": { title: "Reviews for Webflow", render: pageReviewsWebflow, tabs: RWF_TABS },
   "reviews-framer": { title: "Google Reviews 2027 · Framer", render: pageReviewsFramer, tabs: RFR_TABS },
   "reviews-wix": { title: "Google Reviews 2027", render: pageWix, tabs: WX_TABS },
-  "google-reviews-live": { title: "Google Reviews Live", render: pageComponent },
+  ...Object.fromEntries(COMPONENTS.map((x) => [x.route, { title: x.label, render: pageComponent }])),
   website: { title: "Website", render: pageWebsite },
   ranks: { title: "Marketplace ranks", render: pageRanks },
   suggestions: { title: "Suggestions", render: pageSuggestions },
