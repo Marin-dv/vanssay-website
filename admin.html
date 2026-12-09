@@ -4751,7 +4751,7 @@ async function pageComponent(ctx) {
   const [d, rk] = await Promise.all([get("/admin/components"), get("/admin/plugin-ranks?days=30").catch(() => null)]);
   if (!ctx.live()) return;
   const c = (d.components || []).find((x) => x.slug === p.slug);
-  const rankRow = rk && rk.latest ? rk.latest.find((r) => r.plugin === p.key && r.context === "global-paid") || rk.latest.find((r) => r.plugin === p.key && r.context === "global-all") : null;
+  const rankRow = rk && rk.latest ? rk.latest.find((r) => r.plugin === p.key && r.context === "global-all") || rk.latest.find((r) => r.plugin === p.key && r.context === "global-paid") : null;
   const rankTileHere = rankRow ? { ...rankTile(p, rankRow, rk.series), label: "Marketplace rank" } : null;
   const head = pageHead({ title: p.label, sub: `A Framer ${p.style ? "style " : ""}component sold once through a Stripe Payment Link: no account, no subscription.`, icon: p.icon, c: p.c,
     ctl: c && c.page ? `<a class="btn sm" href="${esc(c.page)}" target="_blank" rel="noopener">${icon("ext")}Open the ${p.style ? "listing" : "page"}</a>` : "" });
@@ -4838,7 +4838,7 @@ async function pageWebsite(ctx) {
    better, so the axis is inverted: rank 1 sits at the top. Contexts are
    framer-ranks' own buckets; "category" resolves per plugin, since each sits
    in its own Framer Marketplace category. */
-const RANK_CONTEXTS = [["global-paid", "Global · paid"], ["global-all", "Global · all"], ["category-paid", "Category · paid"], ["category-all", "Category · all"]];
+const RANK_CONTEXTS = [["global-all", "Global · all"], ["global-paid", "Global · paid"], ["category-paid", "Category · paid"], ["category-all", "Category · all"]];
 const RANK_ALWAYS_SHOWN = "reviews-framer";
 function resolveRankContext(wanted, plugin, latest) {
   if (wanted === "global-paid" || wanted === "global-all") return wanted;
@@ -4857,8 +4857,8 @@ function rankTile(p, row, series) {
 async function pageRanks(ctx) {
   const q = ctx.r.q;
   const days = ["30", "90", "365"].includes(q.get("days")) ? q.get("days") : "90";
-  const rc = RANK_CONTEXTS.some(([k]) => k === q.get("ctx")) ? q.get("ctx") : "global-paid";
-  const cc = RANK_CONTEXTS.some(([k]) => k === q.get("cctx")) ? q.get("cctx") : "global-paid";
+  const rc = RANK_CONTEXTS.some(([k]) => k === q.get("ctx")) ? q.get("ctx") : "global-all";
+  const cc = RANK_CONTEXTS.some(([k]) => k === q.get("cctx")) ? q.get("cctx") : "global-all";
   const d = await get("/admin/plugin-ranks?days=" + days);
   if (!ctx.live()) return;
   const syncBtn = `<button class="btn sm" id="ranks-sync">${icon("refresh")}Fetch today's ranks</button>`;
@@ -4896,8 +4896,8 @@ async function pageRanks(ctx) {
       ${card({ title: "Components: rank over time", act: seg("cctx", RANK_CONTEXTS, cc),
         info: "<p>Components are ranked in their own list, separate from plugins. “Category” is the component's own category (Highlight Carousel: Carousels · Live Reviews Google: Cards).</p><p>A listing that switches from free to paid is re-ranked, so a jump on that day is expected. “Paid” compares it only with paid components.</p>",
         body: comp.series.length ? lineChart(comp) : empty("No component ranks yet. Use “Fetch today's ranks” to start the timeline.", "medal") })}`);
-    onSeg(ctx.view, "cctx", (v) => { setQuery({ cctx: v === "global-paid" ? null : v }); rerender(); });
-    onSeg(ctx.view, "ctx", (v) => { setQuery({ ctx: v === "global-paid" ? null : v }); rerender(); });
+    onSeg(ctx.view, "cctx", (v) => { setQuery({ cctx: v === "global-all" ? null : v }); rerender(); });
+    onSeg(ctx.view, "ctx", (v) => { setQuery({ ctx: v === "global-all" ? null : v }); rerender(); });
   }
   onSeg(ctx.view, "days", (v) => { setQuery({ days: v === "90" ? null : v }); rerender(); });
   $("ranks-sync").onclick = (e) => act(e.currentTarget, async () => {
