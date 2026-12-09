@@ -803,7 +803,7 @@ const ACCT_PRODUCTS = PRODUCTS.filter((p) => p.billing === "accounts");
 // Marketplace components sold through a Stripe Payment Link: no account, no
 // admin endpoints of their own, so they are not PRODUCTS rows (that list drives the
 // Users and plan-override UI). Their money still lands in /admin/sales byProduct.
-// `style` ones are purely visual: they get their own "Style components" sidebar section.
+// `style` ones are purely visual (no landing page of ours: the component page shows the checkout and thanks page instead).
 const component = (slug, label, c, style) => ({ key: "component:" + slug, slug, label, route: slug, icon: style ? "layers" : "box", c, style: !!style, platforms: ["framer"] });
 const COMPONENTS = [
   component("google-reviews-live", "Google Reviews Live", "--c-grl"),
@@ -1829,9 +1829,8 @@ const productItem = (p) => ({ id: p.route, label: p.nav || p.label, icon: p.icon
 function navGroups() {
   const showUsers = scopedAcct().length > 0;
   const products = SCOPE === "all"
-    ? { title: "Platforms", items: livePlatforms().map((pl) => ({ id: "pf:" + pl.key, label: pl.label, pf: pl, owns: productsOn(pl.key).map((p) => p.route).concat(pl.key === "framer" ? COMPONENTS.filter((x) => !x.style).map((x) => x.route) : []) })) }
-    : { title: PLAT[SCOPE].label, items: scopedProducts().concat(scopedComponents().filter((x) => !x.style)).map(productItem) };
-  const style = { title: "Style components", items: scopedComponents().filter((x) => x.style).map(productItem) };
+    ? { title: "Platforms", items: livePlatforms().map((pl) => ({ id: "pf:" + pl.key, label: pl.label, pf: pl, owns: productsOn(pl.key).map((p) => p.route).concat(pl.key === "framer" ? COMPONENTS.map((x) => x.route) : []) })) }
+    : { title: PLAT[SCOPE].label, items: scopedProducts().concat(scopedComponents()).map(productItem) };
   return [
     { items: [{ id: "home", label: "Home", icon: "home" }].concat(showUsers ? [{ id: "users", label: "Users", icon: "users" }] : []) },
     { title: "Money", items: [
@@ -1841,7 +1840,6 @@ function navGroups() {
       { id: "costs", label: "Costs", icon: "coins" },
     ] },
     products,
-    ...(style.items.length ? [style] : []),
     { title: "Growth", items: [
       { id: "website", label: "Website", icon: "globe" },
       { id: "ranks", label: "Marketplace ranks", icon: "medal" },
@@ -1858,7 +1856,7 @@ function allNavItems() {
   const out = [];
   for (const g of navGroups()) if (g.title !== "Platforms" && !(g.items[0] && g.items[0].c)) g.items.forEach((it) => out.push({ ...it, group: g.title || "" }));
   if (!out.some((x) => x.id === "users")) out.splice(1, 0, { id: "users", label: "Users", icon: "users", group: "" });
-  PRODUCTS.concat(COMPONENTS).forEach((p) => out.push({ ...productItem(p), group: p.style ? "Style components" : PLAT[p.platforms[0]].label }));
+  PRODUCTS.concat(COMPONENTS).forEach((p) => out.push({ ...productItem(p), group: PLAT[p.platforms[0]].label }));
   return out;
 }
 const navItem = (id) => allNavItems().find((it) => it.id === id) || null;
@@ -4750,9 +4748,11 @@ async function renderSite(id) {
    component has no page of ours at all: it is sold from its listing. */
 async function pageComponent(ctx) {
   const p = COMPONENTS.find((x) => x.route === ctx.r.page);
-  const d = await get("/admin/components");
+  const [d, rk] = await Promise.all([get("/admin/components"), get("/admin/plugin-ranks?days=30").catch(() => null)]);
   if (!ctx.live()) return;
   const c = (d.components || []).find((x) => x.slug === p.slug);
+  const rankRow = rk && rk.latest ? rk.latest.find((r) => r.plugin === p.key && r.context === "global-paid") || rk.latest.find((r) => r.plugin === p.key && r.context === "global-all") : null;
+  const rankTileHere = rankRow ? { ...rankTile(p, rankRow, rk.series), label: "Marketplace rank" } : null;
   const head = pageHead({ title: p.label, sub: `A Framer ${p.style ? "style " : ""}component sold once through a Stripe Payment Link: no account, no subscription.`, icon: p.icon, c: p.c,
     ctl: c && c.page ? `<a class="btn sm" href="${esc(c.page)}" target="_blank" rel="noopener">${icon("ext")}Open the ${p.style ? "listing" : "page"}</a>` : "" });
   if (!c) { paint(ctx, head + card({ body: empty("This component is not configured on the backend.", "box") })); return; }
@@ -4762,6 +4762,7 @@ async function pageComponent(ctx) {
   const months = c.byMonth || [];
   paint(ctx, `${head}
     ${kpis([
+      rankTileHere,
       { label: "Revenue", value: moneyCents(c.revenueCents), hero: true, sub: `${plural(c.sales.length, "sale")} · ${moneyCents(c.priceCents)} each` },
       { label: "Checkouts opened", value: fmt(opened), sub: `${fmt(c.abandoned)} left without paying` },
       { label: "Checkout conversion", value: pctOf(c.sales.length, opened), sub: "paid ÷ opened, the only funnel a link leaves" },
@@ -4845,40 +4846,57 @@ function resolveRankContext(wanted, plugin, latest) {
   const own = latest.find((r) => r.plugin === plugin && r.context !== "global-paid" && r.context !== "global-all" && r.context.endsWith(suffix));
   return own ? own.context : wanted.replace("category", "global");
 }
+// One rank tile: position now, change, best, and a sparkline of the same context.
+function rankTile(p, row, series) {
+  const hist = series.filter((r) => r.plugin === p.key && r.context === row.context).map((r) => r.rank);
+  const bestRank = hist.length ? Math.min(...hist) : row.rank;
+  const dl = row.delta || 0;
+  const chip = dl === 0 ? `<span class="delta flat">same</span>` : `<span class="delta ${dl < 0 ? "good" : "bad"}">${icon(dl < 0 ? "up" : "dn")}${Math.abs(dl)}</span>`;
+  return { label: p.label, c: p.c, value: "#" + fmt(row.rank), delta: chip, sub: `${esc(row.context)} · best #${fmt(bestRank)}`, spark: spark(hist.map((r) => -r).map((r, i, a) => r - Math.min(...a) + 1), { c: p.c }) };
+}
 async function pageRanks(ctx) {
   const q = ctx.r.q;
   const days = ["30", "90", "365"].includes(q.get("days")) ? q.get("days") : "90";
   const rc = RANK_CONTEXTS.some(([k]) => k === q.get("ctx")) ? q.get("ctx") : "global-paid";
+  const cc = RANK_CONTEXTS.some(([k]) => k === q.get("cctx")) ? q.get("cctx") : "global-paid";
   const d = await get("/admin/plugin-ranks?days=" + days);
   if (!ctx.live()) return;
   const syncBtn = `<button class="btn sm" id="ranks-sync">${icon("refresh")}Fetch today's ranks</button>`;
   if (!d.latestDay) {
     paint(ctx, `${pageHead({ title: "Marketplace ranks", sub: "Daily position on the Framer Marketplace, per plugin. Lower is better.", ctl: syncBtn })}${card({ body: empty("No snapshot yet. Fetch today's ranks to start the timeline.", "medal") })}`);
   } else {
-    // Google Reviews 2027 (Framer) always gets a tile, even before the backend tracks it.
-    const prods = PRODUCTS.filter((p) => p.key === RANK_ALWAYS_SHOWN || d.series.some((r) => r.plugin === p.key));
     const allDays = [...new Set(d.series.map((r) => r.day))].sort();
-    const series = prods.map((p) => {
-      const ctxName = resolveRankContext(rc, p.key, d.latest);
-      const m = new Map(d.series.filter((r) => r.plugin === p.key && r.context === ctxName).map((r) => [r.day, r.rank]));
-      return { id: p.key, label: p.label, c: p.c, type: "line", values: allDays.map((k) => (m.has(k) ? m.get(k) : null)), ctxName };
-    }).filter((s) => s.values.some((v) => v != null));
-    const tiles = prods.map((p) => {
-      const ctxName = resolveRankContext(rc, p.key, d.latest);
-      const row = d.latest.find((r) => r.plugin === p.key && r.context === ctxName) || d.latest.find((r) => r.plugin === p.key);
-      if (!row) return p.key === RANK_ALWAYS_SHOWN ? { label: p.label, c: p.c, value: "–", sub: "not ranked yet" } : null;
-      const hist = d.series.filter((r) => r.plugin === p.key && r.context === row.context).map((r) => r.rank);
-      const bestRank = hist.length ? Math.min(...hist) : row.rank;
-      const dl = row.delta || 0;
-      const chip = dl === 0 ? `<span class="delta flat">same</span>` : `<span class="delta ${dl < 0 ? "good" : "bad"}">${icon(dl < 0 ? "up" : "dn")}${Math.abs(dl)}</span>`;
-      return { label: p.label, c: p.c, value: "#" + fmt(row.rank), delta: chip, sub: `${esc(row.context)} · best #${fmt(bestRank)}`, spark: spark(hist.map((r) => -r).map((r, i, a) => r - Math.min(...a) + 1), { c: p.c }) };
-    });
-    paint(ctx, `${pageHead({ title: "Marketplace ranks", sub: "Daily position on the Framer Marketplace, per plugin. Lower is better. As of " + dueDate(d.latestDay) + ".",
+    // Tiles and timeline for a set of items (plugins, or components) in one context.
+    const rankView = (items, want, always) => {
+      const series = items.map((p) => {
+        const ctxName = resolveRankContext(want, p.key, d.latest);
+        const m = new Map(d.series.filter((r) => r.plugin === p.key && r.context === ctxName).map((r) => [r.day, r.rank]));
+        return { id: p.key.replace(/\W/g, "-"), label: p.label, c: p.c, type: "line", values: allDays.map((k) => (m.has(k) ? m.get(k) : null)), ctxName };
+      }).filter((x) => x.values.some((v) => v != null));
+      const tiles = items.map((p) => {
+        const ctxName = resolveRankContext(want, p.key, d.latest);
+        const row = d.latest.find((r) => r.plugin === p.key && r.context === ctxName) || d.latest.find((r) => r.plugin === p.key);
+        if (!row) return p.key === always ? { label: p.label, c: p.c, value: "–", sub: "not ranked yet" } : null;
+        return rankTile(p, row, d.series);
+      });
+      return { series, tiles };
+    };
+    // Google Reviews 2027 (Framer) always gets a tile, even before the backend tracks it.
+    const plug = rankView(PRODUCTS.filter((p) => p.key === RANK_ALWAYS_SHOWN || d.series.some((r) => r.plugin === p.key)), rc, RANK_ALWAYS_SHOWN);
+    const comp = rankView(COMPONENTS.filter((x) => d.series.some((r) => r.plugin === x.key)), cc, null);
+    const lineChart = (v) => chart({ keys: allDays, gran: "day", height: 300, invert: true, series: v.series, endLabels: true, endText: (x, val) => `${x.label} #${val}`, zero: "No snapshot", empty: "No ranking data in this window." });
+    paint(ctx, `${pageHead({ title: "Marketplace ranks", sub: "Daily position on the Framer Marketplace, per plugin and component. Lower is better. As of " + dueDate(d.latestDay) + ".",
         ctl: seg("days", [["30", "30 days"], ["90", "90 days"], ["365", "12 months"]], days) + syncBtn })}
-      ${kpis(tiles)}
-      ${card({ title: "Rank over time", act: seg("ctx", RANK_CONTEXTS, rc),
+      ${kpis(plug.tiles)}
+      ${card({ title: "Plugins: rank over time", act: seg("ctx", RANK_CONTEXTS, rc),
         info: "<p>“Category” is each plugin's own Framer Marketplace category (Reviews and Instagram: Integrations · Bouncer: Utilities · Router: Localization), so it is not the same category across plugins.</p><p>Source: framer-ranks.com, an independent, undocumented ranking site. A failed fetch skips that day; the line breaks there instead of inventing it.</p>",
-        body: chart({ keys: allDays, gran: "day", height: 300, invert: true, series, endLabels: true, endText: (x, v) => `${x.label} #${v}`, zero: "No snapshot", empty: "No ranking data in this window." }) })}`);
+        body: lineChart(plug) })}
+      ${sec("Components", { sub: "sold through Payment Links, ranked among every Marketplace component" })}
+      ${comp.series.length ? kpis(comp.tiles) : ""}
+      ${card({ title: "Components: rank over time", act: seg("cctx", RANK_CONTEXTS, cc),
+        info: "<p>Components are ranked in their own list, separate from plugins. “Category” is the component's own category (Highlight Carousel: Carousels · Live Reviews Google: Cards).</p><p>A listing that switches from free to paid is re-ranked, so a jump on that day is expected. “Paid” compares it only with paid components.</p>",
+        body: comp.series.length ? lineChart(comp) : empty("No component ranks yet. Use “Fetch today's ranks” to start the timeline.", "medal") })}`);
+    onSeg(ctx.view, "cctx", (v) => { setQuery({ cctx: v === "global-paid" ? null : v }); rerender(); });
     onSeg(ctx.view, "ctx", (v) => { setQuery({ ctx: v === "global-paid" ? null : v }); rerender(); });
   }
   onSeg(ctx.view, "days", (v) => { setQuery({ days: v === "90" ? null : v }); rerender(); });
