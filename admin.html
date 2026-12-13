@@ -2809,7 +2809,8 @@ function buildSplit(users, invoices, subsList) {
 // A product's bill on one platform. Not shared, no split, or "all": the bill itself.
 function billOn(p, bill, pf, split) {
   const sp = split && bill && split.products[p.key];
-  if (!sp || !pf || pf === "all") return bill;
+  // A product that isn't sold on this platform (Instagram on Wix) has nothing to split.
+  if (!sp || !pf || pf === "all" || !p.platforms.includes(pf)) return bill;
   const avgLife = bill.revenue.lifetimeCount ? bill.revenue.lifetimeRevenue / bill.revenue.lifetimeCount : 0;
   // What traces to platform k. Free = that platform's accounts not paying for the product.
   const part = (k) => {
