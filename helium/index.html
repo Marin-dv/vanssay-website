@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Helium: Framer Videos on a Fast CDN | Vanssay</title>
+<meta name="description" content="Helium is a Framer plugin that moves your videos to a fast CDN, makes lighter files for desktop and phones, and keeps Framer's own Video layer in place." />
+<!-- Until Helium is on the Framer Marketplace. Then: index it, add it to sitemap.xml and the Plugins menu, swap the two email buttons. -->
+<meta name="robots" content="noindex" />
+<link rel="canonical" href="https://vanssay.net/helium/" />
+<meta property="og:title" content="Helium: your videos, without the Framer bandwidth" />
+<meta property="og:description" content="A Framer plugin that moves your videos to a fast CDN, with lighter files for desktop and phones." />
+<meta property="og:url" content="https://vanssay.net/helium/" />
+<meta property="og:image" content="https://vanssay.net/helium/media/share.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/png" href="/helium/favicon-48.png" sizes="48x48" />
+<link rel="apple-touch-icon" href="/helium/favicon-180.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/home.css?v=4" />
+<link rel="stylesheet" href="/assets/platforms.css?v=1" />
+<link rel="stylesheet" href="/helium/page.css?v=1" />
+<script defer src="/assets/track.js"></script>
+<link rel="stylesheet" href="/assets/chrome.css?v=1" />
+<script defer src="/assets/chrome.js?v=1"></script>
+<script defer src="/helium/compare.js?v=1"></script>
+</head>
+<body>
+<!-- vn:nav nospacer -->
+<div class="vn-shell" role="banner">
+  <div class="vn-nav" id="vn-nav">
+    <a class="vn-brand" href="/"><svg width="24" height="24" viewBox="0 0 40 40" aria-hidden="true"><path d="M6,4H15L27,36H18Z" fill="#16151b"/><path d="M34,4H25L13,36H22Z" fill="#2b50ff"/></svg>Vanssay</a>
+    <div class="vn-links" role="navigation" aria-label="Main">
+      <div class="vn-has-menu">
+        <a class="vn-link" href="/#plugins">Plugins</a>
+        <div class="vn-menu">
+          <div class="vn-mm-group"><span>Reviews &amp; social proof</span><a class="vn-mm-item" href="/reviews/">Reviews</a><a class="vn-mm-item" href="/instagram">Instagram Feed</a></div>
+          <div class="vn-mm-group"><span>Access &amp; traffic control</span><a class="vn-mm-item" href="/geoblock">Bouncer</a><a class="vn-mm-item" href="/router">Router</a></div>
+          <div class="vn-mm-group"><span>Site status</span><a class="vn-mm-item" href="/maintenance">Maintenance Mode <em class="vn-soon">soon</em></a></div>
+          <div class="vn-mm-group vn-mm-wide"><span>Missing one?</span><a class="vn-mm-item" href="/suggest">Suggest a plugin &rarr;</a></div>
+        </div>
+      </div>
+      <a class="vn-link" href="/guides/">Guides</a>
+      <a class="vn-link" href="/contact">Contact</a>
+    </div>
+    <div class="vn-cta"><a href="/accounts" class="vn-btn">Your account →</a></div>
+  </div>
+</div>
+<!-- /vn:nav -->
+
+<main>
+<section class="hero he-hero">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <div class="lockup"><span class="ptile bubble lg-xl"><img src="/helium/guides/img/bubble.webp" alt="Helium" width="72" height="72" /></span><span class="x" aria-hidden="true">×</span><span class="ptile t-framer lg-xl"><svg class="lg" role="img" aria-label="Framer" viewBox="0 0 24 24"><path fill="#fff" d="M4 0h16v8h-8zM4 8h8l8 8H4zM4 16h8v8z"/></svg></span></div>
+      <span class="pill p-wip"><i></i>Coming to the Framer Marketplace</span>
+      <h1>Your videos, without the Framer bandwidth.</h1>
+      <p class="lede">Helium is a Framer plugin. It copies your videos to a fast CDN, makes a lighter file for desktop and another for phones, then points Framer's own Video layer to them. Nothing moves on your canvas.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="mailto:support@vanssay.net?subject=Tell%20me%20when%20Helium%20is%20out">Email me when it's out</a>
+        <a class="btn btn-ghost" href="/helium/guides/">Read the guides</a>
+      </div>
+    </div>
+    <img class="panel" src="/helium/media/panel-video.webp" alt="A video's page in Helium: the original is 3.6 MB, the desktop file 1.1 MB, the phone file 674 KB" width="760" height="1120" fetchpriority="high" />
+  </div>
+</section>
+
+<section class="cmp-band" aria-labelledby="cmp-title">
+  <div class="wrap cmp-grid">
+    <figure class="cmp-fig">
+    <div class="cmp" id="cmp">
+      <video muted playsinline preload="none" poster="/helium/media/clip-original.webp" src="/helium/media/clip-original.mp4" aria-label="The original clip"></video>
+      <video muted playsinline preload="none" poster="/helium/media/clip-desktop.webp" src="/helium/media/clip-desktop.mp4" aria-label="The same clip, from Helium"></video>
+      <span class="cmp-line"></span>
+      <span class="cmp-tag l">Original, 3.6 MB</span>
+      <span class="cmp-tag r" id="cmp-tag">Helium, 1.1 MB</span>
+      <input type="range" min="0" max="100" value="50" aria-label="Move the line between the original and the Helium file" />
+    </div>
+    <figcaption><button class="cmp-play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.5v15l12-7.5z"/><path class="i-pause" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg><span>Play</span></button><span>The demo video of Highlight Carousel, one of our Framer components. 1600 × 1200.</span></figcaption>
+    </figure>
+    <div class="cmp-copy">
+      <h2 id="cmp-title">Same video, a third of the size</h2>
+      <p>Drag the line and look at the small text. These are the real files, playing side by side.</p>
+      <div class="seg" role="group" aria-label="Helium file to compare">
+        <button type="button" aria-pressed="true" data-v="desktop" data-size="1.1 MB">Desktop<span>1.1 MB</span></button>
+        <button type="button" aria-pressed="false" data-v="phone" data-size="674 KB">Phones<span>674 KB</span></button>
+      </div>
+      <table class="nums">
+        <caption>Three of our own videos. Yours will differ, and Helium shows the new sizes before it moves anything.</caption>
+        <thead><tr><th scope="col">Video</th><th scope="col">Original</th><th scope="col">Desktop</th><th scope="col">Phones</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Highlight Carousel<small>6 seconds</small></th><td>3.6 MB</td><td>1.1 MB</td><td>0.7 MB</td></tr>
+          <tr><th scope="row">Glass Navbar<small>6 seconds</small></th><td>3.8 MB</td><td>1.1 MB</td><td>0.7 MB</td></tr>
+          <tr><th scope="row">Google Reviews<small>46 seconds</small></th><td>25.9 MB</td><td>5.4 MB</td><td>2.8 MB</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="he-sec">
+    <h2>Open, move, publish</h2>
+    <ol class="steps3">
+      <li><img class="panel" src="/helium/media/step-find.webp" alt="Helium lists three videos still on Framer, 33.3 MB in total, with a Move all button" width="760" height="860" loading="lazy" /><h3>Helium finds your videos</h3><p>On every page and in your CMS, with the size of each one. You don't upload anything again.</p></li>
+      <li><img class="panel" src="/helium/media/step-move.webp" alt="The Move 3 videos window, with a choice of 720p, 480p or the same file for phones" width="760" height="860" loading="lazy" /><h3>You press Move all</h3><p>Or pick them one by one. Helium makes the new files and switches each layer to them.</p></li>
+      <li><img class="panel" src="/helium/media/step-publish.webp" alt="The three videos are on Helium: 3.6 MB became 1.1 MB, 3.8 MB became 1.1 MB, 25.9 MB became 5.4 MB" width="760" height="860" loading="lazy" /><h3>You publish your site</h3><p>Your videos now load from Helium, and stop using your Framer bandwidth.</p></li>
+    </ol>
+  </section>
+
+  <section class="he-sec">
+    <h2>Your design stays as it is</h2>
+    <div class="keep">
+      <div><h3>What stays</h3><ul>
+        <li>Framer's own Video layer, not a new component to style</li>
+        <li>Size, position and corner radius</li>
+        <li>Autoplay, loop and mute</li>
+        <li>The original file, kept in your project. Going back is one click</li>
+      </ul></div>
+      <div><h3>What changes</h3><ul>
+        <li>The layer plays a link instead of an uploaded file</li>
+        <li>Screens narrower than 810 px get a smaller file</li>
+        <li>Muted videos lose their sound track, which makes them lighter</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="he-sec">
+    <div class="he-head"><h2>What else it does</h2></div>
+    <ul class="more">
+      <li><a href="/helium/guides/switch-from-other-plugins"><b>Switch from Offload or AssetHost</b><span>One click per video. It stays the same size, in the same place.</span><i>Guide</i></a></li>
+      <li><a href="/helium/guides/cms"><b>Move a whole CMS collection</b><span>Every item goes at once. You connect the layer one time.</span><i>Guide</i></a></li>
+      <li><a href="/helium/guides/adaptive-streaming"><b>Stop long videos from freezing</b><span>The quality follows each visitor's connection.</span><i>Guide</i></a></li>
+      <li><a href="/helium/guides/subtitles"><b>Add subtitles</b><span>Use your own file, or have them written from the sound.</span><i>Guide</i></a></li>
+      <li><a href="/helium/guides/domain-lock"><b>Keep your videos on your sites</b><span>They only play on the domains you allow.</span><i>Guide</i></a></li>
+      <li><a href="/helium/guides/custom-domain"><b>Use your own domain or storage</b><span>Your client's address, or your own R2 or S3 bucket.</span><i>Guide</i></a></li>
+      <li><a href="/helium/guides/team"><b>Work with a team or a client</b><span>One plan covers everyone in the workspace, and you choose what each person can change.</span><i>Guide</i></a></li>
+      <li><a href="/helium/guides/claude-skill"><b>Let Claude help</b><span>A free skill that finds your heaviest videos and connects your CMS layers.</span><i>Guide</i></a></li>
+    </ul>
+  </section>
+
+  <section class="he-sec">
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>When can I use it?</summary><p>Helium isn't out yet. It's coming to the Framer Marketplace. <a href="mailto:support@vanssay.net?subject=Tell%20me%20when%20Helium%20is%20out">Send us an email</a> and we'll write to you once, when it's live.</p></details>
+      <details><summary>How much will it cost?</summary><p>There will be a free plan for a few videos, and two paid plans with no limit on videos. Prices will be on this page when Helium is out.</p></details>
+      <details><summary>Will my videos look worse?</summary><p>The default quality looks the same on most sites. You can compare the original and the new files before you move a video, and choose a higher quality for that one.</p></details>
+      <details><summary>What happens if I stop using Helium?</summary><p>Your videos keep playing for 30 days. Before that, one click puts Framer's original files back on every layer. Then you publish, and nothing breaks.</p></details>
+      <details><summary>Does it move my images too?</summary><p>Not by default, because Framer already resizes and compresses images. You can turn it on in Settings if your site is mostly large photos. <a href="/helium/guides/images">When it's worth it</a></p></details>
+      <details><summary>Does it change how my pages load?</summary><p>Only the weight. It's still Framer's Video layer, so a video loads when a visitor scrolls to it, as before. The file is lighter.</p></details>
+    </div>
+  </section>
+
+  <div class="cta-band he-end">
+    <h2>Hear from us when it's out</h2>
+    <p>One email on release day, nothing else.</p>
+    <div class="ctas"><a class="btn btn-primary" href="mailto:support@vanssay.net?subject=Tell%20me%20when%20Helium%20is%20out">Email me when it's out</a><a class="btn btn-ghost" href="/helium/guides/getting-started">See how it works</a></div>
+  </div>
+</div>
+</main>
+
+<!-- vn:foot -->
+<div class="vn-foot" role="contentinfo">
+  <div class="vn-wrap vn-foot-grid">
+    <div class="vn-foot-brand">
+      <a class="vn-brand" href="/"><svg width="20" height="20" viewBox="0 0 40 40" aria-hidden="true"><path d="M6,4H15L27,36H18Z" fill="#16151b"/><path d="M34,4H25L13,36H22Z" fill="#2b50ff"/></svg>Vanssay</a>
+      <p>Focused plugins for Framer sites. Made in Nantes, France.</p>
+    </div>
+    <div class="vn-foot-col"><span>Plugins</span><a href="/reviews/">Reviews</a><a href="/instagram">Instagram Feed</a><a href="/geoblock">Bouncer</a><a href="/router">Router</a></div>
+    <div class="vn-foot-col"><span>Resources</span><a href="/guides/">Guides</a><a href="/suggest">Suggest a plugin</a><a href="/accounts">Your account</a><a href="/contact">Contact</a></div>
+    <div class="vn-foot-col"><span>Company</span><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:support@vanssay.net">support@vanssay.net</a></div>
+  </div>
+  <div class="vn-wrap vn-foot-bottom"><span>© 2026 Vanssay</span></div>
+</div>
+<!-- /vn:foot -->
+</body>
+</html>
