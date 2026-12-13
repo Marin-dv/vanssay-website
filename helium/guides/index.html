@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/guides/guide.css?v=2" />
-<link rel="stylesheet" href="/helium/guides/helium.css?v=1" />
+<link rel="stylesheet" href="/helium/guides/helium.css?v=2" />
 <link rel="stylesheet" href="/assets/chrome.css?v=1" />
 <script defer src="/assets/chrome.js?v=1"></script>
 </head>
@@ -49,42 +49,76 @@
 <div class="hubwrap">
 <article>
 <div class="hero">
-  <img src="/helium/guides/img/bubble.webp" alt="" width="258" height="258" />
+  <img src="/helium/guides/img/bubble.webp" alt="" width="148" height="148" />
   <h1>Helium guides</h1>
-  <p>Move your Framer videos to a fast CDN, keep your canvas as it is, and get every setting right.</p>
+  <p>What do you want to do? Each guide takes two to four minutes.</p>
 </div>
 
 <h2>Start here</h2>
 <div class="gcards">
-  <a class="gcard" href="/helium/guides/getting-started"><b>Getting started</b><span>Scan your site, move your videos, publish.</span></a>
-  <a class="gcard" href="/helium/guides/switch-from-other-plugins"><b>Switch from another plugin</b><span>Replace Offload or AssetHost components in one click.</span></a>
+  <a class="gcard" href="/helium/guides/getting-started">
+    <span class="pic" aria-hidden="true"><span class="box tag old">27.1 MB</span><svg class="to" width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="box tag new">5.7 MB</span></span>
+    <b>Use less Framer bandwidth</b><span>Getting started: open Helium, move, publish.</span>
+  </a>
+  <a class="gcard" href="/helium/guides/switch-from-other-plugins">
+    <span class="pic" aria-hidden="true"><span class="box tag old">Offload<br>AssetHost</span><svg class="to" width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="box video layer" style="background-image:url(/helium/guides/img/still-dunes.webp)"></span></span>
+    <b>Switch from Offload or AssetHost</b><span>One click per video. Same size, same place.</span>
+  </a>
+  <a class="gcard" href="/helium/guides/cms">
+    <span class="pic" aria-hidden="true"><span class="box list"><span class="row">Project one<i class="ok">on Helium</i></span><span class="row">Project two<i class="ok">on Helium</i></span><span class="row">Project three<i class="ok">on Helium</i></span></span></span>
+    <b>Move a whole CMS collection</b><span>Every item at once, one step to connect.</span>
+  </a>
 </div>
 
 <h2>Every day</h2>
 <div class="gcards">
-  <a class="gcard" href="/helium/guides/cms"><b>CMS videos</b><span>Move a whole collection, then connect the layer once.</span></a>
-  <a class="gcard" href="/helium/guides/library"><b>The Library</b><span>Uploads, folders, links, and what renaming does.</span></a>
-  <a class="gcard" href="/helium/guides/usage"><b>Usage and limits</b><span>What counts, what doesn't, and how to use less.</span></a>
-  <a class="gcard" href="/helium/guides/team"><b>Teams and clients</b><span>Roles, invites, join links, and several workspaces.</span></a>
+  <a class="gcard" href="/helium/guides/library">
+    <span class="pic" aria-hidden="true"><span class="box list"><span class="row"><svg width="15" height="13" viewBox="0 0 15 13" fill="none" stroke="#c79bff" stroke-width="1.4" stroke-linejoin="round"><path d="M1 11V2h4.5L7 3.8h7V11z"/></svg>Hero loops<i>2 videos</i></span><span class="row"><svg width="15" height="13" viewBox="0 0 15 13" fill="none" stroke="#c79bff" stroke-width="1.4" stroke-linejoin="round"><path d="M1 11V2h4.5L7 3.8h7V11z"/></svg>Case studies<i>5 videos</i></span><span class="row"><svg width="15" height="13" viewBox="0 0 15 13" fill="none" stroke="#c79bff" stroke-width="1.4" stroke-linejoin="round"><path d="M1 11V2h4.5L7 3.8h7V11z"/></svg>Client films<i>3 videos</i></span></span></span>
+    <b>Keep your videos organised</b><span>Upload, sort in folders, rename, copy a link.</span>
+  </a>
+  <a class="gcard" href="/helium/guides/usage">
+    <span class="pic" aria-hidden="true"><span class="box meter"><div>Video views<i>35 of 250 GB</i></div><span class="bar" style="--w:14%"></span></span></span>
+    <b>Know what counts on your plan</b><span>What uses it up, and how to use less.</span>
+  </a>
+  <a class="gcard" href="/helium/guides/team">
+    <span class="pic" aria-hidden="true"><span class="box list"><span class="row"><span class="av">L</span>Lea<i>Owner</i></span><span class="row"><span class="av">N</span>Noah<i>Editor</i></span><span class="row"><span class="av">S</span>Your client<i>Viewer</i></span></span></span>
+    <b>Invite your team or a client</b><span>Choose what each person can change.</span>
+  </a>
 </div>
 
-<h2>Better playback</h2>
+<h2>Quality</h2>
 <div class="gcards">
-  <a class="gcard" href="/helium/guides/adaptive-streaming"><b>Adaptive streaming</b><span>Worth it for long videos, not for short loops.</span></a>
-  <a class="gcard" href="/helium/guides/subtitles"><b>Subtitles</b><span>Add a .vtt file or generate one, then check it.</span></a>
+  <a class="gcard" href="/helium/guides/adaptive-streaming">
+    <span class="pic" aria-hidden="true"><span class="box video" style="background-image:url(/helium/guides/img/still-studio.webp)"><em style="left:8px;top:8px"><svg width="13" height="10" viewBox="0 0 13 10"><path fill="#fff" d="M0 7h3v3H0z"/><path fill="#fff" opacity=".35" d="M5 4h3v6H5zM10 0h3v10h-3z"/></svg>Slow connection</em><u></u></span></span>
+    <b>Stop long videos from freezing</b><span>Adaptive streaming, and when to use it.</span>
+  </a>
+  <a class="gcard" href="/helium/guides/subtitles">
+    <span class="pic" aria-hidden="true"><span class="box video" style="background-image:url(/helium/guides/img/still-dunes.webp)"><em style="left:50%;bottom:12px;transform:translateX(-50%);white-space:nowrap">No sign on the door.</em></span></span>
+    <b>Add subtitles to a video</b><span>Upload a file, or generate one.</span>
+  </a>
+  <a class="gcard" href="/helium/guides/images">
+    <span class="pic" aria-hidden="true"><span class="box meter"><div>Original photo<i>3.6 MB</i></div><span class="bar plain" style="--w:100%"></span><div>Framer's copy<i>0.9 MB</i></div><span class="bar" style="--w:25%"></span></span></span>
+    <b>Should you move images too?</b><span>Usually not. Framer already shrinks them.</span>
+  </a>
 </div>
 
-<h2>Settings</h2>
+<h2>Domains</h2>
 <div class="gcards">
-  <a class="gcard" href="/helium/guides/images"><b>Why images stay on Framer</b><span>Framer already does this well. When to change it.</span></a>
-  <a class="gcard" href="/helium/guides/domain-lock"><b>Lock videos to your domains</b><span>Stop other sites from using your links.</span></a>
-  <a class="gcard" href="/helium/guides/custom-domain"><b>Your own domain or storage</b><span>Serve videos from media.yourclient.com, or your own bucket.</span></a>
+  <a class="gcard" href="/helium/guides/domain-lock">
+    <span class="pic" aria-hidden="true"><span class="box list"><span class="row">yoursite.com<i class="ok">Plays</i></span><span class="row">another-site.com<i class="no">Blocked</i></span></span></span>
+    <b>Stop other sites using your videos</b><span>Your videos only play where you allow them.</span>
+  </a>
+  <a class="gcard" href="/helium/guides/custom-domain">
+    <span class="pic" aria-hidden="true"><span class="box list"><span class="row"><svg width="13" height="15" viewBox="0 0 13 15" fill="none" stroke="#a9e5b8" stroke-width="1.5" stroke-linejoin="round"><path d="M1.5 6.5h10v7h-10zM3.7 6.5V4a2.8 2.8 0 0 1 5.6 0v2.5"/></svg>media.yourclient.com</span></span></span>
+    <b>Use your own domain or storage</b><span>Your client's address, or your own bucket.</span>
+  </a>
+  <a class="gcard ask" href="/contact">
+    <img src="/helium/guides/img/bubble-small.webp" alt="" width="54" height="54" />
+    <b>Looking for something else?</b><span>Ask us. A person replies.</span>
+  </a>
 </div>
 
-<div class="endcta">
-  <div class="t"><b>Helium is coming to the Framer Marketplace.</b> Can't find your answer here? Ask us, a person replies.</div>
-  <a class="btn btn-green" href="/contact">Ask us a question</a>
-</div>
+<p class="soon">Helium is coming to the Framer Marketplace. These guides follow the version we're finishing.</p>
 </article>
 </div>
 
