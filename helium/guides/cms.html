@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/guides/guide.css?v=2" />
-<link rel="stylesheet" href="/helium/guides/helium.css?v=2" />
+<link rel="stylesheet" href="/helium/guides/helium.css?v=3" />
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I edit the (CDN) field by hand?", "acceptedAnswer": {"@type": "Answer", "text": "It's a normal text field with a link, so you can, but Helium fills it again the next time it syncs. To change a video, change the file in your original field, then sync."}}, {"@type": "Question", "name": "Do phones get a smaller file?", "acceptedAnswer": {"@type": "Answer", "text": "Not for CMS videos. A list plays one file on every screen. It's already compressed, so it's much lighter than the original."}}, {"@type": "Question", "name": "Why a text field and not a link field?", "acceptedAnswer": {"@type": "Answer", "text": "Framer's Video layer only accepts a text field for its URL."}}]}
 </script>
@@ -63,6 +63,12 @@
 <div class="compat">
   <span><svg class="i-framer" width="12" height="18" viewBox="0 0 24 36" aria-hidden="true"><path fill="#16151b" d="M0 0h24v12H12zM0 12h12l12 12H12v12L0 24z"/></svg>Works with File fields</span>
   <span>Sync for new items: Pro</span>
+</div>
+
+<div class="askai">
+  <div class="askai-t"><b>Let Claude connect the layer</b><a href="/helium/guides/claude-skill">Needs the Helium skill</a></div>
+  <p id="ask">Use the Helium skill. I moved my CMS videos with Helium. In this project, connect my Video layers to the new (CDN) field: <mark>[paste its link]</mark>. Tell me what you&#x27;ll change first, and don&#x27;t publish.</p>
+  <button class="btn btn-line" type="button" data-copy="ask">Copy the prompt</button>
 </div>
 
 <h2 id="how">How it works</h2>
@@ -176,5 +182,6 @@
 </div>
 <!-- /vn:foot -->
 <script src="/guides/guide.js?v=2" defer></script>
+<script src="/helium/guides/helium.js?v=1" defer></script>
 </body>
 </html>

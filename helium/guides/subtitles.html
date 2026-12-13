@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/guides/guide.css?v=2" />
-<link rel="stylesheet" href="/helium/guides/helium.css?v=2" />
+<link rel="stylesheet" href="/helium/guides/helium.css?v=3" />
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do subtitles help with search engines?", "acceptedAnswer": {"@type": "Answer", "text": "They can. They put what's said in the video into text. They also make it usable for people who can't hear it, which is the better reason to add them."}}, {"@type": "Question", "name": "Can I add several languages?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Add one file per language to the same video."}}]}
 </script>
@@ -62,6 +62,12 @@
 <p class="meta">Updated December 2026 · 2 min read</p>
 <div class="compat">
   <span><svg class="i-framer" width="12" height="18" viewBox="0 0 24 36" aria-hidden="true"><path fill="#16151b" d="M0 0h24v12H12zM0 12h12l12 12H12v12L0 24z"/></svg>Pro and Agency</span>
+</div>
+
+<div class="askai">
+  <div class="askai-t"><b>Let Claude write the file</b><a href="/helium/guides/claude-skill">Needs the Helium skill</a></div>
+  <p id="ask">Use the Helium skill. Here&#x27;s my subtitle file: <mark>[attach the .vtt]</mark>. Fix the mistakes, keep the times, then make a version in <mark>[language]</mark>. Give me both files, ready to add in Helium.</p>
+  <button class="btn btn-line" type="button" data-copy="ask">Copy the prompt</button>
 </div>
 
 <h2 id="add">Add subtitles to a video</h2>
@@ -170,5 +176,6 @@ Two people, one oven, &lt;i&gt;no sign&lt;/i&gt; on the door.</code></pre>
 </div>
 <!-- /vn:foot -->
 <script src="/guides/guide.js?v=2" defer></script>
+<script src="/helium/guides/helium.js?v=1" defer></script>
 </body>
 </html>

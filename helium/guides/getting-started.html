@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/guides/guide.css?v=2" />
-<link rel="stylesheet" href="/helium/guides/helium.css?v=2" />
+<link rel="stylesheet" href="/helium/guides/helium.css?v=3" />
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need to publish after moving a video?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Like any change in Framer, your site uses Helium once you publish."}}, {"@type": "Question", "name": "Why are some videos not in the To move list?", "acceptedAnswer": {"@type": "Answer", "text": "Videos from the CMS and videos placed by another plugin have their own lists, because they need one more step. Look under CMS and Plugins at the top of Videos."}}, {"@type": "Question", "name": "Are my images moved too?", "acceptedAnswer": {"@type": "Answer", "text": "No. Framer already resizes and compresses images, so moving them rarely saves anything."}}, {"@type": "Question", "name": "What happens to my site if I stop using Helium?", "acceptedAnswer": {"@type": "Answer", "text": "Your videos keep playing for 30 days. Before that, one click in Settings puts Framer's files back on every layer, so nothing breaks."}}]}
 </script>
@@ -63,6 +63,12 @@
 <div class="compat">
   <span><svg class="i-framer" width="12" height="18" viewBox="0 0 24 36" aria-hidden="true"><path fill="#16151b" d="M0 0h24v12H12zM0 12h12l12 12H12v12L0 24z"/></svg>Works with Framer's own Video layer</span>
   <span>Every plan</span>
+</div>
+
+<div class="askai">
+  <div class="askai-t"><b>Let Claude find what to move</b><a href="/helium/guides/claude-skill">Needs the Helium skill</a></div>
+  <p id="ask">Use the Helium skill. Here&#x27;s my Framer project: <mark>[paste its link]</mark>. Which videos use the most bandwidth? Tell me which to move first, and what to press in Helium.</p>
+  <button class="btn btn-line" type="button" data-copy="ask">Copy the prompt</button>
 </div>
 
 <h2 id="open">1. Open Helium in your project</h2>
@@ -186,5 +192,6 @@
 </div>
 <!-- /vn:foot -->
 <script src="/guides/guide.js?v=2" defer></script>
+<script src="/helium/guides/helium.js?v=1" defer></script>
 </body>
 </html>
