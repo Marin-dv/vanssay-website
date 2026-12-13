@@ -2607,7 +2607,7 @@ async function boot() {
 
 /* Shared reads. Each is cached, so the pages that need the same answer share it. */
 // Wix sells through Wix Billing, so its "bill" is shaped from its own backend's
-// overview: same fields as an Accounts /overview, MRR estimated at list price,
+// overview: same fields as an Accounts /overview, MRR from each site's last payment,
 // Business folded onto `ultra`. `estimated` marks it wherever money is shown.
 function wixBill(o) {
   return {
@@ -2624,7 +2624,7 @@ const overviews = () => Promise.allSettled(PRODUCTS.map((p) => (p.billing === "w
 const domainOverviews = () => Promise.allSettled(PRODUCTS.map((p) => (p.base ? get(p.base + "/admin/overview") : Promise.resolve(null))));
 // The Accounts answer that carries the shared account totals (users, signups, sources).
 const acctBill = (rs) => PRODUCTS.map((p, i) => (p.billing === "accounts" ? val(rs[i]) : null)).find(Boolean) || null;
-const mrrLabel = (b) => money(b.revenue.mrr) + (b.estimated ? `<small class="muted" title="Estimated at list price"> est.</small>` : "");
+const mrrLabel = (b) => money(b.revenue.mrr) + (b.estimated ? `<small class="muted" title="Estimated: converted to USD, before Wix's share"> est.</small>` : "");
 // The chip a scoped page carries next to its subtitle, with a way back to every platform.
 function scopeChip() {
   if (SCOPE === "all") return "";
@@ -2864,7 +2864,7 @@ async function pageHome(ctx) {
   paint(ctx, `${pageHead({ title: hello, sub: `${scopeChip()}${today}. Here is how ${all ? "Vanssay" : esc(pl.label)} is doing.` })}
     <div id="h-kpis">${skel.kpis(6)}</div>
     <div class="grid g21 mb">
-      ${onlyWix ? card({ title: "Installs and removals · last 30 days", info: "<p>Wix pays through Wix Billing, so no Wix sale reaches Stripe: there is no cash chart for this platform. Its monthly recurring above is estimated at list price.</p>", act: cardLink("#/reviews-wix", "Google Reviews 2027"), body: `<div id="h-sales">${skel.card(258)}</div>` })
+      ${onlyWix ? card({ title: "Installs and removals · last 30 days", info: "<p>Wix pays through Wix Billing, so no Wix sale reaches Stripe: there is no cash chart for this platform. Its monthly recurring above is based on each site's last payment.</p>", act: cardLink("#/reviews-wix", "Google Reviews 2027"), body: `<div id="h-sales">${skel.card(258)}</div>` })
         : card({ title: "Money in · last 30 days", info: MONEY_INFO, act: cardLink("#/revenue", "Revenue"), body: `<div id="h-sales">${skel.card(258)}</div>` })}
       ${card({ title: "Needs attention", act: `<span id="h-att-n"></span>`, flush: true, body: `<div id="h-att">${skel.lines(6)}</div>` })}
     </div>
@@ -2901,7 +2901,7 @@ async function pageHome(ctx) {
     const pace = s62 ? monthPace(s62) : null;
     const signSub = sg.hasWix && scopedAcct().length ? `${fmt(sg.accounts)} accounts · ${fmt(sg.installs)} Wix installs` : `${fmt(sg.lastMonth)} last month · ${fmt(sg.total)} total`;
     return kpis([
-      { label: "Monthly recurring", value: money(mrr) + (est ? `<small>est.</small>` : ""), sub: `${money(mrr * 12)} a year${est ? " · Wix at list price" : ""}`, info: MRR_INFO, hero: true },
+      { label: "Monthly recurring", value: money(mrr) + (est ? `<small>est.</small>` : ""), sub: `${money(mrr * 12)} a year${est ? " · Wix before its share" : ""}`, info: MRR_INFO, hero: true },
       s62 && !onlyWix ? { label: "Collected this month", value: moneyCents(pace.now), href: "#/revenue",
         delta: delta(pace.now, pace.then, { vs: "vs the same days last month" }),
         sub: `vs ${moneyCents(pace.then)} by this day last month`, spark: spark(s62.series.slice(-30).map(scopedCents), { c: "--c-accent" }) } : null,
@@ -3140,9 +3140,9 @@ async function pageRevenue(ctx) {
   paint(ctx, `${pageHead({ title: "Revenue", sub: `${scopeChip()}Money that actually came in, by product, next to what recurs.`,
       ctl: seg("range", [["30", "30 days"], ["90", "90 days"], ["12m", "12 months"], ["all", "All time"]], range) })}
     ${d.mixedCurrencies ? alertBox("warning", "More than one currency", "Invoices in different currencies are summed as if they were one. Check the Invoices page.") : ""}
-    ${wixIn ? alertBox(d.wixMissing ? "warning" : "info", d.wixMissing ? "Wix sales are missing" : "About Wix money", d.wixMissing ? "The Wix backend did not answer, so its sales are not in the figures below." : "Wix sales count at what the buyer paid, converted to USD, before Wix takes its share. Its monthly recurring is still estimated at list price.") : ""}
+    ${wixIn ? alertBox(d.wixMissing ? "warning" : "info", d.wixMissing ? "Wix sales are missing" : "About Wix money", d.wixMissing ? "The Wix backend did not answer, so its sales are not in the figures below." : "Wix sales count at what the buyer paid, converted to USD, before Wix takes its share. Monthly recurring is based on each site's last payment (a yearly one divided by 12).") : ""}
     ${kpis([
-      { label: `Collected · ${win}`, value: moneyCents(collected), sub: all ? `${plural(d.totals.count, "payment")} · ${plural(d.totals.buyers, "buyer")}` : "through Stripe, this platform's products", info: MONEY_INFO, hero: true },
+      { label: `Collected · ${win}`, value: moneyCents(collected), sub: all ? `${plural(d.totals.count, "payment")} · ${plural(d.totals.buyers, "buyer")}` : "this platform's products", info: MONEY_INFO, hero: true },
       s62 ? { label: "This month so far", value: moneyCents(pace.now), delta: delta(pace.now, pace.then), sub: `${moneyCents(pace.last)} all of last month` } : null,
       { label: "Monthly recurring", value: money(mrr) + (est ? "<small>est.</small>" : ""), sub: `${money(mrr * 12)} a year`, info: MRR_INFO },
       sAll && all ? { label: "Subscriptions, all time", value: money(Math.max(0, Math.round(sAll.totals.cents - oneTime * 100)) / 100), sub: `of ${moneyCents(sAll.totals.cents)} collected in total`,
@@ -3197,7 +3197,7 @@ async function pageSubscriptions(ctx) {
   const rows = scope === "live" ? all.filter((s) => s.live || (s.lifetime && s.status === "active")) : all;
   const byKey = (arr, f) => { const m = new Map(); arr.forEach((x) => { const k = f(x); m.set(k, (m.get(k) || 0) + 1); }); return m; };
   const tierCounts = byKey(live, (s) => s.product.key + ":" + s.plan);
-  paint(ctx, `${pageHead({ title: "Subscriptions", sub: `${scopeChip()}Every subscription record, live and historical. Lifetime licences are listed with them but never count as MRR.${wixIn ? " Wix sites are billed by Wix: their MRR is at list price." : ""}`,
+  paint(ctx, `${pageHead({ title: "Subscriptions", sub: `${scopeChip()}Every subscription record, live and historical. Lifetime licences are listed with them but never count as MRR.${wixIn ? " Wix sites are billed by Wix: their MRR is based on their last payment." : ""}`,
       // A segmented switch while it fits; a menu once a platform's worth of products would overflow it.
       ctl: (choices.length > 5 ? `<select class="in" data-prodsel aria-label="Product"><option value="all">Every product</option>${choices.map((p) => `<option value="${p.key}" ${prod === p.key ? "selected" : ""}>${esc(p.label)}</option>`).join("")}</select>`
         : choices.length > 1 ? seg("prod", [["all", "All"]].concat(choices.map((p) => [p.key, p.label])), prod) : "") + seg("show", [["live", "Live"], ["all", "All records"]], scope) })}
@@ -4177,7 +4177,7 @@ async function pageReviewsFramer(ctx) {
    Vanssay account, no Stripe. Everything here comes from the Wix backend's own
    tables (webhooks, Get App Instance, widgets, views, Aria calls). What Wix keeps
    to itself (listing views, App Market search, payouts) stays in its dashboard.
-   Money is at list price: Wix never says what a site actually paid. */
+   Money is what each site last paid; list price until a payment is recorded. */
 const WX_TABS = [["overview", "Overview"], ["sites", "Sites"], ["businesses", "Businesses"], ["widgets", "Widgets"], ["reviews", "Reviews"], ["aria", "Aria"], ["events", "Events"]];
 const WIX_LISTING = "https://www.wix.com/app-market/vanssay-google-reviews-vanssay";
 const stars = (n) => `<span style="color:#f5a623;letter-spacing:1px" aria-label="${n} out of 5">${"★".repeat(n)}</span><span class="muted" style="letter-spacing:1px">${"★".repeat(Math.max(0, 5 - n))}</span>`;
@@ -4403,8 +4403,8 @@ async function pageWix(ctx) {
     paint(ctx, `${head()}
       ${alerts ? `<div class="alerts">${alerts}</div>` : ""}
       ${kpis([
-        { label: "Monthly recurring", value: money(o.revenue.mrr) + "<small>est.</small>", sub: `${money(o.revenue.arr)} a year at list price`, hero: true,
-          info: `<p>Each paying site at its plan's list price: monthly ${["starter", "pro", "business"].map((k) => cap(k) + " " + money(o.prices.monthly[k])).join(", ")}; yearly per month ${["starter", "pro", "business"].map((k) => cap(k) + " " + money(o.prices.yearly[k])).join(", ")}.</p><p>Wix never tells us what a site paid: sales, coupons, VAT and Wix's share (none the first 12 months, then 20% plus 2.5% fees) all happen on its side.</p>` },
+        { label: "Monthly recurring", value: money(o.revenue.mrr) + "<small>est.</small>", sub: `${money(o.revenue.arr)} a year, before Wix's share`, hero: true,
+          info: `<p>Each paying site at its last payment (a yearly one divided by 12). Until one is recorded, the list price: monthly ${["starter", "pro", "business"].map((k) => cap(k) + " " + money(o.prices.monthly[k])).join(", ")}; yearly per month ${["starter", "pro", "business"].map((k) => cap(k) + " " + money(o.prices.yearly[k])).join(", ")}.</p><p>Payments are converted to USD, before Wix's share (none the first 12 months, then 20% plus 2.5% fees).</p>` },
         { label: "Paying sites", value: fmt(o.plans.paid), sub: `${planBreakdown(bill.plans, p.key)}${o.plans.paid ? ` · ${fmt(o.cycles.yearly)} yearly` : ""}`, href: "#/reviews-wix/sites?plan=paid" },
         { label: "Live installs", value: fmt(o.installs.live), sub: `+${fmt(o.installs.new30d)} in 30 days · ${fmt(o.installs.removed30d)} removed${o.plans.giftPro ? ` · ${fmt(o.plans.giftPro)} on a free Pro gift` : ""}`, href: "#/reviews-wix/sites",
           spark: spark(o.installs.series.slice(-30).map((d) => d.installs), { bars: true, c: p.c }) },
