@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Getting Started with Helium for Framer | Vanssay</title>
+<meta name="description" content="Move your Framer videos to a fast CDN in three steps: open Helium, move the videos, publish. What changes, what stays, and how to go back." />
+<!-- Helium isn't released yet: remove this line on every Helium page, and add them to sitemap.xml, when it is. -->
+<meta name="robots" content="noindex" />
+<link rel="canonical" href="https://vanssay.net/helium/guides/getting-started" />
+<link rel="icon" type="image/png" href="/helium/favicon-48.png" sizes="48x48" />
+<link rel="apple-touch-icon" href="/helium/favicon-180.png" />
+<meta property="og:title" content="Getting Started with Helium for Framer" />
+<meta property="og:description" content="Move your Framer videos to a fast CDN in three steps: open Helium, move the videos, publish. What changes, what stays, and how to go back." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://vanssay.net/helium/guides/getting-started" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/guides/guide.css?v=2" />
+<link rel="stylesheet" href="/helium/guides/helium.css?v=1" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need to publish after moving a video?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Like any change in Framer, your site uses Helium once you publish."}}, {"@type": "Question", "name": "Why are some videos not in the To move list?", "acceptedAnswer": {"@type": "Answer", "text": "Videos from the CMS and videos placed by another plugin have their own lists, because they need one more step. Look under CMS and Plugins at the top of Videos."}}, {"@type": "Question", "name": "Are my images moved too?", "acceptedAnswer": {"@type": "Answer", "text": "No. Framer already resizes and compresses images, so moving them rarely saves anything."}}, {"@type": "Question", "name": "What happens to my site if I stop using Helium?", "acceptedAnswer": {"@type": "Answer", "text": "Your videos keep playing for 30 days. Before that, one click in Settings puts Framer's files back on every layer, so nothing breaks."}}]}
+</script>
+<link rel="stylesheet" href="/assets/chrome.css?v=1" />
+<script defer src="/assets/chrome.js?v=1"></script>
+</head>
+<body>
+<!-- vn:nav -->
+<div class="vn-shell" role="banner">
+  <div class="vn-nav" id="vn-nav">
+    <a class="vn-brand" href="/"><svg width="24" height="24" viewBox="0 0 40 40" aria-hidden="true"><path d="M6,4H15L27,36H18Z" fill="#16151b"/><path d="M34,4H25L13,36H22Z" fill="#2b50ff"/></svg>Vanssay</a>
+    <div class="vn-links" role="navigation" aria-label="Main">
+      <div class="vn-has-menu">
+        <a class="vn-link" href="/#plugins">Plugins</a>
+        <div class="vn-menu">
+          <div class="vn-mm-group"><span>Reviews &amp; social proof</span><a class="vn-mm-item" href="/reviews/">Reviews</a><a class="vn-mm-item" href="/instagram">Instagram Feed</a></div>
+          <div class="vn-mm-group"><span>Access &amp; traffic control</span><a class="vn-mm-item" href="/geoblock">Bouncer</a><a class="vn-mm-item" href="/router">Router</a></div>
+          <div class="vn-mm-group"><span>Site status</span><a class="vn-mm-item" href="/maintenance">Maintenance Mode <em class="vn-soon">soon</em></a></div>
+          <div class="vn-mm-group vn-mm-wide"><span>Missing one?</span><a class="vn-mm-item" href="/suggest">Suggest a plugin &rarr;</a></div>
+        </div>
+      </div>
+      <a class="vn-link" href="/guides/">Guides</a>
+      <a class="vn-link" href="/contact">Contact</a>
+    </div>
+    <div class="vn-cta"><a href="/accounts" class="vn-btn">Your account →</a></div>
+  </div>
+</div>
+<div class="vn-spacer" aria-hidden="true"></div>
+<!-- /vn:nav -->
+
+<div class="layout">
+<article>
+<p class="eyebrow"><a href="/helium/guides/">Helium guides</a></p>
+<h1>Getting started with Helium</h1>
+<p class="lead">Open Helium in your Framer project, press one button, publish. Your videos then load from a fast CDN, and they stop using your Framer bandwidth.</p>
+
+<div class="byline">
+  <span class="av"><img src="/helium/guides/img/bubble-small.webp" alt="" width="34" height="34" /></span>
+  <div>By the <b>Vanssay team</b>. We make Helium. If something here is unclear or wrong, <a href="/contact">tell us</a> and we'll fix the page.</div>
+</div>
+<p class="meta">Updated December 2026 · 3 min read</p>
+<div class="compat">
+  <span><svg class="i-framer" width="12" height="18" viewBox="0 0 24 36" aria-hidden="true"><path fill="#16151b" d="M0 0h24v12H12zM0 12h12l12 12H12v12L0 24z"/></svg>Works with Framer's own Video layer</span>
+  <span>Every plan</span>
+</div>
+
+<h2 id="open">1. Open Helium in your project</h2>
+
+<p>In Framer, press <kbd>Ctrl</kbd> <kbd>K</kbd> (<kbd>Cmd</kbd> <kbd>K</kbd> on a Mac), type Helium and open it. Sign in with Google or with a link sent to your email. If you already use another Vanssay plugin, it's the same account.</p>
+<p>Helium looks through every page and every CMS collection, then tells you what it found. Nothing changes at this point.</p>
+
+<figure class="shot">
+  <div class="stage">
+    <img src="/helium/guides/img/home.webp" alt="Helium&#x27;s Home screen: 3 videos still load from Framer, with a button to move all three and a checklist for the site" loading="lazy" width="380" height="560" />
+    <img src="/helium/guides/img/move-all.webp" alt="The Move 3 videos sheet, with a choice between 720p, 480p or the same file for phones" loading="lazy" width="380" height="560" />
+  </div>
+  <figcaption>Home says what&#x27;s left to do. In Videos, Move all first asks what phones should get.</figcaption>
+</figure>
+
+<h2 id="move">2. Move your videos</h2>
+
+<ol class="steps">
+<li>To move everything at once, press <strong>Move all</strong> on Home. To choose, open <strong>Videos</strong> and press <strong>Move</strong> next to a video.</li>
+<li>Helium copies the file from Framer, makes a desktop and a phone version, then switches the layer to it. Short loops take a few seconds, longer videos a few minutes.</li>
+<li>Keep the Helium window open until the bar at the bottom is done. You can keep working on the canvas.</li>
+</ol>
+<p>You can also click a video on the canvas. It shows at the top of Home with its own Move button.</p>
+
+<figure class="shot">
+  <div class="stage">
+    <img src="/helium/guides/img/moving.webp" alt="Two videos being moved, each with its own progress bar" loading="lazy" width="380" height="360" />
+    <img src="/helium/guides/img/on-helium.webp" alt="The On Helium list: each video shows its size before and after, and 720p on phones" loading="lazy" width="380" height="360" />
+  </div>
+  <figcaption>While it runs, and after. Each row shows the size before and after.</figcaption>
+</figure>
+
+<h2 id="publish">3. Publish your site</h2>
+
+<p>Press Framer's <strong>Publish</strong> button. Until you do, visitors still get the old files. Helium keeps a line at the bottom of the window that counts the changes waiting for a publish.</p>
+<p>That's all. Framer's bandwidth numbers show the drop within a day.</p>
+
+<h2 id="changes">What changes on your canvas, and what doesn't</h2>
+
+<div class="tbl"><table>
+<tr><th>Stays the same</th><th>Changes</th></tr>
+<tr><td>Size, position and corner radius</td><td>The layer's source goes from an uploaded file to a link</td></tr>
+<tr><td>Autoplay, loop and mute</td><td>Breakpoints narrower than 810 px get a smaller file</td></tr>
+<tr><td>Framer's original file, kept in your project</td><td>Muted videos lose their sound track, which makes them lighter</td></tr>
+</table></div>
+<p>It's still Framer's own Video layer. Helium doesn't replace it with a component of its own, so you style it exactly as before.</p>
+
+<h2 id="quality">Pick the quality</h2>
+
+<p>The default, Balanced, looks the same as the original on most sites. To check, open a video from the list and compare <strong>Original</strong>, <strong>Desktop</strong> and <strong>Phones</strong> before you move it.</p>
+<p>Under <strong>Options</strong> you can change it for that video: quality, size on phones, largest size, frame rate and sound. To change it for every new video, go to <strong>Settings</strong>, under New videos.</p>
+
+<figure class="shot">
+  <div class="stage">
+    <img src="/helium/guides/img/options.webp" alt="A video&#x27;s page with the Original, Desktop and Phones versions to compare, and the options open below" loading="lazy" width="380" height="622" />
+  </div>
+  <figcaption>One video&#x27;s page. The sizes of the new files show before you move anything.</figcaption>
+</figure>
+
+<h2 id="undo">Going back to Framer</h2>
+
+<p>Framer's file never leaves your project, so going back is one click.</p>
+<ul>
+<li><strong>One video:</strong> open it in Videos and press <strong>Back to Framer</strong>.</li>
+<li><strong>All of them:</strong> in Settings, under If you cancel, press <strong>Put all videos back on Framer</strong>.</li>
+</ul>
+<p>Then publish. Helium keeps its copies for 30 days in case you change your mind.</p>
+
+<h2 id="faq">Common questions</h2>
+<details><summary>Do I need to publish after moving a video?</summary><p>Yes. Like any change in Framer, your site uses Helium once you publish.</p></details>
+<details><summary>Why are some videos not in the To move list?</summary><p>Videos from the CMS and videos placed by another plugin have their own lists, because they need one more step. Look under CMS and Plugins at the top of Videos.</p></details>
+<details><summary>Are my images moved too?</summary><p>No. Framer already resizes and compresses images, so moving them rarely saves anything.</p></details>
+<details><summary>What happens to my site if I stop using Helium?</summary><p>Your videos keep playing for 30 days. Before that, one click in Settings puts Framer&#x27;s files back on every layer, so nothing breaks.</p></details>
+
+<div class="endcta">
+  <div class="t"><b>Helium is coming to the Framer Marketplace.</b> These guides follow the version we're finishing, so a label may still change.</div>
+  <a class="btn btn-green" href="/contact">Ask us a question</a>
+</div>
+
+<div class="next">
+  <a href="/helium/guides/"><span>Back to</span><b>All Helium guides</b></a>
+  <a href="/helium/guides/cms"><span>Next</span><b>CMS videos</b></a>
+</div>
+</article>
+
+<aside class="rail">
+  <div class="toc-t">On this page</div>
+  <nav>
+    <a href="#open">Open Helium</a>
+    <a href="#move">Move your videos</a>
+    <a href="#publish">Publish</a>
+    <a href="#changes">What changes</a>
+    <a href="#quality">Pick the quality</a>
+    <a href="#undo">Going back</a>
+    <a href="#faq">Common questions</a>
+  </nav>
+  <div class="rail-sec">
+    <div class="toc-t">Related guides</div>
+    <nav>
+      <a href="/helium/guides/cms">CMS videos</a>
+      <a href="/helium/guides/switch-from-other-plugins">Switch from another plugin</a>
+      <a href="/helium/guides/usage">Usage and limits</a>
+    </nav>
+  </div>
+  <a class="rail-try" href="/helium/guides/"><img src="/helium/guides/img/bubble-small.webp" alt="" width="40" height="40" loading="lazy" />See all the <b>Helium</b> guides &rarr;</a>
+</aside>
+</div>
+
+<!-- vn:foot -->
+<div class="vn-foot" role="contentinfo">
+  <div class="vn-wrap vn-foot-grid">
+    <div class="vn-foot-brand">
+      <a class="vn-brand" href="/"><svg width="20" height="20" viewBox="0 0 40 40" aria-hidden="true"><path d="M6,4H15L27,36H18Z" fill="#16151b"/><path d="M34,4H25L13,36H22Z" fill="#2b50ff"/></svg>Vanssay</a>
+      <p>Focused plugins for Framer sites. Made in Nantes, France.</p>
+    </div>
+    <div class="vn-foot-col"><span>Plugins</span><a href="/reviews/">Reviews</a><a href="/instagram">Instagram Feed</a><a href="/geoblock">Bouncer</a><a href="/router">Router</a></div>
+    <div class="vn-foot-col"><span>Resources</span><a href="/guides/">Guides</a><a href="/suggest">Suggest a plugin</a><a href="/accounts">Your account</a><a href="/contact">Contact</a></div>
+    <div class="vn-foot-col"><span>Company</span><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:support@vanssay.net">support@vanssay.net</a></div>
+  </div>
+  <div class="vn-wrap vn-foot-bottom"><span>© 2026 Vanssay</span></div>
+</div>
+<!-- /vn:foot -->
+<script src="/guides/guide.js?v=2" defer></script>
+</body>
+</html>

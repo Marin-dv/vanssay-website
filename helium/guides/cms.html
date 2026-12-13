@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CMS Videos with Helium for Framer | Vanssay</title>
+<meta name="description" content="How Helium moves the videos of a Framer CMS collection: a new field next to yours, filled for every item, then one connection to make on the canvas." />
+<!-- Helium isn't released yet: remove this line on every Helium page, and add them to sitemap.xml, when it is. -->
+<meta name="robots" content="noindex" />
+<link rel="canonical" href="https://vanssay.net/helium/guides/cms" />
+<link rel="icon" type="image/png" href="/helium/favicon-48.png" sizes="48x48" />
+<link rel="apple-touch-icon" href="/helium/favicon-180.png" />
+<meta property="og:title" content="CMS Videos with Helium for Framer" />
+<meta property="og:description" content="How Helium moves the videos of a Framer CMS collection: a new field next to yours, filled for every item, then one connection to make on the canvas." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://vanssay.net/helium/guides/cms" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/guides/guide.css?v=2" />
+<link rel="stylesheet" href="/helium/guides/helium.css?v=1" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I edit the (CDN) field by hand?", "acceptedAnswer": {"@type": "Answer", "text": "It's a normal text field with a link, so you can, but Helium fills it again the next time it syncs. To change a video, change the file in your original field, then sync."}}, {"@type": "Question", "name": "Do phones get a smaller file?", "acceptedAnswer": {"@type": "Answer", "text": "Not for CMS videos. A list plays one file on every screen. It's already compressed, so it's much lighter than the original."}}, {"@type": "Question", "name": "Why a text field and not a link field?", "acceptedAnswer": {"@type": "Answer", "text": "Framer's Video layer only accepts a text field for its URL."}}]}
+</script>
+<link rel="stylesheet" href="/assets/chrome.css?v=1" />
+<script defer src="/assets/chrome.js?v=1"></script>
+</head>
+<body>
+<!-- vn:nav -->
+<div class="vn-shell" role="banner">
+  <div class="vn-nav" id="vn-nav">
+    <a class="vn-brand" href="/"><svg width="24" height="24" viewBox="0 0 40 40" aria-hidden="true"><path d="M6,4H15L27,36H18Z" fill="#16151b"/><path d="M34,4H25L13,36H22Z" fill="#2b50ff"/></svg>Vanssay</a>
+    <div class="vn-links" role="navigation" aria-label="Main">
+      <div class="vn-has-menu">
+        <a class="vn-link" href="/#plugins">Plugins</a>
+        <div class="vn-menu">
+          <div class="vn-mm-group"><span>Reviews &amp; social proof</span><a class="vn-mm-item" href="/reviews/">Reviews</a><a class="vn-mm-item" href="/instagram">Instagram Feed</a></div>
+          <div class="vn-mm-group"><span>Access &amp; traffic control</span><a class="vn-mm-item" href="/geoblock">Bouncer</a><a class="vn-mm-item" href="/router">Router</a></div>
+          <div class="vn-mm-group"><span>Site status</span><a class="vn-mm-item" href="/maintenance">Maintenance Mode <em class="vn-soon">soon</em></a></div>
+          <div class="vn-mm-group vn-mm-wide"><span>Missing one?</span><a class="vn-mm-item" href="/suggest">Suggest a plugin &rarr;</a></div>
+        </div>
+      </div>
+      <a class="vn-link" href="/guides/">Guides</a>
+      <a class="vn-link" href="/contact">Contact</a>
+    </div>
+    <div class="vn-cta"><a href="/accounts" class="vn-btn">Your account →</a></div>
+  </div>
+</div>
+<div class="vn-spacer" aria-hidden="true"></div>
+<!-- /vn:nav -->
+
+<div class="layout">
+<article>
+<p class="eyebrow"><a href="/helium/guides/">Helium guides</a></p>
+<h1>Use Helium with CMS videos</h1>
+<p class="lead">Helium fills a new field in your collection, one link per item. You connect your Video layer to that field once, and every item plays from Helium.</p>
+
+<div class="byline">
+  <span class="av"><img src="/helium/guides/img/bubble-small.webp" alt="" width="34" height="34" /></span>
+  <div>By the <b>Vanssay team</b>. We make Helium. If something here is unclear or wrong, <a href="/contact">tell us</a> and we'll fix the page.</div>
+</div>
+<p class="meta">Updated December 2026 · 2 min read</p>
+<div class="compat">
+  <span><svg class="i-framer" width="12" height="18" viewBox="0 0 24 36" aria-hidden="true"><path fill="#16151b" d="M0 0h24v12H12zM0 12h12l12 12H12v12L0 24z"/></svg>Works with File fields</span>
+  <span>Sync for new items: Pro</span>
+</div>
+
+<h2 id="how">How it works</h2>
+
+<p>In your collection, the video sits in a File field, for example <strong>Clip</strong>. Helium adds a second field, <strong>Clip (CDN)</strong>, and fills it with the link of the new file for every item. Your original field isn't touched.</p>
+
+<h2 id="move">Move a collection</h2>
+
+<ol class="steps">
+<li>In Helium, open <strong>Videos</strong>, then <strong>CMS</strong>. Each video field of your collections is listed.</li>
+<li>Press <strong>Move</strong>. Helium copies every item's video and fills the new field.</li>
+<li>Connect your Video layer to the new field, as shown below.</li>
+<li>Publish.</li>
+</ol>
+
+<figure class="shot">
+  <div class="stage mid">
+    <img src="/helium/guides/img/cms-before.webp" alt="The CMS list before: Projects, Clip, 3 to move" loading="lazy" width="380" height="200" />
+    <img src="/helium/guides/img/cms-after.webp" alt="The CMS list after: 3 on Helium, with the last step to connect the layer" loading="lazy" width="380" height="310" />
+  </div>
+  <figcaption>Before and after. The last step stays on the card as a reminder.</figcaption>
+</figure>
+
+<h2 id="connect">Connect the Video layer to the new field</h2>
+
+<p>Framer doesn't let plugins connect a layer to a CMS field, so this part is yours. You do it once per collection list, not once per item.</p>
+<ol class="steps">
+<li>Select the Video layer inside your collection list. In the right panel, set <strong>Source</strong> to <strong>URL</strong>.</li>
+<li>Click the <strong>+</strong> next to <strong>URL</strong>.</li>
+<li>Choose <strong>Set variable</strong>.</li>
+<li>Pick the new field, the one that ends with <strong>(CDN)</strong>.</li>
+</ol>
+
+<figure class="shot">
+  <div class="stage wide">
+    <img src="/helium/guides/img/connect.webp" alt="Framer&#x27;s right panel for a Video layer: Source set to URL, then the plus next to URL, Set variable, and Clip (CDN) in the list of fields" loading="lazy" width="640" height="372" />
+  </div>
+  <figcaption>The four clicks, in Framer&#x27;s right panel. Your own fields show in the list.</figcaption>
+</figure>
+
+<p>If the same collection shows on a detail page, do the same for the Video layer on that page.</p>
+
+<h2 id="new">When you add new items</h2>
+
+<p>New items need a link in the new field too.</p>
+<ul>
+<li><strong>On Pro,</strong> Helium moves them by itself the next time you open the plugin. You can turn this off in Settings, under CMS.</li>
+<li><strong>On Free,</strong> open Videos, then CMS, and press <strong>Sync now</strong>.</li>
+</ul>
+<p>Until then, the new item has no link and its video stays empty. So sync before you publish.</p>
+
+<h2 id="empty">If some items have no video</h2>
+
+<p>An item without a video has nothing in the new field. Hide the layer for those items, or the browser loads a video that doesn't exist. Select the Video layer, click the <strong>+</strong> next to <strong>Visible</strong>, and show it only when the (CDN) field is set.</p>
+
+<h2 id="undo">Going back</h2>
+
+<p>Set the layer's <strong>Source</strong> back to <strong>Upload</strong> and connect it to your original field. Publish. After that you can delete the (CDN) field.</p>
+
+<h2 id="faq">Common questions</h2>
+<details><summary>Can I edit the (CDN) field by hand?</summary><p>It&#x27;s a normal text field with a link, so you can, but Helium fills it again the next time it syncs. To change a video, change the file in your original field, then sync.</p></details>
+<details><summary>Do phones get a smaller file?</summary><p>Not for CMS videos. A list plays one file on every screen. It&#x27;s already compressed, so it&#x27;s much lighter than the original.</p></details>
+<details><summary>Why a text field and not a link field?</summary><p>Framer&#x27;s Video layer only accepts a text field for its URL.</p></details>
+
+<div class="endcta">
+  <div class="t"><b>Helium is coming to the Framer Marketplace.</b> These guides follow the version we're finishing, so a label may still change.</div>
+  <a class="btn btn-green" href="/contact">Ask us a question</a>
+</div>
+
+<div class="next">
+  <a href="/helium/guides/getting-started"><span>Previous</span><b>Getting started</b></a>
+  <a href="/helium/guides/switch-from-other-plugins"><span>Next</span><b>Switch from another plugin</b></a>
+</div>
+</article>
+
+<aside class="rail">
+  <div class="toc-t">On this page</div>
+  <nav>
+    <a href="#how">How it works</a>
+    <a href="#move">Move a collection</a>
+    <a href="#connect">Connect the layer</a>
+    <a href="#new">New items</a>
+    <a href="#empty">Items without a video</a>
+    <a href="#undo">Going back</a>
+    <a href="#faq">Common questions</a>
+  </nav>
+  <div class="rail-sec">
+    <div class="toc-t">Related guides</div>
+    <nav>
+      <a href="/helium/guides/getting-started">Getting started</a>
+      <a href="/helium/guides/usage">Usage and limits</a>
+      <a href="/helium/guides/library">The Library</a>
+    </nav>
+  </div>
+  <a class="rail-try" href="/helium/guides/"><img src="/helium/guides/img/bubble-small.webp" alt="" width="40" height="40" loading="lazy" />See all the <b>Helium</b> guides &rarr;</a>
+</aside>
+</div>
+
+<!-- vn:foot -->
+<div class="vn-foot" role="contentinfo">
+  <div class="vn-wrap vn-foot-grid">
+    <div class="vn-foot-brand">
+      <a class="vn-brand" href="/"><svg width="20" height="20" viewBox="0 0 40 40" aria-hidden="true"><path d="M6,4H15L27,36H18Z" fill="#16151b"/><path d="M34,4H25L13,36H22Z" fill="#2b50ff"/></svg>Vanssay</a>
+      <p>Focused plugins for Framer sites. Made in Nantes, France.</p>
+    </div>
+    <div class="vn-foot-col"><span>Plugins</span><a href="/reviews/">Reviews</a><a href="/instagram">Instagram Feed</a><a href="/geoblock">Bouncer</a><a href="/router">Router</a></div>
+    <div class="vn-foot-col"><span>Resources</span><a href="/guides/">Guides</a><a href="/suggest">Suggest a plugin</a><a href="/accounts">Your account</a><a href="/contact">Contact</a></div>
+    <div class="vn-foot-col"><span>Company</span><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:support@vanssay.net">support@vanssay.net</a></div>
+  </div>
+  <div class="vn-wrap vn-foot-bottom"><span>© 2026 Vanssay</span></div>
+</div>
+<!-- /vn:foot -->
+<script src="/guides/guide.js?v=2" defer></script>
+</body>
+</html>

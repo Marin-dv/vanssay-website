@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Use Your Own Domain or Storage with Helium | Vanssay</title>
+<meta name="description" content="Serve Framer videos from a domain you own, or keep the files in your own Cloudflare R2 or Amazon S3 bucket. What you need and what changes." />
+<!-- Helium isn't released yet: remove this line on every Helium page, and add them to sitemap.xml, when it is. -->
+<meta name="robots" content="noindex" />
+<link rel="canonical" href="https://vanssay.net/helium/guides/custom-domain" />
+<link rel="icon" type="image/png" href="/helium/favicon-48.png" sizes="48x48" />
+<link rel="apple-touch-icon" href="/helium/favicon-180.png" />
+<meta property="og:title" content="Use Your Own Domain or Storage with Helium" />
+<meta property="og:description" content="Serve Framer videos from a domain you own, or keep the files in your own Cloudflare R2 or Amazon S3 bucket. What you need and what changes." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://vanssay.net/helium/guides/custom-domain" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/guides/guide.css?v=2" />
+<link rel="stylesheet" href="/helium/guides/helium.css?v=1" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I use a different domain for each client?", "acceptedAnswer": {"@type": "Answer", "text": "One domain per workspace. If a client needs their own, give them their own workspace."}}, {"@type": "Question", "name": "Is it faster?", "acceptedAnswer": {"@type": "Answer", "text": "No. The speed is the same. It only changes whose address and whose storage it is."}}, {"@type": "Question", "name": "I'm stuck on the DNS record. Can you help?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Write to us from Help and support in Helium's menu, with your domain and the name of your DNS provider."}}]}
+</script>
+<link rel="stylesheet" href="/assets/chrome.css?v=1" />
+<script defer src="/assets/chrome.js?v=1"></script>
+</head>
+<body>
+<!-- vn:nav -->
+<div class="vn-shell" role="banner">
+  <div class="vn-nav" id="vn-nav">
+    <a class="vn-brand" href="/"><svg width="24" height="24" viewBox="0 0 40 40" aria-hidden="true"><path d="M6,4H15L27,36H18Z" fill="#16151b"/><path d="M34,4H25L13,36H22Z" fill="#2b50ff"/></svg>Vanssay</a>
+    <div class="vn-links" role="navigation" aria-label="Main">
+      <div class="vn-has-menu">
+        <a class="vn-link" href="/#plugins">Plugins</a>
+        <div class="vn-menu">
+          <div class="vn-mm-group"><span>Reviews &amp; social proof</span><a class="vn-mm-item" href="/reviews/">Reviews</a><a class="vn-mm-item" href="/instagram">Instagram Feed</a></div>
+          <div class="vn-mm-group"><span>Access &amp; traffic control</span><a class="vn-mm-item" href="/geoblock">Bouncer</a><a class="vn-mm-item" href="/router">Router</a></div>
+          <div class="vn-mm-group"><span>Site status</span><a class="vn-mm-item" href="/maintenance">Maintenance Mode <em class="vn-soon">soon</em></a></div>
+          <div class="vn-mm-group vn-mm-wide"><span>Missing one?</span><a class="vn-mm-item" href="/suggest">Suggest a plugin &rarr;</a></div>
+        </div>
+      </div>
+      <a class="vn-link" href="/guides/">Guides</a>
+      <a class="vn-link" href="/contact">Contact</a>
+    </div>
+    <div class="vn-cta"><a href="/accounts" class="vn-btn">Your account →</a></div>
+  </div>
+</div>
+<div class="vn-spacer" aria-hidden="true"></div>
+<!-- /vn:nav -->
+
+<div class="layout">
+<article>
+<p class="eyebrow"><a href="/helium/guides/">Helium guides</a></p>
+<h1>Use your own domain or storage</h1>
+<p class="lead">Serve your videos from an address you own, like media.yourclient.com, or keep the files in your own bucket. Both are optional, and you can use one without the other.</p>
+
+<div class="byline">
+  <span class="av"><img src="/helium/guides/img/bubble-small.webp" alt="" width="34" height="34" /></span>
+  <div>By the <b>Vanssay team</b>. We make Helium. If something here is unclear or wrong, <a href="/contact">tell us</a> and we'll fix the page.</div>
+</div>
+<p class="meta">Updated December 2026 · 2 min read</p>
+<div class="compat">
+  <span><svg class="i-framer" width="12" height="18" viewBox="0 0 24 36" aria-hidden="true"><path fill="#16151b" d="M0 0h24v12H12zM0 12h12l12 12H12v12L0 24z"/></svg>Agency</span>
+</div>
+
+<h2 id="why">Do you need it?</h2>
+
+<p>Most sites don't. Videos play just as fast from Helium's own address. It's useful when:</p>
+<ul>
+<li>a client wants every file served from their own domain;</li>
+<li>a company firewall only allows addresses it knows;</li>
+<li>the files must stay in an account you or your client control.</li>
+</ul>
+
+<figure class="shot">
+  <div class="stage">
+    <img src="/helium/guides/img/delivery.webp" alt="The Delivery setting: a field for your own domain, and a choice of storage" loading="lazy" width="380" height="238" />
+  </div>
+  <figcaption>Both settings are in Settings, under Delivery.</figcaption>
+</figure>
+
+<h2 id="domain">Use your own domain</h2>
+
+<p>You need access to the domain's DNS settings, at the company where it was bought or where it's managed.</p>
+<ol class="steps">
+<li>Pick a subdomain that isn't used yet, such as <code>media.yourclient.com</code>. Don't use the main domain: your website is on it.</li>
+<li>In Helium, open <strong>Settings</strong>, then <strong>Delivery</strong>, and type it under <strong>Your own domain</strong>.</li>
+<li>At your DNS provider, add a <strong>CNAME</strong> record for that subdomain. Its name is the first part, here <code>media</code>. Its value is the address Helium gives you.</li>
+<li>Wait for the record to be active. It often takes a few minutes, sometimes a few hours.</li>
+<li>Publish your site, so the live pages use the new address.</li>
+</ol>
+
+<h2 id="storage">Use your own storage</h2>
+
+<p>Helium still compresses the videos and switches your layers. It only saves the finished files in your bucket instead of ours.</p>
+<p>Before you start, prepare:</p>
+<ul>
+<li>a bucket on <strong>Cloudflare R2</strong> or <strong>Amazon S3</strong>, used only for this;</li>
+<li>an access key that can read and write in that bucket, and nothing else.</li>
+</ul>
+<p>Then choose it in <strong>Settings</strong>, under <strong>Delivery</strong>, then <strong>Storage</strong>. Your provider bills you for what you store. Amazon also charges for what visitors download, which adds up quickly with video. Cloudflare R2 doesn't.</p>
+
+<h2 id="changes">What changes for your videos</h2>
+
+<ul>
+<li>The links of your videos change, so publish your site after the switch.</li>
+<li>If you pasted links somewhere else, such as a shop or an email, replace them there too.</li>
+<li>Keep the DNS record and the bucket as long as the site is online. If you remove them, the videos stop.</li>
+</ul>
+
+<h2 id="faq">Common questions</h2>
+<details><summary>Can I use a different domain for each client?</summary><p>One domain per workspace. If a client needs their own, give them their own workspace.</p></details>
+<details><summary>Is it faster?</summary><p>No. The speed is the same. It only changes whose address and whose storage it is.</p></details>
+<details><summary>I&#x27;m stuck on the DNS record. Can you help?</summary><p>Yes. Write to us from Help and support in Helium&#x27;s menu, with your domain and the name of your DNS provider.</p></details>
+
+<div class="endcta">
+  <div class="t"><b>Helium is coming to the Framer Marketplace.</b> These guides follow the version we're finishing, so a label may still change.</div>
+  <a class="btn btn-green" href="/contact">Ask us a question</a>
+</div>
+
+<div class="next">
+  <a href="/helium/guides/domain-lock"><span>Previous</span><b>Lock videos to your domains</b></a>
+  <a href="/helium/guides/"><span>Back to</span><b>All Helium guides</b></a>
+</div>
+</article>
+
+<aside class="rail">
+  <div class="toc-t">On this page</div>
+  <nav>
+    <a href="#why">Do you need it</a>
+    <a href="#domain">Use your own domain</a>
+    <a href="#storage">Use your own storage</a>
+    <a href="#changes">What changes</a>
+    <a href="#faq">Common questions</a>
+  </nav>
+  <div class="rail-sec">
+    <div class="toc-t">Related guides</div>
+    <nav>
+      <a href="/helium/guides/domain-lock">Lock videos to your domains</a>
+      <a href="/helium/guides/team">Teams and clients</a>
+      <a href="/helium/guides/usage">Usage and limits</a>
+    </nav>
+  </div>
+  <a class="rail-try" href="/helium/guides/"><img src="/helium/guides/img/bubble-small.webp" alt="" width="40" height="40" loading="lazy" />See all the <b>Helium</b> guides &rarr;</a>
+</aside>
+</div>
+
+<!-- vn:foot -->
+<div class="vn-foot" role="contentinfo">
+  <div class="vn-wrap vn-foot-grid">
+    <div class="vn-foot-brand">
+      <a class="vn-brand" href="/"><svg width="20" height="20" viewBox="0 0 40 40" aria-hidden="true"><path d="M6,4H15L27,36H18Z" fill="#16151b"/><path d="M34,4H25L13,36H22Z" fill="#2b50ff"/></svg>Vanssay</a>
+      <p>Focused plugins for Framer sites. Made in Nantes, France.</p>
+    </div>
+    <div class="vn-foot-col"><span>Plugins</span><a href="/reviews/">Reviews</a><a href="/instagram">Instagram Feed</a><a href="/geoblock">Bouncer</a><a href="/router">Router</a></div>
+    <div class="vn-foot-col"><span>Resources</span><a href="/guides/">Guides</a><a href="/suggest">Suggest a plugin</a><a href="/accounts">Your account</a><a href="/contact">Contact</a></div>
+    <div class="vn-foot-col"><span>Company</span><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:support@vanssay.net">support@vanssay.net</a></div>
+  </div>
+  <div class="vn-wrap vn-foot-bottom"><span>© 2026 Vanssay</span></div>
+</div>
+<!-- /vn:foot -->
+<script src="/guides/guide.js?v=2" defer></script>
+</body>
+</html>

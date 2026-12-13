@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>How Helium Counts Usage and Limits | Vanssay</title>
+<meta name="description" content="What counts as a video view on Helium, how storage is measured, what &quot;kept off your Framer plan&quot; means, and how to use less." />
+<!-- Helium isn't released yet: remove this line on every Helium page, and add them to sitemap.xml, when it is. -->
+<meta name="robots" content="noindex" />
+<link rel="canonical" href="https://vanssay.net/helium/guides/usage" />
+<link rel="icon" type="image/png" href="/helium/favicon-48.png" sizes="48x48" />
+<link rel="apple-touch-icon" href="/helium/favicon-180.png" />
+<meta property="og:title" content="How Helium Counts Usage and Limits" />
+<meta property="og:description" content="What counts as a video view on Helium, how storage is measured, what &quot;kept off your Framer plan&quot; means, and how to use less." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://vanssay.net/helium/guides/usage" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/guides/guide.css?v=2" />
+<link rel="stylesheet" href="/helium/guides/helium.css?v=1" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why doesn't my Framer dashboard drop right away?", "acceptedAnswer": {"@type": "Answer", "text": "Framer updates its numbers within a day, and what was already used this month stays counted. You see the real difference on a full month."}}, {"@type": "Question", "name": "Does moving a video use my limit?", "acceptedAnswer": {"@type": "Answer", "text": "Copying and compressing a video doesn't count as a view. The new files do count in your storage."}}, {"@type": "Question", "name": "Who can see the Usage tab?", "acceptedAnswer": {"@type": "Answer", "text": "Everyone in the workspace, Viewers included. Only the Owner can change the plan."}}]}
+</script>
+<link rel="stylesheet" href="/assets/chrome.css?v=1" />
+<script defer src="/assets/chrome.js?v=1"></script>
+</head>
+<body>
+<!-- vn:nav -->
+<div class="vn-shell" role="banner">
+  <div class="vn-nav" id="vn-nav">
+    <a class="vn-brand" href="/"><svg width="24" height="24" viewBox="0 0 40 40" aria-hidden="true"><path d="M6,4H15L27,36H18Z" fill="#16151b"/><path d="M34,4H25L13,36H22Z" fill="#2b50ff"/></svg>Vanssay</a>
+    <div class="vn-links" role="navigation" aria-label="Main">
+      <div class="vn-has-menu">
+        <a class="vn-link" href="/#plugins">Plugins</a>
+        <div class="vn-menu">
+          <div class="vn-mm-group"><span>Reviews &amp; social proof</span><a class="vn-mm-item" href="/reviews/">Reviews</a><a class="vn-mm-item" href="/instagram">Instagram Feed</a></div>
+          <div class="vn-mm-group"><span>Access &amp; traffic control</span><a class="vn-mm-item" href="/geoblock">Bouncer</a><a class="vn-mm-item" href="/router">Router</a></div>
+          <div class="vn-mm-group"><span>Site status</span><a class="vn-mm-item" href="/maintenance">Maintenance Mode <em class="vn-soon">soon</em></a></div>
+          <div class="vn-mm-group vn-mm-wide"><span>Missing one?</span><a class="vn-mm-item" href="/suggest">Suggest a plugin &rarr;</a></div>
+        </div>
+      </div>
+      <a class="vn-link" href="/guides/">Guides</a>
+      <a class="vn-link" href="/contact">Contact</a>
+    </div>
+    <div class="vn-cta"><a href="/accounts" class="vn-btn">Your account →</a></div>
+  </div>
+</div>
+<div class="vn-spacer" aria-hidden="true"></div>
+<!-- /vn:nav -->
+
+<div class="layout">
+<article>
+<p class="eyebrow"><a href="/helium/guides/">Helium guides</a></p>
+<h1>How usage and limits are counted</h1>
+<p class="lead">Helium counts what visitors really download, not an estimate. One total covers every site and everyone in your workspace.</p>
+
+<div class="byline">
+  <span class="av"><img src="/helium/guides/img/bubble-small.webp" alt="" width="34" height="34" /></span>
+  <div>By the <b>Vanssay team</b>. We make Helium. If something here is unclear or wrong, <a href="/contact">tell us</a> and we'll fix the page.</div>
+</div>
+<p class="meta">Updated December 2026 · 3 min read</p>
+<div class="compat">
+  <span><svg class="i-framer" width="12" height="18" viewBox="0 0 24 36" aria-hidden="true"><path fill="#16151b" d="M0 0h24v12H12zM0 12h12l12 12H12v12L0 24z"/></svg>Every plan</span>
+  <span>Counted per workspace</span>
+</div>
+
+<h2 id="views">Video views: the GB visitors download</h2>
+
+<p>Each time someone watches a video, their browser downloads part of the file or all of it. Helium adds up those downloads from the CDN's own logs. Someone who leaves after five seconds only counts for what they downloaded.</p>
+<p>For a quick estimate, multiply the file's size by the number of plays. A 3.9 MB loop played 10,000 times is about 38 GB. The same loop at its original 18.4 MB would be about 180 GB.</p>
+
+<figure class="shot">
+  <div class="stage mid">
+    <img src="/helium/guides/img/usage-month.webp" alt="Usage this month: GB served, GB kept off the Framer plan, and a chart of video served per day" loading="lazy" width="380" height="322" />
+    <img src="/helium/guides/img/usage-plan.webp" alt="The plan&#x27;s limits for video views and storage, and the most played videos" loading="lazy" width="380" height="306" />
+  </div>
+  <figcaption>The Usage tab, with sample numbers.</figcaption>
+</figure>
+
+<h2 id="limits">Your plan's limits</h2>
+
+<div class="tbl"><table>
+<tr><th>Limit</th><th>What counts</th><th>When it resets</th></tr>
+<tr><td><strong>Video views</strong></td><td>Everything visitors download, in GB</td><td>Every month</td></tr>
+<tr><td><strong>Storage</strong></td><td>Every version of every video Helium keeps</td><td>It doesn't. Delete files to free room</td></tr>
+<tr><td><strong>Videos</strong></td><td>Videos on Helium. Only on the Free plan</td><td>It doesn't. Move one back to free a place</td></tr>
+</table></div>
+<p>Your limits are in the Usage tab, next to what you've used. They belong to the <a href="/helium/guides/team">workspace</a>, so they're shared by all its sites and people.</p>
+
+<h2 id="saved">"Kept off your Framer plan"</h2>
+
+<p>This is what your visitors would have downloaded from Framer if you hadn't moved your videos: the same plays, with the original files.</p>
+<p>The dollar amount next to it is an estimate. It's those GB at the price Framer charges for extra bandwidth. If your site was still under its Framer limit, you weren't paying that amount, you just have more room now.</p>
+
+<h2 id="alerts">Alerts before you reach a limit</h2>
+
+<p>Helium emails you at 80% and at 100% of your plan, before anything stops. Alerts are on by default. You can change that in Settings, under Emails.</p>
+<p>There's also a monthly report, off by default. It lists what was served and saved for each site, which is handy to forward to a client.</p>
+
+<h2 id="less">How to use less</h2>
+
+<ul>
+<li><strong>Give phones the 480p version.</strong> It's the biggest win if most of your visitors are on phones. Try it on background loops first.</li>
+<li><strong>Use the Smallest quality</strong> for blurred or darkened videos behind text. Nobody sees the difference.</li>
+<li><strong>Shorten your loops.</strong> Half the length is about half the file.</li>
+<li><strong>Remove the sound</strong> from videos nobody hears. Helium does it by itself when the layer is muted.</li>
+<li><strong>Turn on <a href="/helium/guides/domain-lock">Only play on my domains</a></strong> so other sites can't use your links.</li>
+</ul>
+
+<h2 id="faq">Common questions</h2>
+<details><summary>Why doesn&#x27;t my Framer dashboard drop right away?</summary><p>Framer updates its numbers within a day, and what was already used this month stays counted. You see the real difference on a full month.</p></details>
+<details><summary>Does moving a video use my limit?</summary><p>Copying and compressing a video doesn&#x27;t count as a view. The new files do count in your storage.</p></details>
+<details><summary>Who can see the Usage tab?</summary><p>Everyone in the workspace, Viewers included. Only the Owner can change the plan.</p></details>
+
+<div class="endcta">
+  <div class="t"><b>Helium is coming to the Framer Marketplace.</b> These guides follow the version we're finishing, so a label may still change.</div>
+  <a class="btn btn-green" href="/contact">Ask us a question</a>
+</div>
+
+<div class="next">
+  <a href="/helium/guides/library"><span>Previous</span><b>The Library</b></a>
+  <a href="/helium/guides/team"><span>Next</span><b>Teams and clients</b></a>
+</div>
+</article>
+
+<aside class="rail">
+  <div class="toc-t">On this page</div>
+  <nav>
+    <a href="#views">Video views</a>
+    <a href="#limits">Your plan's limits</a>
+    <a href="#saved">Kept off your Framer plan</a>
+    <a href="#alerts">Alerts</a>
+    <a href="#less">Use less</a>
+    <a href="#faq">Common questions</a>
+  </nav>
+  <div class="rail-sec">
+    <div class="toc-t">Related guides</div>
+    <nav>
+      <a href="/helium/guides/team">Teams and clients</a>
+      <a href="/helium/guides/domain-lock">Lock videos to your domains</a>
+      <a href="/helium/guides/library">The Library</a>
+    </nav>
+  </div>
+  <a class="rail-try" href="/helium/guides/"><img src="/helium/guides/img/bubble-small.webp" alt="" width="40" height="40" loading="lazy" />See all the <b>Helium</b> guides &rarr;</a>
+</aside>
+</div>
+
+<!-- vn:foot -->
+<div class="vn-foot" role="contentinfo">
+  <div class="vn-wrap vn-foot-grid">
+    <div class="vn-foot-brand">
+      <a class="vn-brand" href="/"><svg width="20" height="20" viewBox="0 0 40 40" aria-hidden="true"><path d="M6,4H15L27,36H18Z" fill="#16151b"/><path d="M34,4H25L13,36H22Z" fill="#2b50ff"/></svg>Vanssay</a>
+      <p>Focused plugins for Framer sites. Made in Nantes, France.</p>
+    </div>
+    <div class="vn-foot-col"><span>Plugins</span><a href="/reviews/">Reviews</a><a href="/instagram">Instagram Feed</a><a href="/geoblock">Bouncer</a><a href="/router">Router</a></div>
+    <div class="vn-foot-col"><span>Resources</span><a href="/guides/">Guides</a><a href="/suggest">Suggest a plugin</a><a href="/accounts">Your account</a><a href="/contact">Contact</a></div>
+    <div class="vn-foot-col"><span>Company</span><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:support@vanssay.net">support@vanssay.net</a></div>
+  </div>
+  <div class="vn-wrap vn-foot-bottom"><span>© 2026 Vanssay</span></div>
+</div>
+<!-- /vn:foot -->
+<script src="/guides/guide.js?v=2" defer></script>
+</body>
+</html>

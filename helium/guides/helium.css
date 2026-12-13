@@ -1,0 +1,65 @@
+/* Helium guides: the shared guide design (/guides/guide.css, loaded first) in Helium's colours.
+   Only what differs is here. --green is the shared file's accent, so setting it recolours links, steps and notes. */
+:root{
+  --green:#7446e0;--green-soft:#eee8ff;--ink:#0d0d0d;
+  --helium:linear-gradient(100deg,#93b4ff 0%,#c79bff 34%,#ff9fd6 68%,#ffbf8f 100%);
+  --on-helium:#1b1030;
+}
+body::before{background:
+  radial-gradient(680px 460px at 10% 6%,rgba(147,180,255,.17),transparent 60%),
+  radial-gradient(680px 460px at 92% 3%,rgba(199,155,255,.17),transparent 62%),
+  radial-gradient(760px 520px at 96% 88%,rgba(255,159,214,.11),transparent 60%)}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:4px}
+.btn-green{background:var(--helium) border-box;color:var(--on-helium)}
+.btn-green:hover{filter:none;box-shadow:0 10px 26px -10px rgba(160,100,240,.65)}
+
+/* Where you are, with the bubble in place of the dash */
+.eyebrow::before{width:22px;height:22px;background:url(img/bubble-small.webp) center/contain no-repeat}
+.eyebrow a{color:inherit}
+.byline .av{background:none}
+.byline .av img{display:block;width:34px;height:34px}
+.rail-try img{display:block;width:40px;height:40px;margin-bottom:10px}
+
+/* Screenshots: the panel is near-black, so it sits on Helium's colours */
+.stage{display:flex;justify-content:center;align-items:flex-start;gap:22px;padding:30px 26px;border-radius:14px;border:1px solid rgba(116,70,224,.14);
+  background:linear-gradient(118deg,#e6edff 0%,#f0e6ff 38%,#ffe8f4 70%,#fff0e4 100%)}
+.stage img{display:block;width:100%;min-width:0;max-width:380px;height:auto;flex:0 1 auto;border-radius:12px;box-shadow:0 18px 40px -14px rgba(40,18,90,.45)}
+.stage.wide img{max-width:640px}
+.stage.mid{align-items:center}
+.shot{max-width:none}
+@media(max-width:620px){.stage{flex-direction:column;align-items:center;padding:18px;gap:18px}}
+
+/* Wide tables scroll inside their own box on phones */
+.tbl{overflow-x:auto;margin:18px 0}
+.tbl table{margin:0;min-width:460px}
+pre{overflow-x:auto;background:#0d0d0d;color:#e9e6f2;border-radius:10px;padding:18px 20px;margin:18px 0;font-size:13px;line-height:1.7}
+pre code{background:none;padding:0;font-size:inherit}
+kbd{font-family:'Space Mono',monospace;font-size:.82em;background:var(--surface);border:1px solid var(--border);border-bottom-width:2px;border-radius:5px;padding:1px 6px;color:var(--text)}
+details ul{margin-bottom:0;font-size:14px}
+
+/* Next guide: the rail is hidden on phones, so the way on is at the end too */
+.next{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+.next a{display:block;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 18px;transition:border-color .18s}
+.next a:hover{border-color:var(--green);text-decoration:none}
+.next span{display:block;font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.next b{font-family:'Bricolage Grotesque',sans-serif;font-size:15.5px;color:var(--text)}
+.next a:last-child{text-align:right}
+@media(max-width:560px){.next{grid-template-columns:1fr}.next a:last-child{text-align:left}}
+
+/* Index */
+.hubwrap{max-width:880px;margin:0 auto;padding:0 28px}
+.hubwrap article{padding-top:28px}
+.hero{position:relative;overflow:hidden;background:#0d0d0d;color:#fff;border-radius:20px;padding:52px 46px;min-height:300px;display:flex;flex-direction:column;justify-content:center}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 320px at 84% 50%,rgba(150,110,255,.32),transparent 70%)}
+.hero>*{position:relative}
+.hero h1{max-width:430px;margin-bottom:12px}
+.hero p{max-width:410px;font-size:16.5px;color:rgba(255,255,255,.72);margin:0}
+.hero img{position:absolute;right:26px;top:50%;width:258px;height:258px;transform:translateY(-50%)}
+@media(max-width:760px){.hero{padding:30px 26px 34px}.hero img{position:static;transform:none;width:124px;height:124px;margin:0 0 18px -6px}}
+.gcards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 8px}
+@media(max-width:640px){.gcards{grid-template-columns:1fr}}
+.gcard{display:block;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px;text-decoration:none;transition:.18s}
+.gcard:hover{border-color:var(--green);transform:translateY(-2px);text-decoration:none}
+.gcard b{font-family:'Bricolage Grotesque',sans-serif;font-size:15.5px;color:var(--text);display:block;margin-bottom:5px}
+.gcard span{display:block;font-size:13px;color:var(--text-2);line-height:1.5}
+@media(prefers-reduced-motion:reduce){.gcard,.gcard:hover{transition:none;transform:none}}

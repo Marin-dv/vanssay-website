@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Add Subtitles to a Framer Video with Helium | Vanssay</title>
+<meta name="description" content="Add subtitles to a video on your Framer site: upload a .vtt file or let Helium write it from the sound, then adjust the position and emphasis." />
+<!-- Helium isn't released yet: remove this line on every Helium page, and add them to sitemap.xml, when it is. -->
+<meta name="robots" content="noindex" />
+<link rel="canonical" href="https://vanssay.net/helium/guides/subtitles" />
+<link rel="icon" type="image/png" href="/helium/favicon-48.png" sizes="48x48" />
+<link rel="apple-touch-icon" href="/helium/favicon-180.png" />
+<meta property="og:title" content="Add Subtitles to a Framer Video with Helium" />
+<meta property="og:description" content="Add subtitles to a video on your Framer site: upload a .vtt file or let Helium write it from the sound, then adjust the position and emphasis." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://vanssay.net/helium/guides/subtitles" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/guides/guide.css?v=2" />
+<link rel="stylesheet" href="/helium/guides/helium.css?v=1" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do subtitles help with search engines?", "acceptedAnswer": {"@type": "Answer", "text": "They can. They put what's said in the video into text. They also make it usable for people who can't hear it, which is the better reason to add them."}}, {"@type": "Question", "name": "Can I add several languages?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Add one file per language to the same video."}}]}
+</script>
+<link rel="stylesheet" href="/assets/chrome.css?v=1" />
+<script defer src="/assets/chrome.js?v=1"></script>
+</head>
+<body>
+<!-- vn:nav -->
+<div class="vn-shell" role="banner">
+  <div class="vn-nav" id="vn-nav">
+    <a class="vn-brand" href="/"><svg width="24" height="24" viewBox="0 0 40 40" aria-hidden="true"><path d="M6,4H15L27,36H18Z" fill="#16151b"/><path d="M34,4H25L13,36H22Z" fill="#2b50ff"/></svg>Vanssay</a>
+    <div class="vn-links" role="navigation" aria-label="Main">
+      <div class="vn-has-menu">
+        <a class="vn-link" href="/#plugins">Plugins</a>
+        <div class="vn-menu">
+          <div class="vn-mm-group"><span>Reviews &amp; social proof</span><a class="vn-mm-item" href="/reviews/">Reviews</a><a class="vn-mm-item" href="/instagram">Instagram Feed</a></div>
+          <div class="vn-mm-group"><span>Access &amp; traffic control</span><a class="vn-mm-item" href="/geoblock">Bouncer</a><a class="vn-mm-item" href="/router">Router</a></div>
+          <div class="vn-mm-group"><span>Site status</span><a class="vn-mm-item" href="/maintenance">Maintenance Mode <em class="vn-soon">soon</em></a></div>
+          <div class="vn-mm-group vn-mm-wide"><span>Missing one?</span><a class="vn-mm-item" href="/suggest">Suggest a plugin &rarr;</a></div>
+        </div>
+      </div>
+      <a class="vn-link" href="/guides/">Guides</a>
+      <a class="vn-link" href="/contact">Contact</a>
+    </div>
+    <div class="vn-cta"><a href="/accounts" class="vn-btn">Your account →</a></div>
+  </div>
+</div>
+<div class="vn-spacer" aria-hidden="true"></div>
+<!-- /vn:nav -->
+
+<div class="layout">
+<article>
+<p class="eyebrow"><a href="/helium/guides/">Helium guides</a></p>
+<h1>Adding and styling subtitles</h1>
+<p class="lead">Add a subtitle file you already have, or let Helium write one from the sound. Most videos on websites start muted, so subtitles are often the only way people follow them.</p>
+
+<div class="byline">
+  <span class="av"><img src="/helium/guides/img/bubble-small.webp" alt="" width="34" height="34" /></span>
+  <div>By the <b>Vanssay team</b>. We make Helium. If something here is unclear or wrong, <a href="/contact">tell us</a> and we'll fix the page.</div>
+</div>
+<p class="meta">Updated December 2026 · 2 min read</p>
+<div class="compat">
+  <span><svg class="i-framer" width="12" height="18" viewBox="0 0 24 36" aria-hidden="true"><path fill="#16151b" d="M0 0h24v12H12zM0 12h12l12 12H12v12L0 24z"/></svg>Pro and Agency</span>
+</div>
+
+<h2 id="add">Add subtitles to a video</h2>
+
+<ol class="steps">
+<li>In <strong>Videos</strong>, open <strong>On Helium</strong> and click your video.</li>
+<li>Scroll to <strong>Subtitles</strong>. Press <strong>Add a .vtt file</strong> if you have one, or <strong>Generate</strong> if you don't.</li>
+<li>Publish your site.</li>
+</ol>
+<p>A video can have several files, one per language. To take one off, press the cross next to its name.</p>
+
+<figure class="shot">
+  <div class="stage">
+    <img src="/helium/guides/img/subtitles.webp" alt="The Subtitles section of a video with two files: one added, one generated" loading="lazy" width="380" height="163" />
+  </div>
+  <figcaption>One video can have several subtitle files.</figcaption>
+</figure>
+
+<h2 id="generate">Always read generated subtitles</h2>
+
+<p>Helium writes them from the speech in the video. It gets most words right, but names, brands and technical terms are often wrong. Read them once against the video before you publish.</p>
+<p>If the video only has music or no sound at all, there's nothing to write from. Use a .vtt file instead.</p>
+
+<h2 id="format">Write a .vtt file yourself</h2>
+
+<p>A .vtt file is plain text. Start with the word <code>WEBVTT</code>, then give each line its start and end time:</p>
+<pre><code>WEBVTT
+
+00:00:00.500 --&gt; 00:00:03.000
+We opened the studio in 2019.
+
+00:00:03.200 --&gt; 00:00:06.400
+Two people, one oven, no sign on the door.</code></pre>
+<p>Save it with the <code>.vtt</code> extension. If you have an .srt file, most subtitle tools can export it as .vtt. The main difference is the first line, and a dot instead of a comma in the times.</p>
+
+<h2 id="style">Change the position and the emphasis</h2>
+
+<p>You do this in the file, line by line. Add settings after the times to move a line, for example when a logo sits at the bottom of the picture:</p>
+<pre><code>00:00:03.200 --&gt; 00:00:06.400 line:10% align:center
+Two people, one oven, &lt;i&gt;no sign&lt;/i&gt; on the door.</code></pre>
+<ul>
+<li><code>line:10%</code> puts the text near the top. <code>line:85%</code> puts it near the bottom.</li>
+<li><code>align:start</code>, <code>align:center</code> and <code>align:end</code> set the side.</li>
+<li><code>&lt;i&gt;</code> and <code>&lt;b&gt;</code> make words italic or bold.</li>
+</ul>
+<p>The font and the colours can't be changed from Helium.</p>
+
+<h2 id="good">What makes subtitles easy to read</h2>
+
+<ul>
+<li>Two lines at most, about 40 characters each.</li>
+<li>At least one second on screen, even for one word.</li>
+<li>Break lines where you'd pause when speaking.</li>
+<li>Mention sounds that matter, like [door opens].</li>
+</ul>
+
+<h2 id="faq">Common questions</h2>
+<details><summary>Do subtitles help with search engines?</summary><p>They can. They put what&#x27;s said in the video into text. They also make it usable for people who can&#x27;t hear it, which is the better reason to add them.</p></details>
+<details><summary>Can I add several languages?</summary><p>Yes. Add one file per language to the same video.</p></details>
+
+<div class="endcta">
+  <div class="t"><b>Helium is coming to the Framer Marketplace.</b> These guides follow the version we're finishing, so a label may still change.</div>
+  <a class="btn btn-green" href="/contact">Ask us a question</a>
+</div>
+
+<div class="next">
+  <a href="/helium/guides/adaptive-streaming"><span>Previous</span><b>Adaptive streaming</b></a>
+  <a href="/helium/guides/images"><span>Next</span><b>Why images stay on Framer</b></a>
+</div>
+</article>
+
+<aside class="rail">
+  <div class="toc-t">On this page</div>
+  <nav>
+    <a href="#add">Add subtitles</a>
+    <a href="#generate">Check generated subtitles</a>
+    <a href="#format">The .vtt format</a>
+    <a href="#style">Style</a>
+    <a href="#good">Good subtitles</a>
+    <a href="#faq">Common questions</a>
+  </nav>
+  <div class="rail-sec">
+    <div class="toc-t">Related guides</div>
+    <nav>
+      <a href="/helium/guides/adaptive-streaming">Adaptive streaming</a>
+      <a href="/helium/guides/getting-started">Getting started</a>
+      <a href="/helium/guides/library">The Library</a>
+    </nav>
+  </div>
+  <a class="rail-try" href="/helium/guides/"><img src="/helium/guides/img/bubble-small.webp" alt="" width="40" height="40" loading="lazy" />See all the <b>Helium</b> guides &rarr;</a>
+</aside>
+</div>
+
+<!-- vn:foot -->
+<div class="vn-foot" role="contentinfo">
+  <div class="vn-wrap vn-foot-grid">
+    <div class="vn-foot-brand">
+      <a class="vn-brand" href="/"><svg width="20" height="20" viewBox="0 0 40 40" aria-hidden="true"><path d="M6,4H15L27,36H18Z" fill="#16151b"/><path d="M34,4H25L13,36H22Z" fill="#2b50ff"/></svg>Vanssay</a>
+      <p>Focused plugins for Framer sites. Made in Nantes, France.</p>
+    </div>
+    <div class="vn-foot-col"><span>Plugins</span><a href="/reviews/">Reviews</a><a href="/instagram">Instagram Feed</a><a href="/geoblock">Bouncer</a><a href="/router">Router</a></div>
+    <div class="vn-foot-col"><span>Resources</span><a href="/guides/">Guides</a><a href="/suggest">Suggest a plugin</a><a href="/accounts">Your account</a><a href="/contact">Contact</a></div>
+    <div class="vn-foot-col"><span>Company</span><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:support@vanssay.net">support@vanssay.net</a></div>
+  </div>
+  <div class="vn-wrap vn-foot-bottom"><span>© 2026 Vanssay</span></div>
+</div>
+<!-- /vn:foot -->
+<script src="/guides/guide.js?v=2" defer></script>
+</body>
+</html>
