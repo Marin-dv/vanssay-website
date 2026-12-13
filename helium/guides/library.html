@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/guides/guide.css?v=2" />
-<link rel="stylesheet" href="/helium/guides/helium.css?v=2" />
+<link rel="stylesheet" href="/helium/guides/helium.css?v=3" />
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Who can see the Library?", "acceptedAnswer": {"@type": "Answer", "text": "Everyone in the workspace. Viewers can play, download and copy links. Editors, Admins and the Owner can also upload, rename, move and delete."}}, {"@type": "Question", "name": "Can I get my original file back?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Choose Download in the video's menu. For a video moved from a page, Framer's original is also still in your project."}}, {"@type": "Question", "name": "Can I replace a file and keep the same link?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, for a video that's on a page. Open it and press Replace file. The link stays the same."}}]}
 </script>
@@ -63,6 +63,12 @@
 <div class="compat">
   <span><svg class="i-framer" width="12" height="18" viewBox="0 0 24 36" aria-hidden="true"><path fill="#16151b" d="M0 0h24v12H12zM0 12h12l12 12H12v12L0 24z"/></svg>Every plan</span>
   <span>Editors and above can change files</span>
+</div>
+
+<div class="askai">
+  <div class="askai-t"><b>Let Claude place a video</b><a href="/helium/guides/claude-skill">Needs the Helium skill</a></div>
+  <p id="ask">Use the Helium skill. Put this video on my <mark>[name]</mark> page, in a normal Framer Video layer that autoplays, loops and is muted: <mark>[paste the link from Helium]</mark>. My project: <mark>[paste its link]</mark>. Don&#x27;t publish.</p>
+  <button class="btn btn-line" type="button" data-copy="ask">Copy the prompt</button>
 </div>
 
 <h2 id="upload">Upload a video</h2>
@@ -165,5 +171,6 @@
 </div>
 <!-- /vn:foot -->
 <script src="/guides/guide.js?v=2" defer></script>
+<script src="/helium/guides/helium.js?v=1" defer></script>
 </body>
 </html>
