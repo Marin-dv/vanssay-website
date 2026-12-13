@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Only Play Videos on Your Own Domains with Helium | Vanssay</title>
+<meta name="description" content="Stop other websites from playing your videos with your bandwidth. Which addresses to allow in Helium, and what a domain lock can&#x27;t do." />
+<!-- Helium isn't released yet: remove this line on every Helium page, and add them to sitemap.xml, when it is. -->
+<meta name="robots" content="noindex" />
+<link rel="canonical" href="https://vanssay.net/helium/guides/domain-lock" />
+<link rel="icon" type="image/png" href="/helium/favicon-48.png" sizes="48x48" />
+<link rel="apple-touch-icon" href="/helium/favicon-180.png" />
+<meta property="og:title" content="Only Play Videos on Your Own Domains with Helium" />
+<meta property="og:description" content="Stop other websites from playing your videos with your bandwidth. Which addresses to allow in Helium, and what a domain lock can&#x27;t do." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://vanssay.net/helium/guides/domain-lock" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/guides/guide.css?v=2" />
+<link rel="stylesheet" href="/helium/guides/helium.css?v=1" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should I turn it on?", "acceptedAnswer": {"@type": "Answer", "text": "If your video links are only used on your own sites, yes. It costs nothing and avoids surprises. If you share links in many places, leave it off."}}, {"@type": "Question", "name": "Does it apply to videos I've already moved?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, to all of them, as soon as you turn it on."}}]}
+</script>
+<link rel="stylesheet" href="/assets/chrome.css?v=1" />
+<script defer src="/assets/chrome.js?v=1"></script>
+</head>
+<body>
+<!-- vn:nav -->
+<div class="vn-shell" role="banner">
+  <div class="vn-nav" id="vn-nav">
+    <a class="vn-brand" href="/"><svg width="24" height="24" viewBox="0 0 40 40" aria-hidden="true"><path d="M6,4H15L27,36H18Z" fill="#16151b"/><path d="M34,4H25L13,36H22Z" fill="#2b50ff"/></svg>Vanssay</a>
+    <div class="vn-links" role="navigation" aria-label="Main">
+      <div class="vn-has-menu">
+        <a class="vn-link" href="/#plugins">Plugins</a>
+        <div class="vn-menu">
+          <div class="vn-mm-group"><span>Reviews &amp; social proof</span><a class="vn-mm-item" href="/reviews/">Reviews</a><a class="vn-mm-item" href="/instagram">Instagram Feed</a></div>
+          <div class="vn-mm-group"><span>Access &amp; traffic control</span><a class="vn-mm-item" href="/geoblock">Bouncer</a><a class="vn-mm-item" href="/router">Router</a></div>
+          <div class="vn-mm-group"><span>Site status</span><a class="vn-mm-item" href="/maintenance">Maintenance Mode <em class="vn-soon">soon</em></a></div>
+          <div class="vn-mm-group vn-mm-wide"><span>Missing one?</span><a class="vn-mm-item" href="/suggest">Suggest a plugin &rarr;</a></div>
+        </div>
+      </div>
+      <a class="vn-link" href="/guides/">Guides</a>
+      <a class="vn-link" href="/contact">Contact</a>
+    </div>
+    <div class="vn-cta"><a href="/accounts" class="vn-btn">Your account →</a></div>
+  </div>
+</div>
+<div class="vn-spacer" aria-hidden="true"></div>
+<!-- /vn:nav -->
+
+<div class="layout">
+<article>
+<p class="eyebrow"><a href="/helium/guides/">Helium guides</a></p>
+<h1>Lock your videos to your domains</h1>
+<p class="lead">With this on, your videos only play on the addresses you list. If another site copies a link, it gets nothing, and nobody spends your bandwidth.</p>
+
+<div class="byline">
+  <span class="av"><img src="/helium/guides/img/bubble-small.webp" alt="" width="34" height="34" /></span>
+  <div>By the <b>Vanssay team</b>. We make Helium. If something here is unclear or wrong, <a href="/contact">tell us</a> and we'll fix the page.</div>
+</div>
+<p class="meta">Updated December 2026 · 2 min read</p>
+<div class="compat">
+  <span><svg class="i-framer" width="12" height="18" viewBox="0 0 24 36" aria-hidden="true"><path fill="#16151b" d="M0 0h24v12H12zM0 12h12l12 12H12v12L0 24z"/></svg>Every plan</span>
+</div>
+
+<h2 id="turn-on">Turn it on</h2>
+
+<ol class="steps">
+<li>Open <strong>Settings</strong> from the menu next to Helium's name, at the top of the window.</li>
+<li>Under <strong>Security</strong>, turn on <strong>Only play on my domains</strong>.</li>
+<li>Type your addresses in the field, separated by commas.</li>
+</ol>
+<p>It covers every video in the workspace. You don't need to publish: the rule is on Helium's side.</p>
+
+<figure class="shot">
+  <div class="stage">
+    <img src="/helium/guides/img/security.webp" alt="The Security setting turned on, with a field for the allowed addresses" loading="lazy" width="380" height="178" />
+  </div>
+  <figcaption>List every address your site answers on.</figcaption>
+</figure>
+
+<h2 id="which">Which addresses to add</h2>
+
+<p>Add every address where your videos should play:</p>
+<ul>
+<li>Your domain, with and without www: <code>studio.com, www.studio.com</code></li>
+<li>Your Framer address, if you use it to test or show the site: <code>studio.framer.website</code></li>
+<li>The domains of every other site in the same workspace</li>
+<li>Any other place where you pasted a link, such as a shop or a blog</li>
+</ul>
+<p>Write the address only, without <code>https://</code> and without a page name.</p>
+<div class="note">Adding a new domain to your Framer site? Add it here first, or your videos stay empty on it.</div>
+
+<h2 id="limits">What it can't do</h2>
+
+<p>It stops other websites from playing your files. It doesn't stop a person from saving a video they're watching on your site, or from recording their screen. No website can fully prevent that.</p>
+<p>If a video must stay private, don't put it on a public page.</p>
+
+<h2 id="trouble">If a video stays empty</h2>
+
+<ol class="steps">
+<li>Look at the address bar. Is that exact address in the list? The version with www is a different one.</li>
+<li>Check for typing mistakes, and for a missing comma between two addresses.</li>
+<li>Turn the setting off. If the video plays again, an address is missing. If it doesn't, the problem is somewhere else: write to us from <strong>Help and support</strong> in the menu.</li>
+</ol>
+
+<h2 id="faq">Common questions</h2>
+<details><summary>Should I turn it on?</summary><p>If your video links are only used on your own sites, yes. It costs nothing and avoids surprises. If you share links in many places, leave it off.</p></details>
+<details><summary>Does it apply to videos I&#x27;ve already moved?</summary><p>Yes, to all of them, as soon as you turn it on.</p></details>
+
+<div class="endcta">
+  <div class="t"><b>Helium is coming to the Framer Marketplace.</b> These guides follow the version we're finishing, so a label may still change.</div>
+  <a class="btn btn-green" href="/contact">Ask us a question</a>
+</div>
+
+<div class="next">
+  <a href="/helium/guides/images"><span>Previous</span><b>Why images stay on Framer</b></a>
+  <a href="/helium/guides/custom-domain"><span>Next</span><b>Your own domain or storage</b></a>
+</div>
+</article>
+
+<aside class="rail">
+  <div class="toc-t">On this page</div>
+  <nav>
+    <a href="#turn-on">Turn it on</a>
+    <a href="#which">Which addresses to add</a>
+    <a href="#limits">What it can't do</a>
+    <a href="#trouble">A video stays empty</a>
+    <a href="#faq">Common questions</a>
+  </nav>
+  <div class="rail-sec">
+    <div class="toc-t">Related guides</div>
+    <nav>
+      <a href="/helium/guides/usage">Usage and limits</a>
+      <a href="/helium/guides/custom-domain">Your own domain or storage</a>
+      <a href="/helium/guides/library">The Library</a>
+    </nav>
+  </div>
+  <a class="rail-try" href="/helium/guides/"><img src="/helium/guides/img/bubble-small.webp" alt="" width="40" height="40" loading="lazy" />See all the <b>Helium</b> guides &rarr;</a>
+</aside>
+</div>
+
+<!-- vn:foot -->
+<div class="vn-foot" role="contentinfo">
+  <div class="vn-wrap vn-foot-grid">
+    <div class="vn-foot-brand">
+      <a class="vn-brand" href="/"><svg width="20" height="20" viewBox="0 0 40 40" aria-hidden="true"><path d="M6,4H15L27,36H18Z" fill="#16151b"/><path d="M34,4H25L13,36H22Z" fill="#2b50ff"/></svg>Vanssay</a>
+      <p>Focused plugins for Framer sites. Made in Nantes, France.</p>
+    </div>
+    <div class="vn-foot-col"><span>Plugins</span><a href="/reviews/">Reviews</a><a href="/instagram">Instagram Feed</a><a href="/geoblock">Bouncer</a><a href="/router">Router</a></div>
+    <div class="vn-foot-col"><span>Resources</span><a href="/guides/">Guides</a><a href="/suggest">Suggest a plugin</a><a href="/accounts">Your account</a><a href="/contact">Contact</a></div>
+    <div class="vn-foot-col"><span>Company</span><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:support@vanssay.net">support@vanssay.net</a></div>
+  </div>
+  <div class="vn-wrap vn-foot-bottom"><span>© 2026 Vanssay</span></div>
+</div>
+<!-- /vn:foot -->
+<script src="/guides/guide.js?v=2" defer></script>
+</body>
+</html>

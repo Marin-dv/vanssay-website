@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Why Helium Leaves Your Images on Framer | Vanssay</title>
+<meta name="description" content="Framer already resizes images and converts them to WebP. Moving them to another host rarely saves anything, and can make a page heavier." />
+<!-- Helium isn't released yet: remove this line on every Helium page, and add them to sitemap.xml, when it is. -->
+<meta name="robots" content="noindex" />
+<link rel="canonical" href="https://vanssay.net/helium/guides/images" />
+<link rel="icon" type="image/png" href="/helium/favicon-48.png" sizes="48x48" />
+<link rel="apple-touch-icon" href="/helium/favicon-180.png" />
+<meta property="og:title" content="Why Helium Leaves Your Images on Framer" />
+<meta property="og:description" content="Framer already resizes images and converts them to WebP. Moving them to another host rarely saves anything, and can make a page heavier." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://vanssay.net/helium/guides/images" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/guides/guide.css?v=2" />
+<link rel="stylesheet" href="/helium/guides/helium.css?v=1" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does moving a video also move its cover image?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The cover is part of the video, so Helium makes it and serves it with the files."}}, {"@type": "Question", "name": "Will my images look different if I turn it on?", "acceptedAnswer": {"@type": "Answer", "text": "They shouldn't. Helium serves them at the same sizes, in a lighter format where the browser supports it."}}]}
+</script>
+<link rel="stylesheet" href="/assets/chrome.css?v=1" />
+<script defer src="/assets/chrome.js?v=1"></script>
+</head>
+<body>
+<!-- vn:nav -->
+<div class="vn-shell" role="banner">
+  <div class="vn-nav" id="vn-nav">
+    <a class="vn-brand" href="/"><svg width="24" height="24" viewBox="0 0 40 40" aria-hidden="true"><path d="M6,4H15L27,36H18Z" fill="#16151b"/><path d="M34,4H25L13,36H22Z" fill="#2b50ff"/></svg>Vanssay</a>
+    <div class="vn-links" role="navigation" aria-label="Main">
+      <div class="vn-has-menu">
+        <a class="vn-link" href="/#plugins">Plugins</a>
+        <div class="vn-menu">
+          <div class="vn-mm-group"><span>Reviews &amp; social proof</span><a class="vn-mm-item" href="/reviews/">Reviews</a><a class="vn-mm-item" href="/instagram">Instagram Feed</a></div>
+          <div class="vn-mm-group"><span>Access &amp; traffic control</span><a class="vn-mm-item" href="/geoblock">Bouncer</a><a class="vn-mm-item" href="/router">Router</a></div>
+          <div class="vn-mm-group"><span>Site status</span><a class="vn-mm-item" href="/maintenance">Maintenance Mode <em class="vn-soon">soon</em></a></div>
+          <div class="vn-mm-group vn-mm-wide"><span>Missing one?</span><a class="vn-mm-item" href="/suggest">Suggest a plugin &rarr;</a></div>
+        </div>
+      </div>
+      <a class="vn-link" href="/guides/">Guides</a>
+      <a class="vn-link" href="/contact">Contact</a>
+    </div>
+    <div class="vn-cta"><a href="/accounts" class="vn-btn">Your account →</a></div>
+  </div>
+</div>
+<div class="vn-spacer" aria-hidden="true"></div>
+<!-- /vn:nav -->
+
+<div class="layout">
+<article>
+<p class="eyebrow"><a href="/helium/guides/">Helium guides</a></p>
+<h1>Why images stay on Framer</h1>
+<p class="lead">Framer already resizes your images and converts them to WebP. Moving them rarely saves anything, so Helium leaves them alone unless you ask.</p>
+
+<div class="byline">
+  <span class="av"><img src="/helium/guides/img/bubble-small.webp" alt="" width="34" height="34" /></span>
+  <div>By the <b>Vanssay team</b>. We make Helium. If something here is unclear or wrong, <a href="/contact">tell us</a> and we'll fix the page.</div>
+</div>
+<p class="meta">Updated December 2026 · 2 min read</p>
+<div class="compat">
+  <span><svg class="i-framer" width="12" height="18" viewBox="0 0 24 36" aria-hidden="true"><path fill="#16151b" d="M0 0h24v12H12zM0 12h12l12 12H12v12L0 24z"/></svg>Every plan</span>
+  <span>Off by default</span>
+</div>
+
+<h2 id="framer">What Framer already does</h2>
+
+<p>When you put a photo on a page, Framer doesn't send that file to your visitors. It makes several smaller copies in WebP, and each screen gets the one that fits.</p>
+<p>We checked with a 3.6 MB photo, 3600 px wide, on a test site:</p>
+<div class="tbl"><table>
+<tr><th>What a visitor downloads</th><th>Size</th></tr>
+<tr><td>The original photo</td><td>3.6 MB</td></tr>
+<tr><td>Framer's copy for a desktop screen, 2048 px wide</td><td>0.92 MB</td></tr>
+<tr><td>Framer's copy at 1024 px wide</td><td>0.14 MB</td></tr>
+</table></div>
+<p>So a tool that moves the original photo to another host can make the page heavier, even if it takes traffic off Framer.</p>
+
+<h2 id="video">Why video is different</h2>
+
+<p>Framer sends a video as you uploaded it: same file, same size, on every screen. A phone gets the desktop file. That's where the bandwidth goes, and that's the part Helium changes.</p>
+
+<h2 id="when">When hosting images on Helium makes sense</h2>
+
+<ul>
+<li>Your site is mostly large photos, such as a portfolio or a magazine, and images alone bring you close to your Framer limit.</li>
+<li>You want AVIF, which is often lighter than WebP on photos.</li>
+</ul>
+<p>In those cases, go to <strong>Settings</strong>, then <strong>Images</strong>, and turn on <strong>Host images too</strong>. Helium then serves AVIF and WebP at every size, not the original file.</p>
+
+<figure class="shot">
+  <div class="stage">
+    <img src="/helium/guides/img/images.webp" alt="The Images setting: Host images too, off by default" loading="lazy" width="380" height="150" />
+  </div>
+  <figcaption>Off by default, for the reason above.</figcaption>
+</figure>
+
+<h2 id="instead">What helps more</h2>
+
+<ul>
+<li><strong>Move your videos first.</strong> One 20 MB video weighs as much as about 20 of Framer's desktop photos.</li>
+<li><strong>Replace your GIFs.</strong> A GIF is often heavier than the same clip as a video. Upload it as an MP4 instead.</li>
+<li><strong>Avoid images inside text code or custom embeds.</strong> Framer can't resize those.</li>
+</ul>
+
+<h2 id="faq">Common questions</h2>
+<details><summary>Does moving a video also move its cover image?</summary><p>Yes. The cover is part of the video, so Helium makes it and serves it with the files.</p></details>
+<details><summary>Will my images look different if I turn it on?</summary><p>They shouldn&#x27;t. Helium serves them at the same sizes, in a lighter format where the browser supports it.</p></details>
+
+<div class="endcta">
+  <div class="t"><b>Helium is coming to the Framer Marketplace.</b> These guides follow the version we're finishing, so a label may still change.</div>
+  <a class="btn btn-green" href="/contact">Ask us a question</a>
+</div>
+
+<div class="next">
+  <a href="/helium/guides/subtitles"><span>Previous</span><b>Subtitles</b></a>
+  <a href="/helium/guides/domain-lock"><span>Next</span><b>Lock videos to your domains</b></a>
+</div>
+</article>
+
+<aside class="rail">
+  <div class="toc-t">On this page</div>
+  <nav>
+    <a href="#framer">What Framer does</a>
+    <a href="#video">Why video is different</a>
+    <a href="#when">When to turn it on</a>
+    <a href="#instead">What to do instead</a>
+    <a href="#faq">Common questions</a>
+  </nav>
+  <div class="rail-sec">
+    <div class="toc-t">Related guides</div>
+    <nav>
+      <a href="/helium/guides/getting-started">Getting started</a>
+      <a href="/helium/guides/usage">Usage and limits</a>
+      <a href="/helium/guides/library">The Library</a>
+    </nav>
+  </div>
+  <a class="rail-try" href="/helium/guides/"><img src="/helium/guides/img/bubble-small.webp" alt="" width="40" height="40" loading="lazy" />See all the <b>Helium</b> guides &rarr;</a>
+</aside>
+</div>
+
+<!-- vn:foot -->
+<div class="vn-foot" role="contentinfo">
+  <div class="vn-wrap vn-foot-grid">
+    <div class="vn-foot-brand">
+      <a class="vn-brand" href="/"><svg width="20" height="20" viewBox="0 0 40 40" aria-hidden="true"><path d="M6,4H15L27,36H18Z" fill="#16151b"/><path d="M34,4H25L13,36H22Z" fill="#2b50ff"/></svg>Vanssay</a>
+      <p>Focused plugins for Framer sites. Made in Nantes, France.</p>
+    </div>
+    <div class="vn-foot-col"><span>Plugins</span><a href="/reviews/">Reviews</a><a href="/instagram">Instagram Feed</a><a href="/geoblock">Bouncer</a><a href="/router">Router</a></div>
+    <div class="vn-foot-col"><span>Resources</span><a href="/guides/">Guides</a><a href="/suggest">Suggest a plugin</a><a href="/accounts">Your account</a><a href="/contact">Contact</a></div>
+    <div class="vn-foot-col"><span>Company</span><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:support@vanssay.net">support@vanssay.net</a></div>
+  </div>
+  <div class="vn-wrap vn-foot-bottom"><span>© 2026 Vanssay</span></div>
+</div>
+<!-- /vn:foot -->
+<script src="/guides/guide.js?v=2" defer></script>
+</body>
+</html>
