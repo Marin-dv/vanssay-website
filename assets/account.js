@@ -98,7 +98,7 @@
         { key: "pro", name: "Pro", price: { month: "$17.99" }, choice: { month: "pro" },
           feats: ["10 feeds, up to 18 posts", "Daily auto-sync, 10 manual/day", "50,000 feed views / month", "Priority support"] },
       ],
-      lifetime: { price: "$149", from: ["free", "expired"],
+      lifetime: { price: "$99", from: ["free", "expired"],
         desc: "2 feeds forever, up to 12 posts each, weekly auto-sync and 50,000 feed views a month. No subscription, ever." },
       fine: "Monthly plans start with a 7-day free trial. Cancel during it and you’re never charged.",
     },
