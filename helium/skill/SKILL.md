@@ -157,7 +157,7 @@ The user opens the video in **Videos**, On Helium, presses **Replace file** and 
 
 ### Not in Helium
 
-Subtitles, adaptive streaming, a custom video domain, using your own storage, hosting images and handing a workspace to another owner are not available. Say so if asked, and don't describe how to do them in Helium.
+Subtitles, adaptive streaming, a custom video domain, using your own storage and handing a workspace to another owner are not available. Say so if asked, and don't describe how to do them in Helium.
 
 ### Put a Library video on a page
 
@@ -191,6 +191,10 @@ One plan per workspace, paid by its Owner. Everyone invited uses it for free.
 - A client who will run the site alone should own the workspace and invite the freelancer as Admin or Editor. A client who stays with the freelancer can be a Viewer in the freelancer's workspace, but sees all its sites.
 - A site belongs to one workspace. Moving it changes which plan pays, not the links.
 - Disconnecting a site that isn't open in Framer stops its videos after 30 days. It can be reconnected until then. To keep the videos, open that site first and put them back on Framer.
+
+### Images
+
+Helium also serves PNG, JPEG, WebP and AVIF images. The user opens **Media**, then **Images**, and presses **Move**. A moved image fill becomes a **Helium image** layer (the `HeliumImage` code component) inside the same frame: never remove that layer or set its Link by hand. **Back to Framer** on the image puts the fill back. CMS Image fields get a `(CDN)` field, which is bound to the **Link** of a HeliumImage layer. SVGs, GIFs and frames with a different image on another breakpoint stay on Framer. Free has 20 images on top of its 3 videos.
 
 ## Plans
 

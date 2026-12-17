@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Why Helium Leaves Your Images on Framer | Vanssay</title>
-<meta name="description" content="Framer already resizes images and converts them to WebP. Moving them to another host rarely saves anything, and can make a page heavier." />
+<title>Images on Helium | Vanssay</title>
+<meta name="description" content="Move your Framer images to Helium: what happens to each image, how to undo it, how CMS images work, and when it's worth doing." />
 <!-- Helium isn't released yet: remove this line on every Helium page, and add them to sitemap.xml, when it is. -->
 <meta name="robots" content="noindex" />
 <link rel="canonical" href="https://vanssay.net/helium/guides/images" />
 <link rel="icon" type="image/png" href="/helium/favicon-48.png?v=2" sizes="48x48" />
 <link rel="apple-touch-icon" href="/helium/favicon-180.png?v=2" />
-<meta property="og:title" content="Why Helium Leaves Your Images on Framer" />
-<meta property="og:description" content="Framer already resizes images and converts them to WebP. Moving them to another host rarely saves anything, and can make a page heavier." />
+<meta property="og:title" content="Images on Helium" />
+<meta property="og:description" content="Move your Framer images to Helium: what happens to each image, how to undo it, how CMS images work, and when it's worth doing." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://vanssay.net/helium/guides/images" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="/guides/guide.css?v=2" />
 <link rel="stylesheet" href="/helium/guides/helium.css?v=4" />
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does moving a video also move its cover image?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The cover is part of the video, so Helium makes it and serves it with the files."}}, {"@type": "Question", "name": "Will my images look different if I turn it on?", "acceptedAnswer": {"@type": "Answer", "text": "They shouldn't. Helium serves them at the same sizes, in a lighter format where the browser supports it."}}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Will my images look different?","acceptedAnswer":{"@type":"Answer","text":"They shouldn't. The image fills the same frame, with the same corners."}},{"@type":"Question","name":"Can I go back to Framer's image?","acceptedAnswer":{"@type":"Answer","text":"Yes. Open the image in Helium and press Back to Framer. The frame gets its original image fill again."}}]}
 </script>
 <link rel="stylesheet" href="/assets/chrome.css?v=1" />
 <script defer src="/assets/chrome.js?v=1"></script>
@@ -52,8 +52,8 @@
 <div class="layout">
 <article>
 <p class="eyebrow"><a href="/helium/guides/">Helium guides</a></p>
-<h1>Why images stay on Framer</h1>
-<p class="lead">Framer already resizes your images and converts them to WebP. Moving them rarely saves anything, so Helium leaves them alone unless you ask.</p>
+<h1>Images on Helium</h1>
+<p class="lead">Images move like videos do. Helium makes a few sizes of each one, serves them from the CDN, and you can put Framer's image back at any time.</p>
 
 <div class="byline">
   <span class="av"><img src="/helium/guides/img/bubble-small.webp" alt="" width="34" height="34" /></span>
@@ -62,57 +62,49 @@
 <p class="meta">Updated December 2026 · 2 min read</p>
 <div class="compat">
   <span><svg class="i-framer" width="12" height="18" viewBox="0 0 24 36" aria-hidden="true"><path fill="#16151b" d="M0 0h24v12H12zM0 12h12l12 12H12v12L0 24z"/></svg>Every plan</span>
-  <span>Off by default</span>
+  <span>PNG, JPEG, WebP, AVIF</span>
 </div>
 
 <div class="askai">
   <div class="askai-t"><b>Let Claude check your site</b><a href="/helium/guides/claude-skill">Needs the Helium skill</a></div>
-  <p id="ask">Use the Helium skill. In this project, what uses more bandwidth, images or videos? <mark>[paste its link]</mark>. Tell me if moving images is worth it.</p>
+  <p id="ask">Use the Helium skill. In this project, what uses more bandwidth, images or videos? <mark>[paste its link]</mark>. Tell me if moving my images is worth it too.</p>
   <button class="btn btn-line" type="button" data-copy="ask">Copy the prompt</button>
 </div>
 
-<h2 id="framer">What Framer already does</h2>
+<h2 id="move">Move an image</h2>
 
-<p>When you put a photo on a page, Framer doesn't send that file to your visitors. It makes several smaller copies in WebP, and each screen gets the one that fits.</p>
-<p>We checked with a 3.6 MB photo, 3600 px wide, on a test site:</p>
-<div class="tbl"><table>
-<tr><th>What a visitor downloads</th><th>Size</th></tr>
-<tr><td>The original photo</td><td>3.6 MB</td></tr>
-<tr><td>Framer's copy for a desktop screen, 2048 px wide</td><td>0.92 MB</td></tr>
-<tr><td>Framer's copy at 1024 px wide</td><td>0.14 MB</td></tr>
-</table></div>
-<p>So a tool that moves the original photo to another host can make the page heavier, even if it takes traffic off Framer.</p>
+<ol>
+<li>Open Helium, go to <strong>Media</strong>, then <strong>Images</strong>.</li>
+<li>Press <strong>Move</strong> next to an image, or <strong>Move all</strong>.</li>
+<li>Publish your site.</li>
+</ol>
+<p>Framer only accepts its own files as an image fill, so Helium puts a small <strong>Helium image</strong> layer inside the same frame and clears the fill. It has the frame's size and corners, and it loads the size each screen needs.</p>
+<p>To go back, open the image and press <strong>Back to Framer</strong>.</p>
 
-<h2 id="video">Why video is different</h2>
+<h2 id="cms">Images in the CMS</h2>
 
-<p>Framer sends a video as you uploaded it: same file, same size, on every screen. A phone gets the desktop file. That's where the bandwidth goes, and that's the part Helium changes.</p>
+<ol>
+<li>In <strong>Media</strong>, then <strong>Images</strong>, open <strong>CMS</strong> and press <strong>Move</strong> next to the field. Helium adds a new field ending in <strong>(CDN)</strong>. Your original field stays.</li>
+<li>In your collection list, add the <strong>HeliumImage</strong> component where the image goes, and make it fill its frame.</li>
+<li>Click the <strong>+</strong> next to <strong>Link</strong>, then <strong>Set variable</strong>, then the <strong>(CDN)</strong> field.</li>
+</ol>
 
-<h2 id="when">When hosting images on Helium makes sense</h2>
-
-<ul>
-<li>Your site is mostly large photos, such as a portfolio or a magazine, and images alone bring you close to your Framer limit.</li>
-<li>You want AVIF, which is often lighter than WebP on photos.</li>
-</ul>
-<p>In those cases, go to <strong>Settings</strong>, then <strong>Images</strong>, and turn on <strong>Host images too</strong>. Helium then serves AVIF and WebP at every size, not the original file.</p>
-
-<figure class="shot">
-  <div class="stage">
-    <img src="/helium/guides/img/images.webp" alt="The Images setting: Host images too, off by default" loading="lazy" width="380" height="150" />
-  </div>
-  <figcaption>Off by default, for the reason above.</figcaption>
-</figure>
-
-<h2 id="instead">What helps more</h2>
+<h2 id="left">What stays on Framer</h2>
 
 <ul>
-<li><strong>Move your videos first.</strong> One 20 MB video weighs as much as about 20 of Framer's desktop photos.</li>
-<li><strong>Replace your GIFs.</strong> A GIF is often heavier than the same clip as a video. Upload it as an MP4 instead.</li>
-<li><strong>Avoid images inside text code or custom embeds.</strong> Framer can't resize those.</li>
+<li>SVGs, which are sharp at any size already.</li>
+<li>GIFs, which would lose their animation.</li>
+<li>A frame that shows a different image on another breakpoint.</li>
 </ul>
+
+<h2 id="when">Is it worth it?</h2>
+
+<p>Framer already resizes images and converts them to WebP, so images are rarely where most of your bandwidth goes. Framer sends a video as you uploaded it, on every screen. Move your videos first, then your images if your site is heavy on photos.</p>
 
 <h2 id="faq">Common questions</h2>
+<details><summary>Will my images look different?</summary><p>They shouldn&#x27;t. The image fills the same frame, with the same corners.</p></details>
+<details><summary>How many images can I move?</summary><p>20 on Free, on top of your 3 videos. Pro and Agency have no limit.</p></details>
 <details><summary>Does moving a video also move its cover image?</summary><p>Yes. The cover is part of the video, so Helium makes it and serves it with the files.</p></details>
-<details><summary>Will my images look different if I turn it on?</summary><p>They shouldn&#x27;t. Helium serves them at the same sizes, in a lighter format where the browser supports it.</p></details>
 
 <div class="endcta">
   <div class="t"><b>Helium is coming to the Framer Marketplace.</b> These guides follow the version we're finishing, so a label may still change.</div>
