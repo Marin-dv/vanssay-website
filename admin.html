@@ -38,7 +38,7 @@
       --crit:#c22a2a; --crit-mark:#d03b3b; --crit-soft:#fce9e9;
       --pink:#b4235f; --pink-soft:#fde9f1;
       --c-reviews:#2a78d6; --c-instagram:#e87ba4; --c-bouncer:#008300; --c-router:#6250d6; --c-grl:#eda100; --c-hlc:#0f8f9c;
-      --c-rwf:#0f8f8f; --c-rwx:#b04a1f; --c-rfr:#a3329e;
+      --c-rwf:#0f8f8f; --c-rwx:#b04a1f; --c-rfr:#a3329e; --c-helium:#5c7a00;
       --c-framer:#0a7cff; --c-webflow:#4353ff; --c-wix:#1d1d1f; --c-web:#7a7980;
       --c-vpn:#2a78d6; --c-ink:#2a2930; --c-ctx:#dcdbd6; --c-accent:#2b50ff; --c-other:#a9a8a2;
       --grid:#edece8; --axis:#cdccc6; --band:rgba(22,21,27,.045);
@@ -64,7 +64,7 @@
         --crit:#f27272; --crit-mark:#d03b3b; --crit-soft:rgba(208,59,59,.18);
         --pink:#f28bb5; --pink-soft:rgba(213,81,129,.18);
         --c-reviews:#3987e5; --c-instagram:#d55181; --c-bouncer:#008300; --c-router:#9085e9; --c-grl:#c98500; --c-hlc:#1b9eab;
-        --c-rwf:#2fb3b3; --c-rwx:#e0703f; --c-rfr:#d26acd;
+        --c-rwf:#2fb3b3; --c-rwx:#e0703f; --c-rfr:#d26acd; --c-helium:#9bbd2e;
         --c-framer:#4da3ff; --c-webflow:#7c86ff; --c-wix:#e9e9ec; --c-web:#8e8d95;
         --c-vpn:#3987e5; --c-ink:#e4e4e8; --c-ctx:#34343a; --c-accent:#5b7cff; --c-other:#5c5c63;
         --grid:#222226; --axis:#3a3a40; --band:rgba(255,255,255,.05);
@@ -85,7 +85,7 @@
       --crit:#f27272; --crit-mark:#d03b3b; --crit-soft:rgba(208,59,59,.18);
       --pink:#f28bb5; --pink-soft:rgba(213,81,129,.18);
       --c-reviews:#3987e5; --c-instagram:#d55181; --c-bouncer:#008300; --c-router:#9085e9; --c-grl:#c98500; --c-hlc:#1b9eab;
-      --c-rwf:#2fb3b3; --c-rwx:#e0703f; --c-rfr:#d26acd;
+      --c-rwf:#2fb3b3; --c-rwx:#e0703f; --c-rfr:#d26acd; --c-helium:#9bbd2e;
       --c-framer:#4da3ff; --c-webflow:#7c86ff; --c-wix:#e9e9ec; --c-web:#8e8d95;
       --c-vpn:#3987e5; --c-ink:#e4e4e8; --c-ctx:#34343a; --c-accent:#5b7cff; --c-other:#5c5c63;
       --grid:#222226; --axis:#3a3a40; --band:rgba(255,255,255,.05);
@@ -703,6 +703,15 @@
       .side, .top, .ch-bar .ib { display:none !important; }
       .app { display:block; } .main { margin:0; border:0; overflow:visible; }
     }
+    .he-costs{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums;min-width:760px}
+    .he-costs th{font-weight:500;text-align:left;opacity:.6;padding:0 8px 8px}
+    .he-costs td{padding:10px 8px;border-top:1px solid rgba(128,128,128,.16);vertical-align:top}
+    .he-costs .r{text-align:right;white-space:nowrap}
+    .he-costs b{font-weight:600}
+    .he-costs small{display:block;opacity:.62;margin-top:3px;max-width:340px;line-height:1.4}
+    .he-costs .he-zero{color:var(--good)}
+    .he-costs .he-due{color:var(--crit)}
+    .he-costs tfoot td{font-weight:600}
   </style>
 </head>
 <body>
@@ -796,6 +805,7 @@ const PRODUCTS = [
   { key: "reviews-webflow", label: "Reviews for Webflow", route: "reviews-webflow", base: "/reviews-webflow", icon: "star", c: "--c-rwf", cache: false, activity: null, tiers: ["free", "starter", "pro"], platforms: ["webflow"], billing: "accounts" },
   { key: "reviews-wix", label: "Google Reviews 2027", route: "reviews-wix", base: "/reviews-wix", icon: "star", c: "--c-rwx", cache: false, activity: null, tiers: [], platforms: ["wix"], billing: "wix" },
   { key: "reviews-framer", label: "Google Reviews 2027 · Framer", nav: "Reviews 2027", route: "reviews-framer", base: "/reviews-framer", icon: "star", c: "--c-rfr", cache: false, activity: ["/admin/owners", "owners"], tiers: ["free", "starter", "pro"], platforms: ["framer"], billing: "accounts" },
+  { key: "helium", label: "Helium", route: "helium", base: "/helium", icon: "play", c: "--c-helium", cache: false, activity: ["/admin/owners", "owners"], tiers: ["free", "pro", "ultra"], platforms: ["framer"], billing: "accounts" },
 ];
 const PROD = Object.fromEntries(PRODUCTS.map((p) => [p.key, p]));
 // Products with Vanssay accounts: the Users page, the account drawer and the plan overrides.
@@ -899,7 +909,7 @@ const todayKey = () => new Date().toISOString().slice(0, 10);
 const isLifetime = (b) => b === "lifetime" || String(b || "").startsWith("lifetime_");
 // Reviews sells its `ultra` tier as "Agency"; the key stays `ultra` everywhere else.
 // Wix's top plan is "business", folded onto `ultra` where plans are counted together.
-const tierLabel = (plan, product) => (plan === "ultra" && product === "reviews" ? "Agency" : plan === "ultra" && product === "reviews-wix" ? "Business" : cap(plan || "free"));
+const tierLabel = (plan, product) => (plan === "ultra" && (product === "reviews" || product === "helium") ? "Agency" : plan === "ultra" && product === "reviews-wix" ? "Business" : cap(plan || "free"));
 const wixPlanBadge = (plan) => `<span class="bdg ${plan === "business" ? "ultra" : esc(plan || "free")}">${esc(cap(plan || "free"))}</span>`;
 const cycleLabel = (c) => (!c ? "" : /YEAR|ANNUAL/i.test(c) ? "yearly" : /MONTH/i.test(c) ? "monthly" : String(c).toLowerCase());
 function planBadge(plan, billing, product) {
@@ -2080,8 +2090,9 @@ async function loadAttention(fresh) {
       get("/instagram/admin/outreach", o), get("/instagram/admin/free-on-domain", o), get("/admin/suggestions?limit=200", o),
       get("/admin/expenses", o), get("/instagram/admin/expenses", o), wixOverview(o),
       get(PROD["reviews-framer"].base + "/admin/overview", o),
+      get("/helium/admin/overview", o), get("/helium/admin/costs", o),
     ]);
-    const [comp, rdiag, diag, reach, freeDom, sug, rexp, iexp, wix, rfr] = rs.map(val);
+    const [comp, rdiag, diag, reach, freeDom, sug, rexp, iexp, wix, rfr, hel, helCost] = rs.map(val);
     const items = [], meta = {};
     if (comp) {
       const today = comp.today;
@@ -2137,6 +2148,15 @@ async function loadAttention(fresh) {
       if (hidden) items.push({ ...F, level: "info", title: `${plural(hidden, "own domain")} hiding a free Google Reviews 2027 widget`, detail: "Built and published, but the Free plan only shows on .framer.website addresses: the warmest upgrade conversations.", href: "#/reviews-framer/sites" });
       meta["reviews-framer"] = bad ? ["warn", bad] : hidden ? ["info", hidden] : null;
     }
+    if (hel && hel.encoder) {
+      const H = { k: "Framer", prod: "helium" }, e = hel.encoder;
+      const stuck = e.queued && e.oldestQueuedAt && Date.now() - new Date(e.oldestQueuedAt) > 30 * 60000;
+      if (stuck) items.push({ ...H, level: "critical", title: `${plural(e.queued, "video")} waiting to be encoded for Helium`, detail: "The oldest has waited over 30 minutes. The encoder runs on your PC: check that it is on.", href: "#/helium" });
+      if (e.failed) items.push({ ...H, level: "warning", title: `${plural(e.failed, "Helium video")} failed to encode`, detail: "The Videos tab has the error for each.", href: "#/helium/videos" });
+      const paid = helCost ? sum(helCost.lines || [], (l) => l.cost) : 0, near = helCost ? (helCost.lines || []).filter((l) => l.used >= l.free * 0.8) : [];
+      if (paid || near.length) items.push({ ...H, level: "warning", title: paid ? `Helium costs ${usd(paid)} this month` : `Helium is close to a free Cloudflare limit`, detail: near.length ? near.map((l) => l.label).join(", ") + ": at 80% of the free allowance or more." : "Usage is above Cloudflare's free allowance.", href: "#/helium/costs" });
+      meta.helium = stuck || e.failed ? ["warn", e.failed + (stuck ? e.queued : 0)] : null;
+    }
     if (sug) {
       const wk = (sug.recent || []).filter((s) => Date.now() - new Date(s.createdAt) < 7 * 86400000).length;
       if (wk) items.push({ level: "info", title: `${plural(wk, "new plugin idea")} this week`, detail: "From the “Suggest a plugin” form on vanssay.net.", href: "#/suggestions", k: "Growth" });
@@ -2169,7 +2189,7 @@ function paintAttentionMeta() {
   const m = { ...(ATTN.meta || {}) };
   const its = scopedAttention(), urgent = its.filter((x) => x.level !== "info").length;
   m.home = urgent ? [its.some((x) => x.level === "critical") ? "crit" : "warn", urgent] : null;
-  for (const id of ["home", "compliance", "instagram", "reviews-wix", "reviews-framer", "suggestions", "costs"]) setMeta(id, m[id] ? `<span class="cnt ${m[id][0]}">${esc(m[id][1])}</span>` : "");
+  for (const id of ["home", "compliance", "instagram", "reviews-wix", "reviews-framer", "helium", "suggestions", "costs"]) setMeta(id, m[id] ? `<span class="cnt ${m[id][0]}">${esc(m[id][1])}</span>` : "");
   setMeta("system", m.system ? `<span class="sdot ${m.system === "good" ? "" : m.system}" title="${m.system === "good" ? "All good" : "Needs a look"}"></span>` : "");
 }
 function setMeta(id, html) { const el = document.querySelector(`[data-meta="${id}"]`); if (el) el.innerHTML = html || ""; }
@@ -2353,12 +2373,13 @@ async function renderDrawer(id, prefer, keep) {
     root.querySelector("[data-dwx]").onclick = closeUser;
     root.querySelector("[data-dwclose]").onclick = closeUser;
   }
-  const [rs, igR, gbR, rtR, rfR] = await Promise.all([
+  const [rs, igR, gbR, rtR, rfR, heR] = await Promise.all([
     Promise.allSettled(ACCT_PRODUCTS.map((p) => acct("/users/" + id, p.key, { quiet: true }))),
     get("/instagram/admin/users/" + id, { quiet: true }).then((x) => x, () => null),
     get("/geoblock/admin/sites", { quiet: true }).then((x) => x, () => null),
     get("/router/admin/sites", { quiet: true }).then((x) => x, () => null),
     get("/reviews-framer/admin/owners", { quiet: true }).then((x) => x, () => null),
+    get("/helium/admin/owners", { quiet: true }).then((x) => x, () => null),
   ]);
   if (drawerFor !== id || !root.isConnected) return;
   const dets = {};
@@ -2376,6 +2397,7 @@ async function renderDrawer(id, prefer, keep) {
   const bSites = gbR ? (gbR.sites || []).filter((s) => s.userId === id) : [];
   const rSites = rtR ? (rtR.sites || []).filter((s) => s.userId === id) : [];
   const rfOwner = rfR ? (rfR.owners || []).find((o) => o.userId === id) || null : null;
+  const heOwner = heR ? (heR.owners || []).find((o) => o.userId === id) || null : null;
   const totalViews = rv ? sum(rv.views, (v) => v.views) : 0;
   const totalClicks = rv ? sum(rv.pages, (p) => p.poweredClicks) : 0;
   const uses = {
@@ -2385,6 +2407,7 @@ async function renderDrawer(id, prefer, keep) {
     router: (dets.router && dets.router.plan !== "free") || rSites.length > 0,
     "reviews-webflow": !!dets["reviews-webflow"] && dets["reviews-webflow"].plan !== "free",
     "reviews-framer": (!!dets["reviews-framer"] && dets["reviews-framer"].plan !== "free") || !!rfOwner,
+    helium: (!!dets.helium && dets.helium.plan !== "free") || !!heOwner,
   };
   const allSubs = ACCT_PRODUCTS.flatMap((p) => (dets[p.key] ? dets[p.key].subscriptions : []).map((s) => ({ ...s, product: p })));
   const days = Math.floor((Date.now() - new Date(u.createdAt)) / 86400000);
@@ -2447,6 +2470,11 @@ async function renderDrawer(id, prefer, keep) {
           { key: "host", label: "Published on", v: rfrSite }, { key: "zone", label: "Kind", v: (s) => (s.zone === "framer" ? "Framer address" : "Own domain") },
           { key: "shown", label: "Shown", v: (s) => (s.shown ? "Yes" : `<span class="bdg warn">No, Free plan</span>`) }] }) })}
         ${o.projects.length ? `<p class="note" style="margin-top:6px">Inserted in Framer: ${esc(o.projects.join(", "))}</p>` : ""}`);
+    }
+    if (k === "helium" && uses.helium) {
+      const o = heOwner || { videos: 0, sites: [], storedBytes: 0, bytesMonth: 0, playsMonth: 0 };
+      blocks.push(`${sec(`<span class="pc paid" style="--c:var(--c-helium)"><i></i>Helium</span>`, { sub: `${plural(o.videos, "video")} · ${plural(o.sites.length, "site")}` })}
+        ${card({ body: `<div class="kv"><span>Sites</span><span>${o.sites.length ? esc(o.sites.join(", ")) : "none"}</span></div><div class="kv"><span>Stored</span><span>${heSize(o.storedBytes)}</span></div><div class="kv"><span>Served this month</span><span>${heSize(o.bytesMonth)} · ${plural(o.playsMonth, "play")}</span></div>` })}`);
     }
     if (k === "router" && uses.router) {
       blocks.push(`${sec(`<span class="pc paid" style="--c:var(--c-router)"><i></i>Router</span>`, { sub: plural(rSites.length, "routed site") })}
@@ -2953,6 +2981,7 @@ async function pageHome(ctx) {
     router: (b, d) => d ? [["Routed sites", `${fmt(d.configs.enabled)} on <span class="muted">/ ${fmt(d.configs.total)}</span>`], ["Redirects · mo", fmt(d.thisMonth.redirected)], ["Checked · mo", fmt(d.thisMonth.visits)]] : [["Domain data", "unavailable"]],
     "reviews-webflow": (b, d) => d ? [["Businesses", fmt(d.businesses)], ["Reviews synced", fmt(d.reviews)], ["Widgets", fmt(d.widgets)]] : [["Domain data", "unavailable"]],
     "reviews-framer": (b, d) => d && d.widgetsBy ? [["Businesses", `${fmt(d.businesses)} <span class="muted">· ${fmt(d.reviews)} reviews</span>`], ["Live widgets · 30d", `${fmt(d.widgetsBy.live30d)} <span class="muted">/ ${fmt(d.widgets)}</span>`], ["Published sites", `${fmt(d.sites.total)}${d.sites.customHidden ? ` <span class="muted">· ${fmt(d.sites.customHidden)} hidden by Free</span>` : ""}`]] : [["Domain data", "unavailable"]],
+    helium: (b, d) => d && d.videos ? [["Videos", `${fmt(d.videos.total)} <span class="muted">· ${heSize(d.videos.storedBytes)}</span>`], ["Plays · mo", fmt(d.traffic.month.plays)], ["Served · mo", heSize(d.traffic.month.bytes)]] : [["Domain data", "unavailable"]],
     "reviews-wix": (b, d) => d ? [["Live installs", `${fmt(d.installs.live)} <span class="muted">· +${fmt(d.installs.newThisMonth)} this month</span>`], ["Widget views · 30d", fmt(d.views.last30d)], ["Aria calls · 30d", fmt(d.aria.last30d)]] : [["Domain data", "unavailable"]],
   };
 
@@ -3301,9 +3330,9 @@ async function pageCosts(ctx) {
   // Reviews reads Apify's own settled cost per run; Instagram computes it from the
   // per-item price (its scrape uses the sync endpoint, which never returns the run
   // object). Both are shown, and the estimate is labelled as one.
-  const rs = await Promise.allSettled([get("/admin/expenses"), get("/instagram/admin/expenses")]);
+  const rs = await Promise.allSettled([get("/admin/expenses"), get("/instagram/admin/expenses"), get("/helium/admin/costs"), get("/helium/admin/overview")]);
   if (!ctx.live()) return;
-  const [rev, ig] = rs.map(val);
+  const [rev, ig, heCost, heOv] = rs.map(val);
   if (!rev && !ig) throw new Error(why(rs[0]) || "Expenses unavailable");
   // If the Reviews backend doesn't report the Apify cycle itself, rebuild it
   // from the scrape ledger (the newest 200 runs, far more than one cycle holds).
@@ -3348,7 +3377,9 @@ async function pageCosts(ctx) {
     : "";
   const SRC = { trustpilot: "Trustpilot", google: "Google", profile: "IG profile", post: "IG posts" };
   const periodWord = cycleAligned ? "this cycle" : "this month";
-  paint(ctx, `${pageHead({ title: "Costs", sub: "Everything paid to Apify for scraping, across every plugin. Cache misses only: a cached widget load is free." })}
+  paint(ctx, `${pageHead({ title: "Costs", sub: "What the products cost to run: Cloudflare for Helium's videos, Apify for scraping." })}
+    ${heCost ? heCostCard(heCost, heOv) : card({ title: "Helium", body: unavailable("Helium's costs", rs[2]), cls: "mb" })}
+    <h2 style="font-size:15px;margin:26px 0 12px">Apify · Reviews and Instagram</h2>
     ${failBanner}
     ${kpis([
       { label: `Spend · ${periodWord}`, value: usd(total), hero: true, sub: cycle ? `${esc(cycle)} · ${plural(tp.requests + gg.requests + igProf.requests + igPost.requests, "paid scrape")}` : plural(tp.requests + gg.requests + igProf.requests + igPost.requests, "paid scrape") },
@@ -4040,6 +4071,109 @@ async function pageReviewsWebflow(ctx) {
           { key: "createdAt", label: "Joined", v: (u) => `${date(u.createdAt)}<span class="sub">${ago(u.createdAt)}</span>`, csv: (u) => u.createdAt },
         ] }) })}`);
   }
+}
+
+/* ── Helium ────────────────────────────────────────────────────────────────────
+   Video CDN for Framer sites (products/helium). Accounts + Stripe go through Vanssay
+   Accounts (product helium, Agency = ultra); its own backend answers videos, traffic,
+   the encoding queue and the live Cloudflare bill. */
+const HE_TABS = [["overview", "Overview"], ["accounts", "Accounts"], ["videos", "Videos"], ["costs", "Costs"]];
+function heSize(b) {
+  b = Number(b || 0);
+  const u = ["B", "KB", "MB", "GB", "TB"]; let i = 0;
+  while (b >= 1000 && i < u.length - 1) { b /= 1000; i++; }
+  return (i && b < 10 ? b.toFixed(1) : Math.round(b)) + " " + u[i];
+}
+function heCostCard(c, d) {
+  const amount = (l, v) => (l.unit === "gb" ? heSize(v * 1e9) : fmt(Math.round(v)));
+  const per = (l) => (l.period === "day" ? " a day" : " a month");
+  const rows = (c.lines || []).map((l) => {
+    const pct = l.free ? (l.used / l.free) * 100 : 0;
+    return { item: l.label, note: l.note, helium: amount(l, l.helium) + (l.id === "workers" ? " this month" : ""), used: amount(l, l.used), free: amount(l, l.free) + per(l), pct, price: l.price, cost: l.cost };
+  });
+  if (d && d.traffic) rows.push({ item: "Bandwidth to visitors", note: `${plural(d.traffic.month.plays, "play")} this month. Cloudflare doesn't charge for egress.`, helium: heSize(d.traffic.month.bytes), used: "–", free: "Unlimited", pct: null, price: "Free", cost: 0 });
+  rows.push({ item: "Encoding", note: "ffmpeg on your own PC. Electricity aside, nothing.", helium: d && d.videos ? plural(d.videos.total, "video") : "–", used: "–", free: "–", pct: null, price: "Free", cost: 0 });
+  rows.push({ item: "API and database", note: "Run on the server you already have for the other products: no extra bill.", helium: "–", used: "–", free: "–", pct: null, price: "Included", cost: 0 });
+  const total = sum(rows, (r) => r.cost);
+  const body = `${c.error ? alertBox("warning", "Cloudflare's numbers couldn't be read", esc(c.error)) : ""}
+    <div style="overflow-x:auto"><table class="he-costs"><thead><tr><th>What</th><th class="r">Helium</th><th class="r">Whole account</th><th class="r">Free</th><th class="r">Free used</th><th>Beyond that</th><th class="r">You pay</th></tr></thead>
+    <tbody>${rows.map((r) => `<tr><td><b>${esc(r.item)}</b><small>${esc(r.note)}</small></td><td class="r">${esc(r.helium)}</td><td class="r">${esc(r.used)}</td><td class="r">${esc(r.free)}</td><td class="r">${r.pct == null ? "–" : r.pct > 0 && r.pct < 0.1 ? "<0.1%" : (r.pct < 10 ? r.pct.toFixed(1) : Math.round(r.pct)) + "%"}</td><td>${esc(r.price)}</td><td class="r"><b class="${r.cost ? "he-due" : "he-zero"}">${usd(r.cost)}</b></td></tr>`).join("")}</tbody>
+    <tfoot><tr><td colspan="6">Total this month, so far</td><td class="r"><b>${usd(total)}</b></td></tr></tfoot></table></div>`;
+  return card({ title: "Helium · this month", sub: "live from Cloudflare", cls: "mb",
+    info: "<p>Cloudflare's free allowances are per Cloudflare account, so they are measured against everything on the account; the Helium column is this product's share. Figures refresh every 5 minutes and Cloudflare's own analytics can lag, storage by up to a day. Stripe fees on sales are not counted here.</p>", body });
+}
+async function pageHelium(ctx) {
+  const p = PROD.helium, tab = ctx.r.tab, B = p.base + "/admin";
+  const head = () => productHead(p, "The Helium plugin for Framer: a site's videos, compressed and served from Cloudflare.", HE_TABS, tab);
+  if (tab === "costs") {
+    const rs = await Promise.allSettled([get(B + "/costs"), get(B + "/overview")]);
+    if (!ctx.live()) return;
+    const [c, d] = rs.map(val);
+    if (!c) throw new Error(why(rs[0]) || "Costs unavailable");
+    paint(ctx, head() + heCostCard(c, d));
+    return;
+  }
+  if (tab === "accounts") {
+    const [ud, od] = await Promise.all([acct("/users?pageSize=1000", p.key), get(B + "/owners")]);
+    if (!ctx.live()) return;
+    const users = new Map(ud.users.map((u) => [u.id, u]));
+    const rows = od.owners.map((o) => ({ ...o, user: users.get(o.userId) || null }));
+    paint(ctx, `${head()}
+      ${card({ flush: true, body: table({ rows, noun: "workspaces", searchPh: "Search email, workspace or site…", search: (r) => [r.email, r.workspace, ...r.sites].join(" "), sort: { key: "lastActive", dir: "desc" }, csv: "helium-accounts.csv",
+        onRow: (r) => (r.user ? openUser(r.userId, p.key) : null), empty: "Nobody has used it yet.",
+        cols: [
+          { key: "email", label: "Owner", v: (r) => esc(r.email || "–") },
+          { key: "workspace", label: "Workspace", v: (r) => esc(r.workspace) },
+          { key: "plan", label: "Plan", v: (r) => esc(tierLabel(r.user ? r.user.plan : "free", p.key)) },
+          { key: "videos", label: "Videos", r: true, v: (r) => fmt(r.videos) },
+          { key: "sites", label: "Sites", v: (r) => (r.sites.length ? esc(r.sites.join(", ")) : "–") },
+          { key: "members", label: "People", r: true, v: (r) => fmt(r.members) },
+          { key: "storedBytes", label: "Stored", r: true, v: (r) => heSize(r.storedBytes) },
+          { key: "bytesMonth", label: "Served · mo", r: true, v: (r) => heSize(r.bytesMonth) },
+          { key: "playsMonth", label: "Plays · mo", r: true, v: (r) => fmt(r.playsMonth) },
+          { key: "lastActive", label: "Last active", v: (r) => dt(r.lastActive), csv: (r) => r.lastActive },
+        ] }) })}`);
+    return;
+  }
+  if (tab === "videos") {
+    const vd = await get(B + "/videos");
+    if (!ctx.live()) return;
+    const KIND = { layer: "Page", cms: "CMS", upload: "Upload" };
+    paint(ctx, `${head()}
+      ${card({ flush: true, body: table({ rows: vd.videos, noun: "videos", searchPh: "Search video or owner…", search: (r) => [r.name, r.owner].join(" "), sort: { key: "addedAt", dir: "desc" }, csv: "helium-videos.csv", empty: "No video yet.",
+        cols: [
+          { key: "name", label: "Video", v: (r) => esc(r.name) },
+          { key: "owner", label: "Owner", v: (r) => esc(r.owner || "–") },
+          { key: "kind", label: "Where", v: (r) => esc(KIND[r.kind] || r.kind) },
+          { key: "status", label: "Status", v: (r) => (r.status === "failed" ? `<span class="bdg crit" title="${esc(r.error || "")}">${icon("alertc")}failed</span>` : r.status === "ready" ? (r.unused ? `<span class="bdg warn">no longer used</span>` : `<span class="bdg good">${icon("check")}ready</span>`) : esc(r.status)) },
+          { key: "storedBytes", label: "Stored", r: true, v: (r) => heSize(r.storedBytes) },
+          { key: "bytes30d", label: "Served · 30d", r: true, v: (r) => heSize(r.bytes30d) },
+          { key: "plays30d", label: "Plays · 30d", r: true, v: (r) => fmt(r.plays30d) },
+          { key: "addedAt", label: "Added", v: (r) => dt(r.addedAt), csv: (r) => r.addedAt },
+        ] }) })}`);
+    return;
+  }
+  const rs = await Promise.allSettled([acct("/overview", p.key), get(B + "/overview")]);
+  if (!ctx.live()) return;
+  const [bill, dom] = rs.map(val);
+  const d = dom && dom.videos ? dom : null;
+  const t = d && d.traffic.month, saved = t && t.originalBytes > t.bytes ? t.originalBytes - t.bytes : 0;
+  const KIND = { layer: "On pages", cms: "In the CMS", upload: "Uploaded" };
+  paint(ctx, `${head()}
+    ${kpis([...billingKpis(bill, p),
+      d ? { label: "Videos", value: fmt(d.videos.total), sub: `${plural(d.videos.files, "encoded file")} · ${heSize(d.videos.storedBytes)} stored`, href: "#/helium/videos" } : null,
+      d ? { label: "Workspaces", value: fmt(d.workspaces), sub: `${plural(d.people, "person", "people")} · ${plural(d.sites, "connected site")}`, href: "#/helium/accounts" } : null,
+      d ? { label: "Plays · this month", value: fmt(t.plays), sub: `${heSize(t.bytes)} served${saved ? ` · about ${heSize(saved)} saved` : ""}` } : null,
+    ])}
+    ${!bill ? card({ body: unavailable("Billing", rs[0]), cls: "mb" }) : ""}
+    ${!d ? card({ body: unavailable("The Helium backend", rs[1]), cls: "mb" }) : ""}
+    ${d ? `<div class="grid g2">
+      ${card({ title: "Plays per day", sub: "last 30 days", body: chart({ keys: d.days.map((x) => x.day), gran: "day", height: 210, fmt: (v) => fmt(v), series: [{ id: "plays", label: "Plays", c: p.c, values: d.days.map((x) => x.plays) }], empty: "No play yet." }) })}
+      ${card({ title: "Video served per day", sub: "last 30 days", body: chart({ keys: d.days.map((x) => x.day), gran: "day", height: 210, fmt: (v) => heSize(v), axis: (v) => heSize(v), series: [{ id: "bytes", label: "Served", c: p.c, values: d.days.map((x) => x.bytes) }], empty: "Nothing served yet." }) })}
+      ${card({ title: "Encoder", info: "<p>Videos are encoded by a worker on your PC. New videos wait in the queue while it is off; videos already on Helium keep playing.</p>", body: `<div class="kv"><span>Waiting</span><span>${fmt(d.encoder.queued)}${d.encoder.oldestQueuedAt ? ` <span class="muted">since ${dt(d.encoder.oldestQueuedAt)}</span>` : ""}</span></div><div class="kv"><span>Encoding now</span><span>${fmt(d.encoder.running)}</span></div><div class="kv"><span>Failed</span><span>${fmt(d.encoder.failed)}</span></div><div class="kv"><span>Last job</span><span>${dt(d.encoder.lastJobAt)}</span></div>` })}
+      ${card({ title: "Where the videos are", body: d.videos.total ? barList(Object.entries(d.videos.byKind).map(([k, n]) => ({ label: KIND[k] || k, value: n, c: p.c })), { keepZero: true }) + (d.videos.unused ? `<p class="note" style="margin-top:8px">${plural(d.videos.unused, "video")} no longer used by a site: deleted after 30 days.</p>` : "") : empty("No video yet.") })}
+      ${card({ title: "Last 30 days", body: minis([[fmt(d.new30d.people), "new people"], [fmt(d.new30d.sites), "new sites"], [fmt(d.new30d.videos), "new videos"]]) })}
+    </div>` : ""}`);
 }
 
 /* ── Google Reviews 2027 (Framer) ──────────────────────────────────────────────
@@ -5355,6 +5489,7 @@ const PAGES = {
   "reviews-webflow": { title: "Reviews for Webflow", render: pageReviewsWebflow, tabs: RWF_TABS },
   "reviews-framer": { title: "Google Reviews 2027 · Framer", render: pageReviewsFramer, tabs: RFR_TABS },
   "reviews-wix": { title: "Google Reviews 2027", render: pageWix, tabs: WX_TABS },
+  helium: { title: "Helium", render: pageHelium, tabs: HE_TABS },
   ...Object.fromEntries(COMPONENTS.map((x) => [x.route, { title: x.label, render: pageComponent }])),
   website: { title: "Website", render: pageWebsite },
   ranks: { title: "Marketplace ranks", render: pageRanks },
