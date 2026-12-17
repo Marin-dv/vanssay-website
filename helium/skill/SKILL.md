@@ -1,6 +1,6 @@
 ---
 name: helium
-description: Helium, the Framer plugin that moves videos to a CDN. Use for Framer video bandwidth, CMS videos and (CDN) fields, Helium settings, usage or team, subtitles, or a Framer video that won't play.
+description: Helium, the Framer plugin that moves videos to a CDN. Use for Framer video bandwidth, CMS videos and (CDN) fields, Helium settings, usage or team, or a Framer video that won't play.
 ---
 
 # Helium
@@ -21,7 +21,7 @@ Moving, compressing and uploading happen in Helium's window, inside Framer. The 
 | Connect a CMS Video layer to the new field | You, with the connector |
 | Hide the layer on items without a video | You, with the connector |
 | Change Helium settings, plan, team | The user, in Helium |
-| Write or fix a subtitle file, list domains to allow | You |
+| List domains to allow | You |
 | Publish | The user, or you if they ask for it |
 
 **Connector available:** ask for the project link if you don't have it, then do your part before telling the user theirs.
@@ -59,7 +59,7 @@ Framer's own Video layer is a `ComponentInstanceNode` whose `$componentDisplayNa
 Where a video loads from:
 
 - `srcType` is `"Upload"`, or the link is on `framerusercontent.com`: Framer. It uses Framer bandwidth.
-- A link on the same address as Helium's **Copy link**, or on the customer's own video domain: Helium.
+- A link on the same address as Helium's **Copy link**: Helium.
 - A component named "Offload Video" or "AssetHostVideo": another hosting plugin.
 - Any other link: hosted elsewhere. Helium can move it too.
 
@@ -151,6 +151,14 @@ New items: on Pro, Helium moves them when the plugin is opened. On Free, the use
 
 For the CMS, Helium reads the collection's original file field, not the field the other plugin added.
 
+### Replace a video with a new file
+
+The user opens the video in **Videos**, On Helium, presses **Replace file** and picks the file. Helium uploads it and switches that layer to it. Then they publish. **Back to Framer** still brings back the very first file. Not for CMS videos: there they change the file in the CMS item and press **Sync now**.
+
+### Not in Helium
+
+Subtitles, adaptive streaming, a custom video domain, using your own storage, hosting images and handing a workspace to another owner are not available. Say so if asked, and don't describe how to do them in Helium.
+
 ### Put a Library video on a page
 
 The user can open the video in **Library** and press **Add to the canvas**. Or they give you the link from **Copy link**, and you insert Framer's Video component (find its id with `api.components.list`) with `srcType` `"URL"` and that link. For a background loop, also set playing, loop and muted to true. A phone link goes on the phone breakpoint's copy of the layer.
@@ -163,37 +171,9 @@ List the videos and where each one loads from. Report only what needs attention:
 
 In order of effect: give phones 480p (most useful when visitors are on phones), use **Smallest** quality for blurred or darkened backgrounds, shorten loops, remove sound nobody hears, turn on **Only play on my domains**. Quality, size and sound are under **Options** on a video's page before it's moved, or in **Settings** for all new videos. Once a video is moved, the phone size is in its **Playback** section. For the rest, press **Back to Framer**, then move it again with the new options.
 
-### Subtitles
-
-You can write, fix, translate or restyle a `.vtt` file for the user to add in Videos, On Helium, the video, **Subtitles**, **Add a .vtt file**. Keep the original times when you fix or translate. Two lines at most, about 40 characters each, at least one second on screen. Break lines where a speaker would pause.
-
-```
-WEBVTT
-
-00:00:00.500 --> 00:00:03.000
-We opened the studio in 2019.
-
-00:00:03.200 --> 00:00:06.400 line:10% align:center
-Two people, one oven, <i>no sign</i> on the door.
-```
-
-`line:10%` is near the top, `line:85%` near the bottom. Font and colours can't be changed. Helium can also write subtitles from the sound (**Generate**): names and brands are often wrong, so offer to check them.
-
-### Adaptive streaming, yes or no
-
-Yes for videos people choose to watch: a minute or more, with sound or player controls. No for loops under 20 seconds, muted backgrounds and small previews: one file starts faster and loops better. It's in the video's **Playback** section, or in Settings for new videos. It uses Helium's own Player layer, and turning it off brings Framer's layer back. Not available for CMS videos. Framer doesn't tell you a video's length: judge from loop, muted and controls, and ask when unsure.
-
-### Images
-
-Leave them on Framer unless the site is mostly large photos. Framer already sends resized WebP copies. A 3.6 MB photo we tested reached desktop visitors as 0.9 MB. The setting is **Settings**, Images, **Host images too**, off by default.
-
 ### Only play on my domains
 
 **Settings**, Security. The user pastes a list separated by commas. Build it for them: every published address of the site (read them from the connector's publishing status), each domain with and without www, the Framer address if they use it for testing, the domains of the other sites in the same workspace, and any other place where they pasted a link. No `https://`, no page names. Example: `studio.com, www.studio.com, studio.framer.website`. It works without publishing. It stops other websites, not someone saving a video they can watch.
-
-### Own domain or own storage
-
-**Settings**, Delivery. For a domain: pick an unused subdomain such as `media.client.com`, type it in Helium, add a CNAME record for it with the value Helium gives, wait for it to be active, publish. For storage: a Cloudflare R2 or Amazon S3 bucket used only for this, with a key limited to that bucket. Links change, so links pasted elsewhere must be replaced. Never ask the user to paste a key or a password in the chat: they type it in Helium.
 
 ### Team and clients
 
@@ -219,8 +199,6 @@ One plan per workspace, paid by its Owner. Everyone invited uses it for free.
 | People | 1 | Several | More |
 | Videos | A few | No limit | No limit |
 | New CMS items move by themselves | No | Yes | Yes |
-| Adaptive streaming, subtitles | No | Yes | Yes |
-| Own domain, own storage | No | No | Yes |
 
 Limits are on what visitors download each month, on storage, and on sites. Current prices and limits are in Helium: **Upgrade** or **Change**. Don't quote a price from memory. Helium emails at 80% and 100% of a limit.
 
@@ -235,7 +213,6 @@ Cancelling a plan never stops the videos that are already on Helium. The workspa
 | CMS video is empty for some items | No link in the (CDN) field | Sync now, then publish. If it stays empty, check that the original file is a video |
 | CMS video is empty everywhere | Layer still on the old field, or Source isn't URL | Connect the layer |
 | Videos empty on one domain only | Domain missing from Only play on my domains | Add it, with and without www |
-| Videos stopped after a new custom domain | CNAME missing or not active yet | Check the DNS record |
 | All videos of a site stopped | Site disconnected more than 30 days ago | Open the site in Framer and put the videos back on Framer |
 | A video sits in "Hosted elsewhere" | The layer plays a link from another address | It can be moved like any other |
 | A button opens an upgrade window | The option is in a bigger plan | See Plans |
