@@ -7,8 +7,6 @@
   var START = 2.2; // the moment shown by the posters, so pressing play doesn't jump
   var started = false, wanted = false;
   var resume = false; // play again when the clip comes back into view
-  var resume = false; // play again when the clip comes back into view
-  var resume = false; // play again when the clip comes back into view
 
   slider.addEventListener('input', function () { box.style.setProperty('--x', slider.value + '%'); });
 
@@ -16,33 +14,45 @@
     button.classList.toggle('on', playing);
     button.querySelector('span').textContent = playing ? 'Pause' : 'Play';
   }
-  function play() {
-    wanted = true;
-    if (!started) { started = true; original.currentTime = helium.currentTime = START; }
-    show(true);
+  // The two files are lined up only when they start and when they loop. Never correct one while it plays:
+  // Safari stutters on every change of speed or position, and only the corrected side would look laggy.
+  function both() {
     original.play().catch(pause);
     helium.play().catch(function () {});
   }
+  function moving(v) {
+    return new Promise(function (done) {
+      if (!v.paused && v.readyState > 2) return done();
+      v.addEventListener('playing', done, { once: true });
+    });
+  }
+  var run = 0;
+  function play() {
+    wanted = true;
+    var mine = ++run, first = !started;
+    if (first) { started = true; original.currentTime = helium.currentTime = START; }
+    show(true);
+    both();
+    if (!first) return;
+    // On a first play one file can arrive well before the other.
+    Promise.all([moving(original), moving(helium)]).then(function () {
+      if (mine !== run || Math.abs(original.currentTime - helium.currentTime) < 0.08) return;
+      original.currentTime = helium.currentTime = START;
+      both();
+    });
+  }
   function pause() {
-    wanted = false;
+    wanted = false; run++;
     original.pause(); helium.pause();
     if (started) helium.currentTime = original.currentTime; // the same frame on both sides
     show(false);
   }
   button.addEventListener('click', function () { wanted ? pause() : play(); resume = wanted; });
 
-  // Both files loop together, and the second follows the first.
   original.addEventListener('ended', function () {
     original.currentTime = helium.currentTime = 0;
-    if (wanted) { original.play().catch(pause); helium.play().catch(function () {}); }
+    if (wanted) both();
   });
-  setInterval(function () {
-    if (!wanted || original.seeking || helium.seeking || helium.readyState < 3 || original.ended) return;
-    var late = original.currentTime - helium.currentTime;
-    if (Math.abs(late) > 0.3) { helium.currentTime = original.currentTime; helium.playbackRate = 1; }
-    else helium.playbackRate = Math.abs(late) > 0.015 ? 1 + Math.max(-0.25, Math.min(0.25, late * 3)) : 1;
-    if (helium.paused) helium.play().catch(function () {});
-  }, 120);
 
   // Desktop or phone file on the right-hand side.
   var options = document.querySelectorAll('.seg button');
