@@ -123,9 +123,9 @@ footer a{color:#71717a}
   <ol class="steps">
     <li>Open your site in the <b>Webflow Designer</b> and select the element the widget should go after.</li>
     <li>Open the <b>Apps</b> panel in the left toolbar and launch <b>Reviews - Vanssay</b>. It signs you in with your Webflow identity and lists your widgets and the pages they are on.</li>
-    <li>Press <b>Add to page</b> on the widget you want. The App first adds its script to this page's custom code (once per page), then adds a block after the selected element (or at the end of the page if nothing is selected). If Webflow refuses the block, the App takes the script back off, so a failed attempt leaves nothing behind.</li>
-    <li>The block shows a <b>placeholder</b> on the canvas ("Your Google reviews show here on the published site"). This is expected: the Designer canvas does not run custom code.</li>
-    <li><b>Publish</b> your site. The widget appears on the published site in place of the placeholder.</li>
+    <li>Press <b>Add to page</b> on the widget you want. The App first adds its script to this page's custom code (once per page), then adds a block right after the selected element. If nothing is selected, it adds nothing and asks you to select an element first; it never places the block anywhere else. If the widget is already on the page, it selects that block instead of adding a second one. If Webflow refuses the block, the App takes the script back off, so a failed attempt leaves nothing behind; if that clean-up itself fails, the App tells you exactly what is left and offers Retry cleanup before you can add the widget again.</li>
+    <li>The block is <b>invisible on the canvas</b> by design: it is empty and carries the style <b>vanssay-reviews-widget</b> (hidden, takes no space), because the Designer canvas does not run custom code. Find it in the Navigator, or press <b>Select on canvas</b> in the App.</li>
+    <li><b>Publish</b> your site. The widget appears on the published site where the block is. Without the App's script (for example after an uninstall) the block stays hidden: nothing shows and the layout does not change.</li>
   </ol>
   <p>You can move the block like any element. The block is a <code>div</code> with the attribute <code>data-vanssay-reviews</code>, whose value is the widget's ID. Leave that attribute as it is: it tells the script which widget to show. The App never asks you to paste code.</p>
 
@@ -178,14 +178,14 @@ footer a{color:#71717a}
   <h3>Uninstall the App</h3>
   <ol class="steps">
     <li>In Webflow, open your Workspace or site settings, go to <b>Apps &amp; Integrations</b>, find Reviews - Vanssay and uninstall it. Webflow ends the App's access and removes the script the App added. The removal reaches your live site the next time you publish.</li>
-    <li>Delete the widget blocks still on your pages, then, in the Style panel, the style named <b>Vanssay Reviews placeholder</b>. Webflow does not remove canvas elements, and without the script those blocks would show their placeholder text on your live site.</li>
+    <li>Delete the widget blocks still on your pages (in the Navigator, the empty elements with the style <b>vanssay-reviews-widget</b>), then that style in the Style panel. Webflow does not remove canvas elements. Without the script these blocks stay hidden and take no space, so nothing shows on your live site, but they are no longer needed. Best: before uninstalling, press <b>Remove from this page</b> in the App on each page, which deletes them for you. Blocks placed by App versions before January 2027 carry a style named <b>Vanssay Reviews placeholder</b> and placeholder text: delete those too, as they would show their text without the script.</li>
     <li>Publish your site.</li>
   </ol>
   <p>After an uninstall we delete the access Webflow gave us and our record of your sites (we check daily). Your Vanssay account, widgets and imported reviews are kept, so you can reinstall and pick up where you left off. To delete them, open <b>Account</b> in the web app before you uninstall and press <b>Delete my data</b>: we take the script off your pages, revoke our Google access and delete your widgets and imported reviews. After uninstalling, email <a href="mailto:support@vanssay.net">support@vanssay.net</a> and we delete them within 30 days.</p>
 
   <h2 id="troubleshooting">11. Troubleshooting</h2>
-  <h3>The canvas shows a placeholder, not my reviews</h3>
-  <p>That is expected. The Designer canvas does not run custom code. Publish the site to see the widget.</p>
+  <h3>I can't see the widget on the canvas</h3>
+  <p>That is expected: the block is hidden on the canvas because the Designer canvas does not run custom code. Use <b>Select on canvas</b> in the App to find it, and publish the site to see the widget.</p>
   <h3>The widget shows nothing on my published site</h3>
   <ul>
     <li>Check that you published after adding the widget.</li>
