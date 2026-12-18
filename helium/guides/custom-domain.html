@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Use Your Own Domain or Storage with Helium | Vanssay</title>
-<meta name="description" content="Serve Framer videos from a domain you own, or keep the files in your own Cloudflare R2 or Amazon S3 bucket. What you need and what changes." />
+<title>Use Your Own Domain for Your Framer Videos | Helium | Vanssay</title>
+<meta name="description" content="Serve your Framer videos from an address you own, like videos.yourclient.com. What you need, the DNS record to add, and what changes." />
 <!-- Helium isn't released yet: remove this line on every Helium page, and add them to sitemap.xml, when it is. -->
 <meta name="robots" content="noindex" />
 <link rel="canonical" href="https://vanssay.net/helium/guides/custom-domain" />
 <link rel="icon" type="image/png" href="/helium/favicon-48.png?v=2" sizes="48x48" />
 <link rel="apple-touch-icon" href="/helium/favicon-180.png?v=2" />
-<meta property="og:title" content="Use Your Own Domain or Storage with Helium" />
-<meta property="og:description" content="Serve Framer videos from a domain you own, or keep the files in your own Cloudflare R2 or Amazon S3 bucket. What you need and what changes." />
+<meta property="og:title" content="Use Your Own Domain for Your Framer Videos" />
+<meta property="og:description" content="Serve your Framer videos from an address you own, like videos.yourclient.com. What you need, the DNS record to add, and what changes." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://vanssay.net/helium/guides/custom-domain" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="/guides/guide.css?v=2" />
 <link rel="stylesheet" href="/helium/guides/helium.css?v=4" />
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I use a different domain for each client?", "acceptedAnswer": {"@type": "Answer", "text": "One domain per workspace. If a client needs their own, give them their own workspace."}}, {"@type": "Question", "name": "Is it faster?", "acceptedAnswer": {"@type": "Answer", "text": "No. The speed is the same. It only changes whose address and whose storage it is."}}, {"@type": "Question", "name": "I'm stuck on the DNS record. Can you help?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Write to us from Help and support in Helium's menu, with your domain and the name of your DNS provider."}}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I use a different domain for each client?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each site has its own domain, set in that site's Helium Settings. A site that belongs to a client's workspace uses the client's domain."}},{"@type":"Question","name":"Is it faster?","acceptedAnswer":{"@type":"Answer","text":"No. The speed is the same. It only changes whose address the videos come from."}},{"@type":"Question","name":"Can I use the main domain, or www?","acceptedAnswer":{"@type":"Answer","text":"No. Use a subdomain that isn't used yet, such as videos.yourclient.com. The main domain and www are where your website lives."}},{"@type":"Question","name":"I'm stuck on the DNS record. Can you help?","acceptedAnswer":{"@type":"Answer","text":"Yes. Write to us from Help and support in Helium's menu, with your domain and the name of your DNS provider."}}]}
 </script>
 <link rel="stylesheet" href="/assets/chrome.css?v=1" />
 <script defer src="/assets/chrome.js?v=1"></script>
@@ -52,8 +52,8 @@
 <div class="layout">
 <article>
 <p class="eyebrow"><a href="/helium/guides/">Helium guides</a></p>
-<h1>Use your own domain or storage</h1>
-<p class="lead">Serve your videos from an address you own, like media.yourclient.com, or keep the files in your own bucket. Both are optional, and you can use one without the other.</p>
+<h1>Use your own domain</h1>
+<p class="lead">Serve a site's videos from an address you own, like videos.yourclient.com, instead of Helium's own address. It is optional.</p>
 
 <div class="byline">
   <span class="av"><img src="/helium/guides/img/bubble-small.webp" alt="" width="34" height="34" /></span>
@@ -66,7 +66,7 @@
 
 <div class="askai">
   <div class="askai-t"><b>Let Claude walk you through it</b><a href="/helium/guides/claude-skill">Needs the Helium skill</a></div>
-  <p id="ask">Use the Helium skill. I want my videos served from <mark>[media.myclient.com]</mark>. The domain is managed at <mark>[provider]</mark>. Take me through it one step at a time.</p>
+  <p id="ask">Use the Helium skill. I want my videos served from <mark>[videos.myclient.com]</mark>. The domain is managed at <mark>[provider]</mark>. Take me through it one step at a time.</p>
   <button class="btn btn-line" type="button" data-copy="ask">Copy the prompt</button>
 </div>
 
@@ -76,48 +76,34 @@
 <ul>
 <li>a client wants every file served from their own domain;</li>
 <li>a company firewall only allows addresses it knows;</li>
-<li>the files must stay in an account you or your client control.</li>
+<li>you want the links to show your brand, not ours.</li>
 </ul>
 
-<figure class="shot">
-  <div class="stage">
-    <img src="/helium/guides/img/delivery.webp" alt="The Delivery setting: a field for your own domain, and a choice of storage" loading="lazy" width="380" height="238" />
-  </div>
-  <figcaption>Both settings are in Settings, under Delivery.</figcaption>
-</figure>
+<h2 id="domain">Add your domain</h2>
 
-<h2 id="domain">Use your own domain</h2>
-
-<p>You need access to the domain's DNS settings, at the company where it was bought or where it's managed.</p>
+<p>You need the Agency plan, and access to the domain's DNS settings, at the company where it was bought or where it's managed.</p>
 <ol class="steps">
-<li>Pick a subdomain that isn't used yet, such as <code>media.yourclient.com</code>. Don't use the main domain: your website is on it.</li>
-<li>In Helium, open <strong>Settings</strong>, then <strong>Delivery</strong>, and type it under <strong>Your own domain</strong>.</li>
-<li>At your DNS provider, add a <strong>CNAME</strong> record for that subdomain. Its name is the first part, here <code>media</code>. Its value is the address Helium gives you.</li>
-<li>Wait for the record to be active. It often takes a few minutes, sometimes a few hours.</li>
-<li>Publish your site, so the live pages use the new address.</li>
+<li>Pick a subdomain that isn't used yet, such as <code>videos.yourclient.com</code>. Don't use the main domain or <code>www</code>: your website is on them.</li>
+<li>In Helium, open the menu, then <strong>Settings</strong>, and find <strong>Your own domain</strong>. Press <strong>Add a domain</strong> and type it.</li>
+<li>At your DNS provider, add the <strong>CNAME</strong> record Helium shows. Its name is the first part, here <code>videos</code>. Its value is the address Helium gives you. Each line has a <strong>Copy</strong> button.</li>
+<li>Press <strong>Check the domain</strong>. It often takes a few minutes for the record to be active, sometimes a few hours. Helium says when the domain is connected.</li>
+<li>Press <strong>Switch links</strong> so your site's videos use the new address, then publish your site.</li>
 </ol>
-
-<h2 id="storage">Use your own storage</h2>
-
-<p>Helium still compresses the videos and switches your layers. It only saves the finished files in your bucket instead of ours.</p>
-<p>Before you start, prepare:</p>
-<ul>
-<li>a bucket on <strong>Cloudflare R2</strong> or <strong>Amazon S3</strong>, used only for this;</li>
-<li>an access key that can read and write in that bucket, and nothing else.</li>
-</ul>
-<p>Then choose it in <strong>Settings</strong>, under <strong>Delivery</strong>, then <strong>Storage</strong>. Your provider bills you for what you store. Amazon also charges for what visitors download, which adds up quickly with video. Cloudflare R2 doesn't.</p>
+<p>If your DNS provider offers a proxy, such as Cloudflare's orange cloud, leave it off for this record.</p>
 
 <h2 id="changes">What changes for your videos</h2>
 
 <ul>
-<li>The links of your videos change, so publish your site after the switch.</li>
+<li>The links of your videos change, so publish your site after the switch. New videos get links on your domain by themselves.</li>
 <li>If you pasted links somewhere else, such as a shop or an email, replace them there too.</li>
-<li>Keep the DNS record and the bucket as long as the site is online. If you remove them, the videos stop.</li>
+<li>Keep the DNS record as long as the site is online. If you remove it, the videos stop.</li>
+<li>If you remove the domain in Helium, your site's links go back to Helium's address. Publish your site within 30 days: the domain keeps playing the old links until then, and you can delete the DNS record after that.</li>
 </ul>
 
 <h2 id="faq">Common questions</h2>
-<details><summary>Can I use a different domain for each client?</summary><p>One domain per workspace. If a client needs their own, give them their own workspace.</p></details>
-<details><summary>Is it faster?</summary><p>No. The speed is the same. It only changes whose address and whose storage it is.</p></details>
+<details><summary>Can I use a different domain for each client?</summary><p>Yes. Each site has its own domain, set in that site&#x27;s Helium Settings. A site that belongs to a client&#x27;s workspace uses the client&#x27;s domain.</p></details>
+<details><summary>Is it faster?</summary><p>No. The speed is the same. It only changes whose address the videos come from.</p></details>
+<details><summary>Can I use the main domain, or www?</summary><p>No. Use a subdomain that isn&#x27;t used yet, such as videos.yourclient.com. The main domain and www are where your website lives.</p></details>
 <details><summary>I&#x27;m stuck on the DNS record. Can you help?</summary><p>Yes. Write to us from Help and support in Helium&#x27;s menu, with your domain and the name of your DNS provider.</p></details>
 
 <div class="endcta">
@@ -135,8 +121,7 @@
   <div class="toc-t">On this page</div>
   <nav>
     <a href="#why">Do you need it</a>
-    <a href="#domain">Use your own domain</a>
-    <a href="#storage">Use your own storage</a>
+    <a href="#domain">Add your domain</a>
     <a href="#changes">What changes</a>
     <a href="#faq">Common questions</a>
   </nav>
