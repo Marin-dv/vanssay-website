@@ -157,7 +157,11 @@ The user opens the video in **Videos**, On Helium, presses **Replace file** and 
 
 ### Not in Helium
 
-Subtitles, adaptive streaming, a custom video domain, using your own storage and handing a workspace to another owner are not available. Say so if asked, and don't describe how to do them in Helium.
+Adaptive streaming and using your own storage are not available. Say so if asked, and don't describe how to do them in Helium.
+
+### Serve videos from the user's own domain
+
+Agency plan. **Settings**, Your own domain, **Add a domain**: a subdomain that is not used yet, like `videos.client.com` (not the main domain, not `www`, not a Framer address). The user adds the CNAME record Helium shows at their DNS provider (Copy buttons for each line), presses **Check the domain** until it says connected (minutes, sometimes hours), then **Switch links** and publishes. New videos get links on that domain by themselves. One domain per site. **Remove the domain** sends the links back to Helium's address; the user publishes within 30 days, then can delete the DNS record. Leave a proxy (Cloudflare orange cloud) off for that record.
 
 ### Put a Library video on a page
 
