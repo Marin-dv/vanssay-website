@@ -155,13 +155,13 @@
   <h1>Marin de Vanssay</h1>
   <p class="dim" style="margin:2px 0 0">solo developer · nantes, france · engineering student at IMT Atlantique</p>
   <nav class="links" aria-label="Links">
-    <a href="https://x.com/MarindeVanssay">x / twitter</a>
     <a href="https://www.linkedin.com/in/marin-de-vanssay/">linkedin</a>
     <a href="https://github.com/Marin-dv">github</a>
     <a href="/">vanssay.net</a>
-    <a href="https://framefly.app">framefly.app</a>
+    <a href="https://x.com/MarindeVanssay">x / twitter</a>
   </nav>
-  <p class="email">email: <span id="email">marin-de-vanssay-de-blavous@imt-atlantique.net</span> <button type="button" id="email-copy">copy</button></p>
+  <p class="email">email: <span>devanssay.marin@gmail.com</span> <button type="button" class="email-copy">copy</button></p>
+  <p class="email">school: <span>marin-de-vanssay-de-blavous@imt-atlantique.net</span> <button type="button" class="email-copy">copy</button></p>
 </header>
 
 <nav class="toc" id="toc" aria-label="Sections">
@@ -400,10 +400,9 @@ vanssay.net (static) ────────────────┘       �
     update();
   })();
 
-  // Copy the address; when the clipboard is unavailable, select it so it can be copied by hand.
-  (function () {
-    var btn = document.getElementById("email-copy");
-    var addr = document.getElementById("email");
+  // Copy an address; when the clipboard is unavailable, select it so it can be copied by hand.
+  document.querySelectorAll(".email-copy").forEach(function (btn) {
+    var addr = btn.parentNode.querySelector("span");
     function done(label) {
       btn.textContent = label;
       setTimeout(function () { btn.textContent = "copy"; }, 1600);
@@ -426,7 +425,7 @@ vanssay.net (static) ────────────────┘       �
         done("selected");
       }
     });
-  })();
+  });
 </script>
 </body>
 </html>
