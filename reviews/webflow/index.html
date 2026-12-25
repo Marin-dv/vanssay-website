@@ -22,6 +22,18 @@
 <script defer src="/assets/track.js"></script>
 <link rel="stylesheet" href="/assets/chrome.css?v=1" />
 <script defer src="/assets/chrome.js?v=1"></script>
+<script defer src="/assets/reviews-webflow-demo.js?v=1"></script>
+<style>
+.rw-bar{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 16px}
+.rw-bar button{font:600 14px/1 Inter,sans-serif;padding:11px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:inherit;cursor:pointer}
+.rw-bar button[aria-pressed=true]{background:#16151b;border-color:#16151b;color:#fff}
+.rw-bar .rw-dark{margin-left:auto}
+.rw-frame{position:relative;overflow:hidden;min-height:420px;padding:32px;border:1px solid var(--line);border-radius:var(--radius-lg);background:#f6f6f4;display:grid;align-items:center;font-family:Inter,sans-serif}
+.rw-frame.dark{background:#0d0e11}
+.rw-frame #rw-stage{min-width:0}
+.rw-frame[data-layout=badge] #rw-stage,.rw-frame[data-layout=ratingcard] #rw-stage{justify-self:center}
+@media(max-width:640px){.rw-frame{padding:16px}.rw-bar .rw-dark{margin-left:0}}
+</style>
 </head>
 <body>
 <!-- vn:nav nospacer -->
@@ -52,24 +64,43 @@
     <div class="hero-copy">
       <p class="crumbs reveal"><a href="/reviews/">Vanssay Reviews</a> / Webflow</p>
       <div class="lockup reveal"><span class="ptile t-vanssay lg-xl"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6,4H15L27,36H18Z" fill="#16151b"/><path d="M34,4H25L13,36H22Z" fill="#2b50ff"/></svg></span><span class="x">×</span><span class="ptile t-webflow lg-xl"><svg class="lg" aria-hidden="true" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m24 4.515-7.658 14.97H9.149l3.205-6.204h-.144C9.566 16.713 5.621 18.973 0 19.485v-6.118s3.596-.213 5.71-2.435H0V4.515h6.417v5.278l.144-.001 2.622-5.277h4.854v5.244h.144l2.72-5.244H24Z"/></svg></span></div>
-      <p class="eyebrow reveal"><span class="pill p-wip">Coming to the Webflow Marketplace</span></p>
+      <p class="eyebrow reveal"><span class="pill p-live"><i></i>Free on your .webflow.io site</span></p>
       <h1 class="reveal" style="transition-delay:.05s;margin-top:16px">Google reviews on Webflow, the 2027 way.</h1>
       <p class="lede reveal" style="transition-delay:.16s"><b>Reviews - Vanssay</b> is the modern Webflow app for Google reviews. It connects to your Business Profile through Google's official API, so your site shows every review, with the photos customers attached and your replies, not just the five Google shows publicly. New reviews appear on their own, every day.</p>
       <div class="ctas reveal" style="transition-delay:.22s">
-        <a href="/reviews/webflow/docs/" class="btn btn-primary">Read the documentation →</a>
-        <a href="#google-data" class="btn btn-ghost">How we use your Google data</a>
+        <a href="https://api.vanssay.net/reviews-webflow/webflow/install" class="btn btn-primary">Add to Webflow, free →</a>
+        <a href="#examples" class="btn btn-ghost">See the widgets</a>
       </div>
+    </div>
+    <div class="hero-shot reveal" style="transition-delay:.2s;aspect-ratio:1280/846">
+      <img src="/assets/reviews/webflow-cover.webp" alt="The Reviews - Vanssay editor: a grid of Google reviews with photos and owner replies, rated 4.6 from 64 reviews" width="1280" height="846" fetchpriority="high" />
     </div>
   </div>
 </section>
 
 <div class="wrap">
-  <section class="section" style="padding-top:48px">
-    <div class="sec-head reveal"><div><p class="eyebrow">Progress</p><h2>Where it stands</h2><p>The app is built and runs on our side. What's left is Webflow's approval for its Marketplace.</p></div></div>
+  <section class="section" id="examples" style="padding-top:48px;scroll-margin-top:80px">
+    <div class="sec-head reveal"><div><p class="eyebrow">Examples</p><h2>What it looks like on your site</h2><p>This is the real widget, shown with sample reviews. Pick a layout.</p></div></div>
+    <div class="rw-bar" role="group" aria-label="Widget layout">
+        <button type="button" data-rw-layout="grid" aria-pressed="true">Grid</button>
+        <button type="button" data-rw-layout="slider" aria-pressed="false">Slider</button>
+        <button type="button" data-rw-layout="masonry" aria-pressed="false">Masonry</button>
+        <button type="button" data-rw-layout="marquee" aria-pressed="false">Marquee</button>
+        <button type="button" data-rw-layout="list" aria-pressed="false">List</button>
+        <button type="button" data-rw-layout="ratingcard" aria-pressed="false">Rating card</button>
+        <button type="button" data-rw-layout="badge" aria-pressed="false">Badge</button>
+        <button type="button" data-rw-layout="floating" aria-pressed="false">Floating</button>
+        <button type="button" id="rw-dark" class="rw-dark" aria-pressed="false">Dark theme</button>
+    </div>
+    <div class="rw-frame" data-layout="grid"><div id="rw-stage"></div></div>
+  </section>
+
+  <section class="section" style="padding-top:24px">
+    <div class="sec-head reveal"><div><p class="eyebrow">How it works</p><h2>On your page in three steps</h2></div></div>
     <div class="build reveal-stagger">
-      <div class="build-step done"><span class="n">STEP 1</span><h3>Google connection</h3><p>Sign in with Google and read every review of your Business Profile, with photos and replies.</p><span class="pill p-live"><i></i>Done</span></div>
-      <div class="build-step done"><span class="n">STEP 2</span><h3>Web app and Designer app</h3><p>Design your widget in the Reviews web app at app.vanssay.net/reviews, then add it to a page from the Webflow Designer in one click.</p><span class="pill p-live"><i></i>Done</span></div>
-      <div class="build-step"><span class="n">STEP 3</span><h3>Webflow Marketplace</h3><p>Webflow reviews every app before listing it. Once approved, it's one click to install.</p><span class="pill p-wip">Next</span></div>
+      <div class="build-step"><span class="n">STEP 1</span><h3>Connect Google</h3><p>Sign in with the Google account that manages your Business Profile and pick the business. Not the owner? Search for it and show up to five public reviews.</p></div>
+      <div class="build-step"><span class="n">STEP 2</span><h3>Design the widget</h3><p>Pick a layout, match your colors and font, and choose which reviews show, with a live preview of your own reviews.</p></div>
+      <div class="build-step"><span class="n">STEP 3</span><h3>Add it in the Designer</h3><p>Open the app in the Webflow Designer, select the element the widget should follow, press Add to page and publish.</p></div>
     </div>
   </section>
 
@@ -79,13 +110,16 @@
         <p class="eyebrow">What it does</p>
         <h3>All your reviews, not just five.</h3>
         <p>Google's public search only shares five reviews per business. Signed in as the owner or a manager of the Business Profile, the app gets all of them.</p>
-        <ul><li>Every review, with its photos and your reply</li><li>8 layouts: grid, slider, masonry, marquee, list, rating card, badge and a floating card</li><li>Pick, hide or pin reviews, filter by stars or words</li><li>Synced every day, nothing to update by hand</li><li>Needs a Webflow site plan that includes custom code</li><li>Free on your .webflow.io address. Custom domains with Starter ($7.99/month) or Pro ($17.99/month, up to 10 businesses), 7-day free trial</li><li><b>Launch offer:</b> 50% off your first year on Starter and Pro, for our first 100 customers</li><li>No Google sign-in? Search your business and show up to five public reviews.</li></ul>
+        <ul><li>Every review, with its photos and your reply</li><li>8 layouts: grid, slider, masonry, marquee, list, rating card, badge and a floating card</li><li>Pick, hide or pin reviews, filter by stars or words</li><li>Synced every day, nothing to update by hand</li><li>Needs a Webflow site plan that includes custom code</li><li>No Google sign-in? Search your business and show up to five public reviews.</li></ul>
       </div>
       <div class="notify">
-        <h3>Be first to know.</h3>
-        <p>We'll send one email when Reviews - Vanssay is ready to install on Webflow. Nothing else.</p>
-        <a class="btn btn-primary" href="mailto:support@vanssay.net?subject=Notify%20me%3A%20Reviews%20-%20Vanssay%20for%20Webflow">Notify me →</a>
-        <small>Or write to support@vanssay.net</small>
+        <h3>Plans</h3>
+        <p><b>Free:</b> every feature on your .webflow.io address, with a small Vanssay link.</p>
+        <p><b>Starter</b> $7.99/month or $79.90/year: your own domain, 1 Google business, no Vanssay link.</p>
+        <p><b>Pro</b> $17.99/month or $179.90/year: up to 10 Google businesses, priority support.</p>
+        <p><b>Launch offer:</b> 50% off the first year for our first 100 customers.</p>
+        <a class="btn btn-primary" href="https://api.vanssay.net/reviews-webflow/webflow/install">Add to Webflow, free →</a>
+        <small>Paid plans start with a 7-day free trial that needs a card, then renew until you cancel. USD, VAT may apply.</small>
       </div>
     </div>
   </section>
@@ -110,8 +144,8 @@
   </section>
 
   <div class="cta-band reveal" style="margin:24px 0 96px">
-    <h2>On Framer or Wix? It's ready now.</h2>
-    <p>Google Reviews 2027 brings the same Google connection to Framer and Wix, live today with a free plan.</p>
+    <h2>Also on Framer and Wix</h2>
+    <p>Google Reviews 2027 brings the same Google connection to Framer and Wix, with a free plan.</p>
     <div class="ctas"><a href="/google-reviews/framer/" class="btn btn-primary">Google Reviews 2027 for Framer →</a><a href="/reviews/wix" class="btn btn-ghost">For Wix</a></div>
   </div>
 </div>
