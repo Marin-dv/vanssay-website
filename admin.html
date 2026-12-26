@@ -5143,7 +5143,8 @@ function complianceItems(d) {
   for (const m of d.des.months) items.push({
     key: m.key, group: "DES", title: `DES · EU B2B services supplied in ${m.label}`,
     detail: `${eur(m.eurCents)} to ${plural(m.partners.length, "EU customer")}: ${m.partners.map((p) => `${p.vatId} ${eur(p.eurCents)}`).join(" · ")}. Filed online only, on the Pro.Dou@ne portal.`,
-    extra: m.missingEur ? `${plural(m.missingEur, "of these has", "of these have")} no settled EUR figure.` : "",
+    extra: [m.open ? "Month still running: file it once it has ended." : "",
+      m.missingEur ? `${plural(m.missingEur, "of these has", "of these have")} no settled EUR figure.` : ""].filter(Boolean).join(" "),
     due: m.due, dueApprox: m.dueApprox, link: d.links.douane, done: m.done, doneAt: m.doneAt,
   });
   for (const f of d.fixed) items.push({ key: f.key, group: f.oneOff ? "One-off" : "Annual", title: f.title, detail: f.detail, extra: "", due: f.due, dueApprox: f.dueApprox, link: f.link, done: f.done, doneAt: f.doneAt });
@@ -5225,14 +5226,14 @@ async function pageCompliance(ctx) {
         { key: "status", label: "Status", sort: false, v: (p) => (p.done ? `<span class="bdg good">Filed</span>` : p.open ? `<span class="bdg">Running</span>` : dayDiff(p.due, today) < 0 ? `<span class="bdg crit">Late</span>` : `<span class="bdg warn">Due</span>`) },
       ] }) })}
       ${card({ title: "DES · EU B2B services", flush: true,
-        info: `<p>One filing per quarter in which a reverse-charge service was supplied, within 10 working days of the quarter's end. Quarterly applies below €460,000/yr in EU B2B services. The dates skip weekends only, so a public holiday can push the real deadline later. Nothing is owed for a quarter with no EU B2B sale.</p>
+        info: `<p>One filing per month in which a reverse-charge service was supplied, within 10 working days of the month's end. The dates skip weekends only, so a public holiday can push the real deadline later. Nothing is owed for a month with no EU B2B sale.</p>
           <p><b>A missing or late DES costs ${esc(eur(d.des.penaltyEur * 100))} flat, plus ${esc(eur(d.des.penaltyMonthlyEur * 100))} a month of delay</b>, even on a €0 declaration. No exemption for the franchise or for micro-entrepreneurs.</p>`,
         body: table({ rows: d.des.months, page: 0, sort: { key: "due", dir: "desc" }, empty: "No EU B2B sale yet: nothing to file.", cols: [
-          { key: "label", label: "Quarter", sort: (m) => m.due, v: (m) => `<strong>${esc(m.label)}</strong>` },
+          { key: "label", label: "Month", sort: (m) => m.due, v: (m) => `<strong>${esc(m.label)}</strong>` },
           { key: "partners", label: "Customers", sort: (m) => m.partners.length, v: (m) => `<div class="bdgs">${m.partners.map((p) => `<span class="bdg line" title="${esc((p.name || "") + " · " + eur(p.eurCents))}"><span class="cc" style="margin:0">${esc(p.country || "")}</span>${esc(p.vatId)}</span>`).join("")}</div>` },
           { key: "eurCents", label: "Amount", r: true, v: (m) => eur(m.eurCents) },
           { key: "due", label: "File by", v: (m) => (m.dueApprox ? "on or before " : "") + esc(dueDate(m.due)) },
-          { key: "status", label: "Status", sort: false, v: (m) => (m.done ? `<span class="bdg good">Filed</span>` : dayDiff(m.due, today) < 0 ? `<span class="bdg crit">Late</span>` : `<span class="bdg warn">Due</span>`) },
+          { key: "status", label: "Status", sort: false, v: (m) => (m.done ? `<span class="bdg good">Filed</span>` : m.open ? `<span class="bdg">Running</span>` : dayDiff(m.due, today) < 0 ? `<span class="bdg crit">Late</span>` : `<span class="bdg warn">Due</span>`) },
         ] }) })}`);
     return;
   }
