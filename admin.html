@@ -2137,8 +2137,8 @@ async function loadAttention(fresh) {
       if (wix.cancellations30d) { wn += wix.cancellations30d; items.push({ ...W, level: "warning", title: `${plural(wix.cancellations30d, "Wix plan cancellation")} in the last 30 days`, detail: "Auto-renewal turned off. The Events tab has the reason Wix passed on, when the owner gave one.", href: "#/reviews-wix/events" }); }
       const bought = (wix.recentEvents || []).filter((e) => (e.kind === "plan_purchased" || e.kind === "plan_converted") && Date.now() - new Date(e.createdAt) < 7 * 86400000).length;
       if (bought) items.push({ ...W, level: "info", title: `${plural(bought, "new paying Wix site")} this week`, detail: "From the Wix Billing webhooks.", href: "#/reviews-wix/events" });
-      const fresh = wix.installs.new7d;
-      if (fresh) items.push({ ...W, level: "info", title: `${plural(fresh, "new Wix install")} this week`, detail: `${fmt(wix.installs.live)} live installs in all, ${fmt(wix.plans.paid)} paying.`, href: "#/reviews-wix/sites" });
+      const fresh = wix.users.new7d;
+      if (fresh) items.push({ ...W, level: "info", title: `${plural(fresh, "new Wix user")} this week`, detail: `${plural(wix.users.total, "user")} on ${plural(wix.installs.live, "live site")}, ${fmt(wix.users.paying)} paying.`, href: "#/reviews-wix/sites" });
       meta["reviews-wix"] = wn ? ["warn", wn] : fresh || bought ? ["info", fresh + bought] : null;
     }
     if (rfr && rfr.sites) {
@@ -2651,7 +2651,7 @@ function wixBill(o) {
     revenue: { mrr: o.revenue.mrr, arr: o.revenue.arr, lifetimeRevenue: 0, addOnRevenue: 0, lifetimeCount: 0, addOnCount: 0 },
     // Own or comped sites are "gifted": they have the plan, pay nothing (the backend leaves them out of paid).
     plans: { free: o.plans.free || 0, starter: o.plans.starter || 0, pro: o.plans.pro || 0, ultra: o.plans.business || 0, lifetime: 0, gifted: o.plans.comped || 0, paid: o.plans.paid || 0 },
-    users: { total: o.installs.live, newThisMonth: o.installs.newThisMonth },
+    users: { total: o.users.total, newThisMonth: o.users.newThisMonth, paying: o.users.paying },
     signups: [], sources: {},
   };
 }
@@ -2773,11 +2773,12 @@ function monthPace(s62) {
 const scopedSalesKeys = () => scopedProducts().map((p) => p.key).concat(scopedComponents().map((x) => x.key));
 const scopedCents = (row) => (SCOPE === "all" ? row.cents : sum(scopedSalesKeys(), (k) => salesOf(row, k)));
 const lastMonths = (n) => { const out = [], d = new Date(); for (let i = n - 1; i >= 0; i--) out.push(new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - i, 1)).toISOString().slice(0, 7)); return out; };
-// New sign-ups per month for the scope: Vanssay accounts (by the platform they signed up on) plus Wix installs.
+// New sign-ups per month for the scope: Vanssay accounts (by the platform they signed up on) plus Wix users
+// (site owners: someone with ten Wix sites counts once, on the day of the first).
 function scopeSignups(rs, users) {
   const months = lastMonths(12), mk = months[11], lm = months[10];
   const counts = new Map(months.map((m) => [m, 0]));
-  let total = 0, accounts = 0, installs = 0;
+  let total = 0, accounts = 0, wixUsers = 0;
   if (scopedAcct().length) {
     if (SCOPE === "all") {
       const any = acctBill(rs);
@@ -2791,10 +2792,10 @@ function scopeSignups(rs, users) {
   }
   const wp = PROD["reviews-wix"], wb = inScope(wp) ? val(rs[PRODUCTS.indexOf(wp)]) : null;
   if (wb) {
-    (wb.raw.installs.series || []).forEach((d) => { const k = d.day.slice(0, 7); if (counts.has(k)) counts.set(k, counts.get(k) + d.installs); });
-    total += wb.raw.installs.live; installs = wb.raw.installs.newThisMonth;
+    (wb.raw.installs.series || []).forEach((d) => { const k = d.day.slice(0, 7); if (counts.has(k)) counts.set(k, counts.get(k) + d.newUsers); });
+    total += wb.users.total; wixUsers = wb.users.newThisMonth;
   }
-  return { months, values: months.map((m) => counts.get(m)), newThisMonth: counts.get(mk), lastMonth: counts.get(lm), total, accounts, installs, hasWix: !!wb };
+  return { months, values: months.map((m) => counts.get(m)), newThisMonth: counts.get(mk), lastMonth: counts.get(lm), total, accounts, wixUsers, hasWix: !!wb };
 }
 
 /* Shared products (Instagram: Framer, Webflow, web app) have one Stripe account and
@@ -2907,7 +2908,7 @@ async function pageHome(ctx) {
     ${sec(all ? "Platforms" : "Products", all ? { sub: "pick one to see only its numbers" } : {})}
     <div id="h-prods" class="grid mb" style="grid-template-columns:repeat(auto-fill,minmax(${all ? 260 : 228}px,1fr))">${skel.card(176).repeat(all ? livePlatforms().length : Math.max(1, scopedProducts().length))}</div>
     <div class="grid g21">
-      ${card({ title: `${SCOPE === "wix" ? "New installs" : "New sign-ups"} · last 12 months`, info: "<p>Vanssay accounts are shared by every plugin, so a person counts once, on the platform they signed up from. A Wix site has no account: each install counts as one.</p>", act: scopedAcct().length ? cardLink("#/users", "Users") : cardLink("#/reviews-wix/sites", "Sites"), body: `<div id="h-signups">${skel.card(200)}</div>` })}
+      ${card({ title: `${SCOPE === "wix" ? "New users" : "New sign-ups"} · last 12 months`, info: "<p>Vanssay accounts are shared by every plugin, so a person counts once, on the platform they signed up from. Wix has no Vanssay account: its users are the owners of the sites, so someone with several sites counts once, on the day of their first. An owner who removed the app from every site is no longer counted.</p>", act: scopedAcct().length ? cardLink("#/users", "Users") : cardLink("#/reviews-wix/sites", "Sites"), body: `<div id="h-signups">${skel.card(200)}</div>` })}
       ${card({ title: "Mix", body: `<div id="h-mix">${skel.lines(6)}</div>` })}
     </div>`);
 
@@ -2924,9 +2925,9 @@ async function pageHome(ctx) {
     const est = bills.some((b) => b.estimated && b.revenue.mrr > 0);
     // On one platform: paying ÷ everyone with a plan row in its plugins (a shared plugin's
     // payers all count, so they are compared with all of its users, not this platform's sign-ups).
-    const users_ = sum(bills, (b) => (b.plans.free || 0) + (b.plans.paid || 0));
+    const users_ = sum(bills, (b) => (b.wix ? b.users.total : (b.plans.free || 0) + (b.plans.paid || 0)));
     const mrr = sum(bills, (b) => b.revenue.mrr);
-    const paid = sum(bills, (b) => b.plans.paid);
+    const paid = sum(bills, (b) => (b.wix ? b.users.paying : b.plans.paid));
     // Recurring only: a Lifetime buyer has paid, but is subscribed to nothing.
     const subs = sum(bills, (b) => b.plans.starter + b.plans.pro + b.plans.ultra);
     const comp = scopedComponents().length && cmp ? cmp.totals : null;
@@ -2935,19 +2936,19 @@ async function pageHome(ctx) {
     const gifted = sum(bills, (b) => b.plans.gifted || 0);
     const sg = scopeSignups(rs, users);
     const pace = s62 ? monthPace(s62) : null;
-    const signSub = sg.hasWix && scopedAcct().length ? `${fmt(sg.accounts)} accounts · ${fmt(sg.installs)} Wix installs` : `${fmt(sg.lastMonth)} last month · ${fmt(sg.total)} total`;
+    const signSub = sg.hasWix && scopedAcct().length ? `${fmt(sg.accounts)} accounts · ${fmt(sg.wixUsers)} on Wix` : `${fmt(sg.lastMonth)} last month · ${fmt(sg.total)} total`;
     return kpis([
       { label: "Monthly recurring", value: money(mrr) + (est ? `<small>est.</small>` : ""), sub: `${money(mrr * 12)} a year${est ? " · Wix before its share" : ""}`, info: MRR_INFO, hero: true },
       s62 && !onlyWix ? { label: "Collected this month", value: moneyCents(pace.now), href: "#/revenue",
         delta: delta(pace.now, pace.then, { vs: "vs the same days last month" }),
         sub: `vs ${moneyCents(pace.then)} by this day last month`, spark: spark(s62.series.slice(-30).map(scopedCents), { c: "--c-accent" }) } : null,
       onlyWix ? null : { label: "One-time revenue", value: money(Math.round(oneTime * 100) / 100), href: "#/revenue", sub: `${plural(oneTimeN, "purchase")}, not recurring` },
-      { label: SCOPE === "wix" ? "New installs this month" : "New sign-ups this month", value: fmt(sg.newThisMonth), href: scopedAcct().length ? "#/users" : "#/reviews-wix/sites", delta: delta(sg.newThisMonth, sg.lastMonth),
+      { label: SCOPE === "wix" ? "New users this month" : "New sign-ups this month", value: fmt(sg.newThisMonth), href: scopedAcct().length ? "#/users" : "#/reviews-wix/sites", delta: delta(sg.newThisMonth, sg.lastMonth),
         sub: signSub, spark: spark(sg.values, { bars: true, c: "--c-accent" }) },
       { label: onlyWix ? "Paying sites" : "Paying subscriptions", value: fmt(subs), href: onlyWix ? "#/reviews-wix/sites" : "#/subscriptions", sub: onlyWix ? planBreakdown(bills[0].plans, "reviews-wix") : `+ ${fmt(oneTimeN)} one-time · ${fmt(gifted)} gifted` },
-      all ? { label: "Conversion", value: pctOf(paid, sg.total, 1), sub: sg.hasWix ? "paying ÷ accounts and live Wix sites" : "everyone who has paid ÷ accounts" }
-        : { label: "Conversion", value: pctOf(paid, users_, 1), sub: onlyWix ? "paying ÷ live installs" : `paying ÷ users of ${esc(pl.label)}'s plugins` },
-      onlyWix ? { label: "Live installs", value: fmt(bills[0].raw.installs.live), href: "#/reviews-wix/sites", sub: `${fmt(bills[0].raw.installs.removed)} removed since launch` } : null,
+      all ? { label: "Conversion", value: pctOf(paid, sg.total, 1), sub: sg.hasWix ? "paying ÷ accounts and Wix users" : "everyone who has paid ÷ accounts" }
+        : { label: "Conversion", value: pctOf(paid, users_, 1), sub: onlyWix ? "paying users ÷ users" : `paying ÷ users of ${esc(pl.label)}'s plugins` },
+      onlyWix ? { label: "Users", value: fmt(bills[0].users.total), href: "#/reviews-wix/sites", sub: `${plural(bills[0].raw.installs.live, "live site")} · ${fmt(bills[0].raw.installs.removed)} removed since launch` } : null,
     ]);
   });
 
@@ -2990,7 +2991,7 @@ async function pageHome(ctx) {
     "reviews-webflow": (b, d) => d ? [["Businesses", fmt(d.businesses)], ["Reviews synced", fmt(d.reviews)], ["Widgets", fmt(d.widgets)]] : [["Domain data", "unavailable"]],
     "reviews-framer": (b, d) => d && d.widgetsBy ? [["Businesses", `${fmt(d.businesses)} <span class="muted">· ${fmt(d.reviews)} reviews</span>`], ["Live widgets · 30d", `${fmt(d.widgetsBy.live30d)} <span class="muted">/ ${fmt(d.widgets)}</span>`], ["Published sites", `${fmt(d.sites.total)}${d.sites.customHidden ? ` <span class="muted">· ${fmt(d.sites.customHidden)} hidden by Free</span>` : ""}`]] : [["Domain data", "unavailable"]],
     helium: (b, d) => d && d.videos ? [["Videos", `${fmt(d.videos.total)} <span class="muted">· ${heSize(d.videos.storedBytes)}</span>`], ["Plays · mo", fmt(d.traffic.month.plays)], ["Served · mo", heSize(d.traffic.month.bytes)]] : [["Domain data", "unavailable"]],
-    "reviews-wix": (b, d) => d ? [["Live installs", `${fmt(d.installs.live)} <span class="muted">· +${fmt(d.installs.newThisMonth)} this month</span>`], ["Widget views · 30d", fmt(d.views.last30d)], ["Aria calls · 30d", fmt(d.aria.last30d)]] : [["Domain data", "unavailable"]],
+    "reviews-wix": (b, d) => d ? [["Users", `${fmt(d.users.total)} <span class="muted">· +${fmt(d.users.newThisMonth)} this month · ${plural(d.installs.live, "site")}</span>`], ["Widget views · 30d", fmt(d.views.last30d)], ["Aria calls · 30d", fmt(d.aria.last30d)]] : [["Domain data", "unavailable"]],
   };
 
   region(ctx, "h-prods", async () => {
@@ -3043,7 +3044,7 @@ async function pageHome(ctx) {
     const sg = scopeSignups(rs, users);
     if (!sg.total && !sg.values.some(Boolean) && !acctBill(rs) && scopedAcct().length) throw new Error("Accounts service unavailable");
     return chart({ keys: sg.months, gran: "month", height: 290, integer: true,
-      series: [{ id: "n", label: SCOPE === "wix" ? "New installs" : "New sign-ups", c: pl ? pl.c : "--c-accent", values: sg.values }], empty: "Nobody new in the last 12 months." });
+      series: [{ id: "n", label: SCOPE === "wix" ? "New users" : "New sign-ups", c: pl ? pl.c : "--c-accent", values: sg.values }], empty: "Nobody new in the last 12 months." });
   });
 
   region(ctx, "h-mix", async () => {
@@ -3054,7 +3055,7 @@ async function pageHome(ctx) {
     const any = acctBill(rs), src = (any && any.sources) || {};
     const wx = bills["reviews-wix"];
     const signRows = PLATFORM_LIST.filter((x) => x.key !== "wix" && src[x.key] !== undefined).map((x) => ({ label: esc(x.key === "web" ? "Instagram web app" : x.label), value: src[x.key] || 0, c: x.c }))
-      .concat(wx ? [{ label: "Wix <span class=\"s\">sites, live</span>", value: wx.raw.installs.live, c: "--c-wix" }] : []);
+      .concat(wx ? [{ label: "Wix", value: wx.users.total, c: "--c-wix" }] : []);
     return `<div class="note" style="margin-bottom:6px">MRR by product</div>
       ${barList(ps.map((p) => ({ label: esc(p.label) + (bills[p.key].estimated ? ` <span class="s">est.</span>` : ""), value: bills[p.key].revenue.mrr, display: money(bills[p.key].revenue.mrr), c: p.c, href: "#/" + p.route })), { empty: "No recurring revenue yet." })}
       <div class="kv" style="margin:6px 0 16px"><span>Total</span><span>${money(mrr)} / mo</span></div>
@@ -4559,9 +4560,9 @@ async function pageWix(ctx) {
         { label: "Monthly recurring", value: money(o.revenue.mrr) + "<small>est.</small>", sub: `${money(o.revenue.arr)} a year, before Wix's share`, hero: true,
           info: `<p>Each paying site at its last payment (a yearly one divided by 12). Until one is recorded, the list price: monthly ${["starter", "pro", "business"].map((k) => cap(k) + " " + money(o.prices.monthly[k])).join(", ")}; yearly per month ${["starter", "pro", "business"].map((k) => cap(k) + " " + money(o.prices.yearly[k])).join(", ")}.</p><p>Payments are converted to USD, before Wix's share (none the first 12 months, then 20% plus 2.5% fees).</p>` },
         { label: "Paying sites", value: fmt(o.plans.paid), sub: `${planBreakdown(bill.plans, p.key)}${o.plans.paid ? ` · ${fmt(o.cycles.yearly)} yearly` : ""}`, href: "#/reviews-wix/sites?plan=paid" },
-        { label: "Live installs", value: fmt(o.installs.live), sub: `+${fmt(o.installs.new30d)} in 30 days · ${fmt(o.installs.removed30d)} removed${o.plans.giftPro ? ` · ${fmt(o.plans.giftPro)} on a free Pro gift` : ""}`, href: "#/reviews-wix/sites",
-          spark: spark(o.installs.series.slice(-30).map((d) => d.installs), { bars: true, c: p.c }) },
-        { label: "Owners active · 7 days", value: fmt(o.activity.active7d), sub: `${fmt(o.activity.active30d)} in 30 days, of ${fmt(o.installs.live)}`, info: "<p>A site's owner opened the app's dashboard or its settings panel in the Wix editor.</p>" },
+        { label: "Users", value: fmt(o.users.total), sub: `+${fmt(o.users.new30d)} in 30 days · ${plural(o.installs.live, "live site")}${o.plans.giftPro ? ` · ${fmt(o.plans.giftPro)} on a free Pro gift` : ""}`, href: "#/reviews-wix/sites",
+          spark: spark(o.installs.series.slice(-30).map((d) => d.newUsers), { bars: true, c: p.c }) },
+        { label: "Users active · 7 days", value: fmt(o.users.active7d), sub: `${fmt(o.users.active30d)} in 30 days, of ${fmt(o.users.total)}`, info: "<p>Opened the app's dashboard or its settings panel in the Wix editor.</p><p>A user is a site owner, by email: someone with several sites counts once, dated by their first. An owner who removed the app from every site is no longer counted.</p>" },
         { label: "Widget views · 30 days", value: fmt(o.views.last30d), sub: `${fmt(o.views.thisMonth)} this month · ${fmt(o.views.allTime)} all-time`, href: "#/reviews-wix/widgets" },
         { label: "Aria calls · 30 days", value: fmt(o.aria.last30d), sub: `${plural(o.aria.sites, "site")} · ${fmt(o.aria.allTime)} all-time`, href: "#/reviews-wix/aria" },
       ])}
@@ -5369,7 +5370,7 @@ async function pageSystem(ctx) {
     <div id="live">${rd ? routerLive(rd) : card({ body: unavailable("Router health", rs[0]) })}</div>
     ${sec("Notifications", { sub: "sales, new people and outages, pushed to your phone" })}
     ${card({ title: "Push notifications", id: "push-card", body: `<div id="push-out" class="note">Checking…</div><div id="push-kinds" style="margin-top:16px"></div>`,
-      info: "<p><b>Sales</b>: every payment Stripe invoices (new subscription, plan change, Lifetime, extra feed, component) and every Wix plan bought, at list price. <b>Renewals</b>: a subscription charged again. <b>New accounts</b> and <b>new Wix installs</b>: one each. <b>Outages</b>: Apify rejecting our token, 3 scrapes failing within 30 minutes, or a sibling backend's alert; at most one per hour for the same problem.</p><p>The switches apply to every device. Each kind is capped at 30 an hour. On an iPhone this only works from the app added to the Home Screen (iOS 16.4 or later).</p>" })}
+      info: "<p><b>Sales</b>: every payment Stripe invoices (new subscription, plan change, Lifetime, extra feed, component) and every Wix plan bought, at list price. <b>Renewals</b>: a subscription charged again. <b>New accounts</b> and <b>new Wix users</b>: one each (a Wix user's next sites and reinstalls stay quiet). <b>Outages</b>: Apify rejecting our token, 3 scrapes failing within 30 minutes, or a sibling backend's alert; at most one per hour for the same problem.</p><p>The switches apply to every device. Each kind is capped at 30 an hour. On an iPhone this only works from the app added to the Home Screen (iOS 16.4 or later).</p>" })}
     ${sec("On-demand checks", { sub: "real calls: press them, don't poll them" })}
     <div class="grid g2">
       ${card({ title: "Prod health", sub: "a Places search and a Stripe read", act: `<button class="btn sm primary" id="h-prod">${icon("zap")}Run</button>`, body: `<div id="h-prod-out" class="note">Not run yet.</div>` })}
