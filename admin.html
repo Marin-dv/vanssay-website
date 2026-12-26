@@ -2373,9 +2373,16 @@ async function renderDrawer(id, prefer, keep) {
     root.querySelector("[data-dwx]").onclick = closeUser;
     root.querySelector("[data-dwclose]").onclick = closeUser;
   }
+  const detsP = Promise.allSettled(ACCT_PRODUCTS.map((p) => acct("/users/" + id, p.key, { quiet: true })));
+  // Instagram's lookup asks Accounts for this person's plan, which would count
+  // as a sign-in there: only for people who are on Instagram.
+  const onInstagram = detsP.then((all) => {
+    const x = val(all[ACCT_PRODUCTS.findIndex((p) => p.key === "instagram")]);
+    return !!x && (x.plan !== "free" || (x.user.products || []).includes("instagram"));
+  });
   const [rs, igR, gbR, rtR, rfR, heR] = await Promise.all([
-    Promise.allSettled(ACCT_PRODUCTS.map((p) => acct("/users/" + id, p.key, { quiet: true }))),
-    get("/instagram/admin/users/" + id, { quiet: true }).then((x) => x, () => null),
+    detsP,
+    onInstagram.then((on) => (on ? get("/instagram/admin/users/" + id, { quiet: true }).then((x) => x, () => null) : null)),
     get("/geoblock/admin/sites", { quiet: true }).then((x) => x, () => null),
     get("/router/admin/sites", { quiet: true }).then((x) => x, () => null),
     get("/reviews-framer/admin/owners", { quiet: true }).then((x) => x, () => null),
@@ -2409,19 +2416,20 @@ async function renderDrawer(id, prefer, keep) {
     "reviews-framer": (!!dets["reviews-framer"] && dets["reviews-framer"].plan !== "free") || !!rfOwner,
     helium: (!!dets.helium && dets.helium.plan !== "free") || !!heOwner,
   };
+  (u.products || []).forEach((k) => { uses[k] = true; });
   const allSubs = ACCT_PRODUCTS.flatMap((p) => (dets[p.key] ? dets[p.key].subscriptions : []).map((s) => ({ ...s, product: p })));
   const days = Math.floor((Date.now() - new Date(u.createdAt)) / 86400000);
   const chips = ACCT_PRODUCTS.map((p) => {
     const d = dets[p.key]; const plan = d ? d.plan : "free"; const paid = plan !== "free";
     const lifetime = d && d.subscriptions.some((s) => s.status === "active" && isLifetime(s.stripeSubscriptionId));
-    return `<span class="pc${paid ? " paid" : ""}" style="--c:var(${p.c})${!uses[p.key] && !paid ? ";opacity:.5" : ""}" title="${esc(p.label)} · ${uses[p.key] ? "active" : "not using it"}"><i></i>${esc(p.label)}<small>${lifetime ? "Lifetime" : esc(tierLabel(plan, p.key))}</small></span>`;
+    return `<span class="pc${paid ? " paid" : ""}" style="--c:var(${p.c})${!uses[p.key] && !paid ? ";opacity:.5" : ""}" title="${esc(p.label)} · ${uses[p.key] ? "signed in" : "never signed in"}"><i></i>${esc(p.label)}<small>${lifetime ? "Lifetime" : esc(tierLabel(plan, p.key))}</small></span>`;
   }).join("");
 
   // Activity: one block per product actually in use, the one asked for first.
   const order = ACCT_PRODUCTS.map((p) => p.key).sort((x, y) => (y === prefer) - (x === prefer));
   const blocks = [];
   for (const k of order) {
-    if (k === "reviews" && uses.reviews) {
+    if (k === "reviews" && uses.reviews && rv) {
       const months = [...rv.views].sort((x, y) => x.month.localeCompare(y.month));
       blocks.push(`${sec(`<span class="pc paid" style="--c:var(--c-reviews)"><i></i>Reviews</span>`, { sub: `${fmt(rv.configs.length)} business${rv.configs.length === 1 ? "" : "es"} · quota ${rv.quota > 0 ? fmt(rv.quota) + "/mo" : "unlimited"}` })}
         ${kpis([{ label: "Widget views, all months", value: fmt(totalViews) }, { label: "“Powered by” clicks", value: fmt(totalClicks) }, { label: "Embed pages", value: fmt(rv.pages.length) }])}
@@ -2435,7 +2443,7 @@ async function renderDrawer(id, prefer, keep) {
           { key: "views", label: "Views", r: true, v: (p) => fmt(p.views) },
           { key: "poweredClicks", label: "Clicks", r: true, v: (p) => fmt(p.poweredClicks) }] }) }) : ""}`);
     }
-    if (k === "instagram" && uses.instagram) {
+    if (k === "instagram" && uses.instagram && ig) {
       const viewsMonth = sum(ig.feeds, (f) => f.views || 0), liveViews = sum(ig.feeds, (f) => f.liveViews || 0);
       const hist = [...(ig.views || [])].sort((x, y) => String(x.period).localeCompare(String(y.period)));
       blocks.push(`${sec(`<span class="pc paid" style="--c:var(--c-instagram)"><i></i>Instagram</span>`, { sub: `${plural(ig.feeds.length, "feed")} · ${ig.viewLimit ? fmt(ig.viewLimit) + " views/feed/mo" : "no view cap"}` })}
@@ -2483,7 +2491,7 @@ async function renderDrawer(id, prefer, keep) {
           { key: "rules", label: "Rules", r: true, v: (s) => fmt(s.rules) }, { key: "createdAt", label: "Created", v: (s) => date(s.createdAt) }] }) })}`);
     }
   }
-  const activity = blocks.length ? blocks.join("") : empty("Not using any product yet: no paid plan, nothing connected, no sessions.", "user");
+  const activity = blocks.length ? blocks.join("") : empty("No activity to show yet.", "user");
 
   const billing = `${card({ title: "Subscriptions", sub: plural(allSubs.length, "record"), flush: true, body: table({ rows: allSubs, page: 0, empty: "No subscription records.", sort: { key: "createdAt", dir: "desc" }, cols: [
       { key: "product", label: "Product", sort: (s) => s.product.label, v: (s) => `<span class="pc" style="--c:var(${s.product.c})"><i></i>${esc(s.product.label)}</span>` },
@@ -3065,8 +3073,8 @@ async function pageUsers(ctx) {
   }
   const UP = ACCT_PRODUCTS; // every account product: "actively using" must see them all, whatever the scope
   const [rs, acts] = await Promise.all([
-    Promise.allSettled(UP.map((p) => acct("/users?pageSize=1000", p.key))),
-    Promise.allSettled(UP.map((p) => (p.activity ? get(p.base + p.activity[0]) : Promise.resolve(null)))),
+    Promise.allSettled(UP.map((p) => acct("/users?pageSize=1000", p.key, { ttl: 10000 }))),
+    Promise.allSettled(UP.map((p) => (p.activity ? get(p.base + p.activity[0], { ttl: 10000 }) : Promise.resolve(null)))),
   ]);
   if (!ctx.live()) return;
   const base = val(rs[0]);
@@ -3078,14 +3086,13 @@ async function pageUsers(ctx) {
     const sd = val(acts[i]), list = sd && p.activity ? sd[p.activity[1]] : null;
     activeIds[p.key] = new Set(Array.isArray(list) ? list.map((x) => x.userId).filter(Boolean) : []);
   });
-  // "Actively using" = paid on that plugin, or free with something to show for
-  // it there: a site config, an Instagram feed, or (Reviews) businesses and
-  // views. The free signal is capped by each backend's own list size (feeds
-  // take 200, sites 500), so a very old free account can age out of its badge.
+  // A plugin shows as soon as the account has signed in to it (Accounts records
+  // that in `products`); nothing has to be created there. Paying, or something
+  // to show in that plugin, counts too.
   const users = base.users.map((u) => {
     const prods = UP.map((p) => {
       const row = planOf[p.key].get(u.id) || { plan: "free" };
-      const active = row.plan !== "free" || (p.key === "reviews" ? (u.businesses || 0) > 0 || (u.viewsThisMonth || 0) > 0 : activeIds[p.key].has(u.id));
+      const active = row.plan !== "free" || (u.products || []).includes(p.key) || (p.key === "reviews" ? (u.businesses || 0) > 0 || (u.viewsThisMonth || 0) > 0 : activeIds[p.key].has(u.id));
       return active ? { p, plan: row.plan, billing: row.billing } : null;
     }).filter(Boolean);
     return { ...u, prods, paying: prods.some((x) => x.plan !== "free") };
@@ -3111,12 +3118,12 @@ async function pageUsers(ctx) {
   let tApi = null;
   const opt = (v, l, cur) => `<option value="${v}" ${cur === v ? "selected" : ""}>${esc(l)}</option>`;
   const tools = `${SCOPE === "all" ? `<select class="in" data-f="platform" aria-label="Platform">${opt("", "All platforms", state.platform)}${PLATFORM_LIST.filter((x) => x.key !== "wix").map((x) => opt(x.key, x.label, state.platform)).join("")}</select>` : ""}
-    <select class="in" data-f="product" aria-label="Product">${opt("", "Any product", state.product)}${scopedAcct().map((p) => opt(p.key, "Uses " + p.label, state.product)).join("")}${opt("none", "Not active anywhere", state.product)}</select>
-    <select class="in" data-f="status" aria-label="Status">${opt("", "Everyone", state.status)}${opt("paying", "Paying", state.status)}${opt("free", "Active on Free", state.status)}${opt("inactive", "Not active", state.status)}</select>`;
-  paint(ctx, `${pageHead({ title: "Users", sub: `${scopeChip()}Every account, where it signed up and which plugins it actually uses. Click one for the full picture and the overrides.` })}
+    <select class="in" data-f="product" aria-label="Product">${opt("", "Any product", state.product)}${scopedAcct().map((p) => opt(p.key, "Uses " + p.label, state.product)).join("")}${opt("none", "No plugin yet", state.product)}</select>
+    <select class="in" data-f="status" aria-label="Status">${opt("", "Everyone", state.status)}${opt("paying", "Paying", state.status)}${opt("free", "Signed in, on Free", state.status)}${opt("inactive", "No plugin yet", state.status)}</select>`;
+  paint(ctx, `${pageHead({ title: "Users", sub: `${scopeChip()}Every account, where it signed up and which plugins it has signed in to. Click one for the full picture and the overrides.` })}
     ${kpis([
       { label: "Accounts", value: fmt(pool.length), sub: `${fmt(newThisMonth)} new this month${SCOPE !== "all" ? ` · signed up on ${esc(PLAT[SCOPE].label)} or paying for its plugins` : ""}`, spark: spark(months.map((m) => byMonth.get(m) || 0), { bars: true }) },
-      { label: "Active in a plugin", value: fmt(active), sub: pctOf(active, pool.length) + " of accounts" },
+      { label: "Signed in to a plugin", value: fmt(active), sub: pctOf(active, pool.length) + " of accounts" },
       { label: "Paying", value: fmt(paying), sub: pctOf(paying, pool.length, 1) + (SCOPE === "all" ? " of accounts, any plugin" : ` of accounts, for a ${esc(PLAT[SCOPE].label)} plugin`) },
       SCOPE === "all" ? { label: "Signed up on", value: `${fmt(users.filter((u) => (u.platform || "framer") === "framer").length)}<small>Framer</small>`,
         sub: `${fmt(users.filter((u) => u.platform === "webflow").length)} Webflow · ${fmt(users.filter((u) => u.platform === "web").length)} web app` } : null,
@@ -3132,8 +3139,8 @@ async function pageUsers(ctx) {
       cols: [
         { key: "email", label: "Email", v: (u) => `<strong>${esc(u.email)}</strong>` },
         { key: "platform", label: "Platform", v: (u) => platformBadge(u.platform), csv: (u) => platformLabel(u.platform) },
-        { key: "prods", label: "Actively using", sort: (u) => u.prods.length * 10 + (u.paying ? 5 : 0), first: "desc",
-          v: (u) => u.prods.length ? `<div class="bdgs">${u.prods.map((x) => `<span class="pc${x.plan !== "free" ? " paid" : ""}" style="--c:var(${x.p.c})" title="${esc(x.p.label)} · ${esc(isLifetime(x.billing) ? "Lifetime" : tierLabel(x.plan, x.p.key))}"><i></i>${esc(x.p.label)}${x.plan !== "free" ? `<small>${esc(isLifetime(x.billing) ? "Lifetime" : tierLabel(x.plan, x.p.key))}</small>` : ""}</span>`).join("")}</div>` : `<span class="muted">Not active yet</span>`,
+        { key: "prods", label: "Signed in to", sort: (u) => u.prods.length * 10 + (u.paying ? 5 : 0), first: "desc",
+          v: (u) => u.prods.length ? `<div class="bdgs">${u.prods.map((x) => `<span class="pc${x.plan !== "free" ? " paid" : ""}" style="--c:var(${x.p.c})" title="${esc(x.p.label)} · ${esc(isLifetime(x.billing) ? "Lifetime" : tierLabel(x.plan, x.p.key))}"><i></i>${esc(x.p.label)}${x.plan !== "free" ? `<small>${esc(isLifetime(x.billing) ? "Lifetime" : tierLabel(x.plan, x.p.key))}</small>` : ""}</span>`).join("")}</div>` : `<span class="muted">No plugin yet</span>`,
           csv: (u) => u.prods.map((x) => x.p.label + (x.plan !== "free" ? " (" + x.plan + ")" : "")).join("; ") },
         { key: "createdAt", label: "Joined", v: (u) => `${date(u.createdAt)}<span class="sub">${ago(u.createdAt)}</span>`, csv: (u) => u.createdAt },
       ],
@@ -4077,6 +4084,12 @@ async function pageReviewsWebflow(ctx) {
    Video CDN for Framer sites (products/helium). Accounts + Stripe go through Vanssay
    Accounts (product helium, Agency = ultra); its own backend answers videos, traffic,
    the encoding queue and the live Cloudflare bill. */
+const HE_ABOUT = [
+  { key: "who", label: "Makes sites for", options: { self: "Themselves", freelance: "Clients, on their own", agency: "Clients, agency" } },
+  { key: "from", label: "Videos were on", options: { framer: "Framer", offload: "Offload", assethost: "AssetHost", other: "Somewhere else" } },
+  { key: "first", label: "Wants to fix", options: { bandwidth: "Framer bandwidth", speed: "Slow videos", cms: "CMS videos", explore: "Just looking" } },
+];
+const heAnswer = (q, about) => (about && about[q.key] ? q.options[about[q.key]] || about[q.key] : "");
 const HE_TABS = [["overview", "Overview"], ["accounts", "Accounts"], ["videos", "Videos"], ["costs", "Costs"]];
 function heSize(b) {
   b = Number(b || 0);
@@ -4125,6 +4138,7 @@ async function pageHelium(ctx) {
           { key: "email", label: "Owner", v: (r) => esc(r.email || "–") },
           { key: "workspace", label: "Workspace", v: (r) => esc(r.workspace) },
           { key: "plan", label: "Plan", v: (r) => esc(tierLabel(r.user ? r.user.plan : "free", p.key)) },
+          ...HE_ABOUT.map((q) => ({ key: q.key, label: q.label, sort: (r) => heAnswer(q, r.about), v: (r) => esc(heAnswer(q, r.about) || "–"), csv: (r) => heAnswer(q, r.about) })),
           { key: "videos", label: "Videos", r: true, v: (r) => fmt(r.videos) },
           { key: "sites", label: "Sites", v: (r) => (r.sites.length ? esc(r.sites.join(", ")) : "–") },
           { key: "members", label: "People", r: true, v: (r) => fmt(r.members) },
@@ -4153,9 +4167,10 @@ async function pageHelium(ctx) {
         ] }) })}`);
     return;
   }
-  const rs = await Promise.allSettled([acct("/overview", p.key), get(B + "/overview")]);
+  const rs = await Promise.allSettled([acct("/overview", p.key), get(B + "/overview"), get(B + "/owners")]);
   if (!ctx.live()) return;
-  const [bill, dom] = rs.map(val);
+  const [bill, dom, own] = rs.map(val);
+  const owners = (own && own.owners) || [];
   const d = dom && dom.videos ? dom : null;
   const t = d && d.traffic.month, saved = t && t.originalBytes > t.bytes ? t.originalBytes - t.bytes : 0;
   const KIND = { layer: "On pages", cms: "In the CMS", upload: "Uploaded" };
@@ -4172,6 +4187,10 @@ async function pageHelium(ctx) {
       ${card({ title: "Video served per day", sub: "last 30 days", body: chart({ keys: d.days.map((x) => x.day), gran: "day", height: 210, fmt: (v) => heSize(v), axis: (v) => heSize(v), series: [{ id: "bytes", label: "Served", c: p.c, values: d.days.map((x) => x.bytes) }], empty: "Nothing served yet." }) })}
       ${card({ title: "Encoder", info: "<p>Videos are encoded by a worker on your PC. New videos wait in the queue while it is off; videos already on Helium keep playing.</p>", body: `<div class="kv"><span>Waiting</span><span>${fmt(d.encoder.queued)}${d.encoder.oldestQueuedAt ? ` <span class="muted">since ${dt(d.encoder.oldestQueuedAt)}</span>` : ""}</span></div><div class="kv"><span>Encoding now</span><span>${fmt(d.encoder.running)}</span></div><div class="kv"><span>Failed</span><span>${fmt(d.encoder.failed)}</span></div><div class="kv"><span>Last job</span><span>${dt(d.encoder.lastJobAt)}</span></div>` })}
       ${card({ title: "Where the videos are", body: d.videos.total ? barList(Object.entries(d.videos.byKind).map(([k, n]) => ({ label: KIND[k] || k, value: n, c: p.c })), { keepZero: true }) + (d.videos.unused ? `<p class="note" style="margin-top:8px">${plural(d.videos.unused, "video")} no longer used by a site: deleted after 30 days.</p>` : "") : empty("No video yet.") })}
+      ${HE_ABOUT.map((q) => {
+        const rows = Object.entries(q.options).map(([v, label]) => ({ label, value: owners.filter((o) => o.about && o.about[q.key] === v).length, c: p.c }));
+        return card({ title: q.label, sub: "answers at first open", body: sum(rows, (r) => r.value) ? barList(rows, { keepZero: true }) : empty("No answer yet.") });
+      }).join("")}
       ${card({ title: "Last 30 days", body: minis([[fmt(d.new30d.people), "new people"], [fmt(d.new30d.sites), "new sites"], [fmt(d.new30d.videos), "new videos"]]) })}
     </div>` : ""}`);
 }

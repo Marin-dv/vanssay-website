@@ -364,7 +364,8 @@
     const wantUsage = KEY === "reviews" || !KEY;
     const [ents, ig, usage] = await Promise.all([
       Promise.allSettled(KEYS.map((k) => api("/billing/entitlements?product=" + k))),
-      api("/auth/me", { base: IG_API }).catch(() => null),
+      // Asking Instagram counts as using it, so only for accounts that do.
+      (me.products || []).includes("instagram") ? api("/auth/me", { base: IG_API }).catch(() => null) : Promise.resolve(null),
       wantUsage ? api("/track/usage").catch(() => null) : Promise.resolve(null),
     ]);
     const states = {};
