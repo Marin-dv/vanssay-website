@@ -26,14 +26,12 @@ html{scroll-behavior:smooth;scroll-padding-top:92px}
 body{font-family:var(--font);background:var(--bg);color:var(--ink);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:var(--link);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 :where(a,summary):focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
-nav.top{position:sticky;top:0;z-index:10;background:var(--bg)}
-.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px;max-width:1240px;margin:0 auto;padding:0 28px}
-.logo{display:flex;align-items:center;gap:9px;font-weight:500;font-size:18px;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
-.nav-links{display:flex;gap:28px;font-size:15px}
-.nav-links a{color:var(--muted);text-decoration:none}.nav-links a:hover{color:var(--ink)}
+/* shared navbar (assets/chrome.css), with the black and white logo */
+.vn-brand svg path{fill:#000}.vn-brand svg path:first-child{opacity:.62}
 .btn{display:inline-flex;align-items:center;height:44px;padding:0 22px;border-radius:99px;font-size:15px;font-weight:500;text-decoration:none;white-space:nowrap}
 .btn-primary{background:var(--ink);color:#fff}.btn-primary:hover{background:#000}
-.hero{max-width:1240px;margin:0 auto;padding:0 16px}
+.hero{max-width:1220px;margin:0 auto;padding:0 20px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.acts .btn{background:#fff;color:var(--ink)}.acts .btn:hover{background:#e6ebf0}
 .hero-in{background:#2a2a2d;color:#fff;border-radius:32px;padding:64px 56px;display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
 .eyebrow{font-size:15px;color:#c9ced4;margin-bottom:16px}
 h1{font-size:clamp(2.3rem,1.4rem + 2.7vw,3.6rem);font-weight:500;letter-spacing:-.04em;line-height:1.05;text-wrap:balance}
@@ -42,7 +40,7 @@ h1{font-size:clamp(2.3rem,1.4rem + 2.7vw,3.6rem);font-weight:500;letter-spacing:
 .demo{display:block;background:var(--card);border-radius:24px;overflow:hidden;color:var(--ink);text-decoration:none;font-weight:500}
 .demo img{display:block;width:100%;height:auto}.demo span{display:block;padding:16px 22px 18px}
 .demo:hover span{text-decoration:underline;text-underline-offset:3px}
-.layout{max-width:1240px;margin:0 auto;padding:24px 16px 0;display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:48px;align-items:start}
+.layout{max-width:1220px;margin:0 auto;padding:24px 20px 0;display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:48px;align-items:start}
 article{min-width:0}
 .rail{position:sticky;top:96px;padding:12px 12px 0 0}
 .toc-t{font-size:15px;font-weight:500;margin-bottom:10px}
@@ -80,9 +78,9 @@ summary{display:flex;justify-content:space-between;gap:16px;font-weight:500;font
 summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:24px;line-height:1}details[open] summary::after{content:"\2212"}
 .refs{font-size:14px;padding:10px 40px}
 .site-foot{padding:44px 0;font-size:15px;color:var(--muted)}
-.site-foot .wrap{max-width:1240px;margin:0 auto;padding:0 28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}.site-foot a{color:var(--muted)}
+.site-foot .wrap{max-width:1220px;margin:0 auto;padding:0 28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}.site-foot a{color:var(--muted)}
 @media(max-width:980px){.layout{grid-template-columns:minmax(0,1fr)}.rail{display:none}.hero-in{grid-template-columns:minmax(0,1fr);gap:36px}}
-@media(max-width:680px){.nav-links{display:none}.nav-in{padding:0 20px}.btn{height:44px;padding:0 18px}.hero-in{padding:40px 24px 24px;border-radius:26px}.demo{border-radius:18px}.card{padding:32px 22px;border-radius:24px}.byline,.refs{padding-left:22px;padding-right:22px}.costs{grid-template-columns:1fr}
+@media(max-width:680px){.hero,.layout{padding-left:16px;padding-right:16px}.btn{height:44px;padding:0 18px}.hero-in{padding:40px 24px 24px;border-radius:26px}.demo{border-radius:18px}.card{padding:32px 22px;border-radius:24px}.byline,.refs{padding-left:22px;padding-right:22px}.costs{grid-template-columns:1fr}
 .errtable,.errtable tbody,.errtable tr,.errtable td{display:block}.errtable tr:first-child{display:none}.errtable tr{border-top:1px solid var(--line);padding:16px 0}.errtable td{border:0;padding:0;width:auto!important}.errtable td+td{margin-top:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -103,13 +101,32 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";font-siz
 {"@type":"Question","name":"How much does the Google Places API cost?","acceptedAnswer":{"@type":"Answer","text":"Google bills the calls to your own Cloud project and includes a monthly free allowance. The component caches reviews in the visitor's browser for 24 hours by default, so a typical small business site stays well inside it."}},
 {"@type":"Question","name":"Do the reviews update automatically?","acceptedAnswer":{"@type":"Answer","text":"Yes. The component fetches from Google directly, so new reviews appear once the cache window passes. You never republish the site to refresh them."}}]}
 </script>
+<link rel="stylesheet" href="/assets/chrome.css?v=1" />
+<script defer src="/assets/chrome.js?v=1"></script>
 </head>
 <body>
-<nav class="top"><div class="nav-in">
-  <a class="logo" href="../index.html"><svg width="20" height="20" viewBox="0 0 40 40" aria-hidden="true"><path d="M6,4H15L27,36H18Z" fill="#000" opacity=".62"/><path d="M34,4H25L13,36H22Z" fill="#000"/></svg>Vanssay</a>
-  <div class="nav-links"><a href="https://live-reviews.framer.website/" target="_blank" rel="noopener">Live demo</a><a href="index.html">Guides</a><a href="../contact.html">Contact</a></div>
-  <a class="btn btn-primary" href="../google-reviews-live.html">Get the component</a>
-</div></nav>
+<!-- vn:nav -->
+<div class="vn-shell" role="banner">
+  <div class="vn-nav" id="vn-nav">
+    <a class="vn-brand" href="/"><svg width="24" height="24" viewBox="0 0 40 40" aria-hidden="true"><path d="M6,4H15L27,36H18Z" fill="#16151b"/><path d="M34,4H25L13,36H22Z" fill="#2b50ff"/></svg>Vanssay</a>
+    <div class="vn-links" role="navigation" aria-label="Main">
+      <div class="vn-has-menu">
+        <a class="vn-link" href="/#plugins">Plugins</a>
+        <div class="vn-menu">
+          <div class="vn-mm-group"><span>Reviews &amp; social proof</span><a class="vn-mm-item" href="/reviews/">Reviews</a><a class="vn-mm-item" href="/instagram">Instagram Feed</a></div>
+          <div class="vn-mm-group"><span>Access &amp; traffic control</span><a class="vn-mm-item" href="/geoblock">Bouncer</a><a class="vn-mm-item" href="/router">Router</a></div>
+          <div class="vn-mm-group"><span>Site status</span><a class="vn-mm-item" href="/maintenance">Maintenance Mode <em class="vn-soon">soon</em></a></div>
+          <div class="vn-mm-group vn-mm-wide"><span>Missing one?</span><a class="vn-mm-item" href="/suggest">Suggest a plugin &rarr;</a></div>
+        </div>
+      </div>
+      <a class="vn-link" href="/guides/">Guides</a>
+      <a class="vn-link" href="/contact">Contact</a>
+    </div>
+    <div class="vn-cta"><a href="/accounts" class="vn-btn">Your account →</a></div>
+  </div>
+</div>
+<div class="vn-spacer" aria-hidden="true"></div>
+<!-- /vn:nav -->
 
 <header class="hero"><div class="hero-in">
 <div>
@@ -117,6 +134,7 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";font-siz
 <h1>Get your Google reviews live on your Framer site</h1>
 <p class="lead">Framer can't read your Google reviews on its own, so we built a component that does. Here's the whole setup: make a Google API key, lock it to your site, find your Place ID, and drop the component on your page. It takes around ten minutes, and most of that is in Google Cloud.</p>
 <p class="meta">Updated December 2026 · 9 min read · No account, no subscription</p>
+<div class="acts"><a class="btn" href="../google-reviews-live.html">Get the component</a></div>
 </div>
 <a class="demo" href="https://live-reviews.framer.website/" target="_blank" rel="noopener"><img src="/assets/live-reviews/demo.jpg" width="1488" height="923" alt="The grid layout on the live demo site, showing real Google reviews" /><span>See it running on the live demo</span></a>
 </div></header>
