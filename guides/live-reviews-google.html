@@ -7,9 +7,9 @@
 <meta name="description" content="Step by step: create a Google Places API key, restrict it properly, find your Place ID, and show live Google reviews on a Framer site with the Live Reviews Google component. Includes every error message and its fix." />
 <meta name="robots" content="noindex" />
 <link rel="canonical" href="https://vanssay.net/guides/live-reviews-google.html" />
-<link rel="icon" type="image/svg+xml" href="/assets/live-reviews/icon.svg" />
-<link rel="icon" type="image/png" href="/assets/live-reviews/icon-96.png" sizes="96x96" />
-<link rel="apple-touch-icon" href="/assets/live-reviews/icon-180.png" />
+<link rel="icon" type="image/png" href="/assets/live-reviews/logo-tab-black.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/assets/live-reviews/logo-tab.svg" />
+<link rel="apple-touch-icon" href="/assets/live-reviews/logo-touch.png" />
 <meta property="og:title" content="How to Add Live Google Reviews to a Framer Site (Full Setup Guide)" />
 <meta property="og:description" content="Create the API key, restrict it, find your Place ID, and go live. Every step, and every error message explained." />
 <meta property="og:image" content="https://vanssay.net/assets/live-reviews/demo.jpg" />
@@ -106,7 +106,7 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";font-siz
 </head>
 <body>
 <nav class="top"><div class="nav-in">
-  <a class="logo" href="../index.html"><svg width="20" height="20" viewBox="0 0 40 40" aria-hidden="true"><path d="M6,4H15L27,36H18Z" fill="#202124"/><path d="M34,4H25L13,36H22Z" fill="#1a73e8"/></svg>Vanssay</a>
+  <a class="logo" href="../index.html"><svg width="20" height="20" viewBox="0 0 40 40" aria-hidden="true"><path d="M6,4H15L27,36H18Z" fill="#000" opacity=".62"/><path d="M34,4H25L13,36H22Z" fill="#000"/></svg>Vanssay</a>
   <div class="nav-links"><a href="https://live-reviews.framer.website/" target="_blank" rel="noopener">Live demo</a><a href="index.html">Guides</a><a href="../contact.html">Contact</a></div>
   <a class="btn btn-primary" href="../google-reviews-live.html">Get the component</a>
 </div></nav>
@@ -219,19 +219,19 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";font-siz
 <p>For most sites that is genuinely fine. Five recent reviews under a real star average is the social proof people actually read, and it costs you nothing per month.</p>
 <p>If you need your full review history, the reviews have to be fetched somewhere other than the visitor's browser, on a schedule, and stored. That is a different kind of product, and we make one.</p>
 
-<h3>Vanssay Reviews, when five is not enough</h3>
-<p><a href="../reviews.html">Vanssay Reviews</a> is our hosted plugin. It syncs your reviews server-side and keeps them in sync, so the widget is not limited to what a single browser request can fetch:</p>
+<h3>Google Reviews 2027, when five is not enough</h3>
+<p><a href="https://www.framer.com/marketplace/plugins/google-reviews-2027/" target="_blank" rel="noopener">Google Reviews 2027</a> is our Framer plugin. You sign in with the Google account that manages the business, and it brings in every review through Google's official Business Profile API:</p>
 <ul>
-<li><strong>Well past five Google reviews</strong> on the paid plans, synced on a schedule rather than fetched per visit.</li>
-<li><strong>Trustpilot alongside Google</strong> in the same widget, with one combined rating across both. No other Framer plugin does the cross-platform average.</li>
-<li><strong>No API key to create</strong>, and no Google Cloud billing to set up. You search your business, connect it, and you are done.</li>
-<li><strong>A free plan</strong> to try it on, which shows the same five Google reviews as this component so you can see the widget before paying.</li>
+<li><strong>All your Google reviews</strong>, with customer photos and your replies. New ones are added every day.</li>
+<li><strong>No API key to create</strong>, and no Google Cloud billing to set up.</li>
+<li><strong>10 layouts</strong>, plus filters, pinned reviews and a "Write a review" button.</li>
+<li><strong>A free plan</strong> that works on your Framer address (yoursite.framer.website), with a small Vanssay link.</li>
 </ul>
-<p>The honest trade-off, so you pick the right one: Reviews is a <strong>subscription</strong> rather than a one-time purchase, and the widget loads through our servers instead of talking to Google directly. If what you want is no recurring cost and no third party in the path, the component in this guide is the better fit and five reviews is the price of that. If you want your whole review history, several platforms in one place, and none of the Google Cloud setup above, Reviews is what that looks like.</p>
+<p>Which one to pick? The plugin needs a <strong>subscription</strong> to run on your own domain, from $7.99 a month, and the reviews load through our servers. You also need access to the business's Google account to get every review. If you'd rather pay once and have your site talk to Google directly, stay with the component in this guide.</p>
 
 <div class="endcta">
-  <div class="t"><b>Need more than five?</b> Vanssay Reviews syncs your full history from Google and Trustpilot, with one combined rating. Free plan available.</div>
-  <a class="btn btn-primary" href="https://www.framer.com/marketplace/plugins/google-reviews-2027/">See Vanssay Reviews</a>
+  <div class="t"><b>Need more than five?</b> Google Reviews 2027 shows every review from your Google Business Profile. Free plan available.</div>
+  <a class="btn btn-primary" href="https://www.framer.com/marketplace/plugins/google-reviews-2027/" target="_blank" rel="noopener">See Google Reviews 2027</a>
 </div>
 </section>
 
@@ -330,7 +330,7 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";font-siz
 
 <footer class="site-foot"><div class="wrap">
 <span>© 2026 Vanssay</span>
-<span><a href="../google-reviews-live.html">Live Reviews Google</a> · <a href="../reviews.html">Vanssay Reviews</a> · <a href="../index.html">All plugins</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a></span>
+<span><a href="../google-reviews-live.html">Live Reviews Google</a> · <a href="https://www.framer.com/marketplace/plugins/google-reviews-2027/">Google Reviews 2027</a> · <a href="../index.html">All plugins</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a></span>
 </div></footer>
 <script src="guide.js?v=2" defer></script>
 </body>
