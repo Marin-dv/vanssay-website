@@ -53,10 +53,11 @@ footer a{color:#71717a}
 <nav><div class="nav-in"><a class="logo" href="/"><svg width="22" height="22" viewBox="0 0 40 40" aria-hidden="true"><path d="M6,4H15L27,36H18Z" fill="#0e7afe"/><path d="M34,4H25L13,36H22Z" fill="#7c5cff"/></svg>Vanssay</a><a href="/reviews/webflow/" style="font-size:14px;font-weight:600">Reviews for Webflow →</a></div></nav>
 <main>
   <h1>Reviews - Vanssay documentation</h1>
-  <p class="date">How to install, use and remove the Webflow App "Reviews - Vanssay". Last updated: November 19, 2026</p>
+  <p class="date">How to install, use and remove the Webflow App "Reviews - Vanssay". Last updated: December 29, 2026</p>
 
   <div class="lede">
-    <p><b>What it does.</b> Reviews - Vanssay shows the Google reviews of a business you own or manage on your Webflow site. You set it up in the Reviews web app at <code>app.vanssay.net/reviews</code>: connect Google, pick the reviews, design a widget. Then you place the widget on a page with the Reviews - Vanssay app in the Webflow Designer, which also adds the App's script to that page, and only that page. On your published site, that script shows the widget in that spot. A free Vanssay account is required. It is created from your Webflow sign-in when you install the App.</p>
+    <p><b>What it does.</b> Reviews - Vanssay shows the Google reviews of a business you own or manage on your Webflow site. You set it up in the Reviews web app at <code>app.vanssay.net/reviews</code>: sign in with the Google account that manages your Business Profile, pick the reviews, design a widget. Then you place the widget on a page with the Reviews - Vanssay app in the Webflow Designer, which also adds the App's script to that page, and only that page. On your published site, that script shows the widget in that spot. A free Vanssay account is required. It is created from your Webflow sign-in when you install the App.</p>
+    <p><b>What you need.</b> A Webflow Site plan or Workspace plan that supports Custom Code, on every Vanssay plan, Free included. And a Google account that owns or manages the Business Profile whose reviews you want to show.</p>
   </div>
 
   <div class="toc">
@@ -87,22 +88,19 @@ footer a{color:#71717a}
   <p>The App asks Webflow for these permissions, and uses each only as described:</p>
   <div class="scroll"><table>
     <tr><th>Permission</th><th>What we use it for</th></tr>
-    <tr><td><b>Authorized user (read)</b></td><td>Your Webflow email address, to create or find your Vanssay account. You never set a password.</td></tr>
+    <tr><td><b>Authorized user (read)</b></td><td>Your Webflow user ID and email address. The email creates or finds your Vanssay account, so you never set a password. The ID tells us which account is using the Designer app.</td></tr>
     <tr><td><b>Sites (read)</b></td><td>List the sites you authorized and their domains, so the App only acts on sites you control and your widgets only load on your own domains. The App never publishes your site.</td></tr>
     <tr><td><b>Pages (read and write)</b></td><td>Read: check that the page where you press <b>Add to page</b> belongs to your site. Write: Webflow asks Apps that remove their code from a page while installed to keep it (see <a href="#remove">§10</a>). The App never changes your page content or settings.</td></tr>
     <tr><td><b>Custom code (read and write)</b></td><td>Register our one script, apply it to the custom code of the pages that show a widget, and remove it again, leaving your other custom code as it is.</td></tr>
   </table></div>
 
   <h2 id="google">2. Connecting your Google reviews</h2>
-  <p>In the web app, choose how to bring in your reviews:</p>
-  <ul>
-    <li><b>Sign in with Google (recommended).</b> For owners and managers of a Google Business Profile. You sign in with the Google account that manages the profile and pick the business. The App reads <b>all</b> its reviews, with the photos customers attached and your replies. Google shows a permission called "manage your Business Profile", because it offers no read-only version. The App only reads: it never replies to reviews, edits your listing or changes anything on your profile. Details in the <a href="/reviews/webflow/privacy/#google">Privacy Policy, §3</a>.</li>
-    <li><b>Search a business.</b> No sign-in. You search the business by name and the App shows the up to 5 reviews Google shows publicly, without photos or replies. You can connect the profile later.</li>
-  </ul>
+  <p>In the web app, press <b>Sign in with Google</b>. This is for owners and managers of a Google Business Profile: sign in with the Google account that manages the profile and pick the business. The App reads its reviews, with the photos customers attached and your replies. Google shows a permission called "manage your Business Profile", because it offers no read-only version. The App only reads: it never replies to reviews, edits your listing or changes anything on your profile. Details in the <a href="/reviews/webflow/privacy/#google">Privacy Policy, §3</a>.</p>
+  <p><b>Building this for a client?</b> Ask the owner to <a href="https://support.google.com/business/answer/3403100" target="_blank" rel="noopener">add you as a manager</a> of their Business Profile, then sign in with your own Google account.</p>
   <p>The Free and Starter plans include 1 Google business. Pro includes up to 10. To disconnect Google, open <b>Google reviews</b> in the web app and press <b>Disconnect Google</b>: we revoke our access at Google and delete the reviews we stored.</p>
 
   <h2 id="choose">3. Choosing which reviews show</h2>
-  <p>After the import, the web app lists every review. <b>Pin</b> a review to show it first, or <b>hide</b> it so it never shows. In a widget's settings you can also filter by minimum star rating, show only reviews with text, exclude reviews containing chosen words or names, sort them, and set how many show.</p>
+  <p>After the import, the web app lists every review. <b>Pin</b> a review to show it first, or <b>hide</b> it so it never shows. In a widget's settings you can also filter by minimum star rating, show only reviews with text, exclude reviews containing chosen words or names, sort them, and set how many show. You can't edit a review. The average rating and the number of reviews are always Google's own figures for the business, whatever reviews you choose to show.</p>
 
   <h2 id="layouts">4. Layouts and design</h2>
   <p>Each widget uses one of eight layouts. The web app previews your real reviews in each, on desktop and mobile widths.</p>
@@ -113,35 +111,50 @@ footer a{color:#71717a}
     <tr><td><b>Masonry</b></td><td>Columns of cards of different heights.</td></tr>
     <tr><td><b>Marquee</b></td><td>One or two rows that scroll on their own, at the speed you choose.</td></tr>
     <tr><td><b>List</b></td><td>Reviews stacked one under the other.</td></tr>
-    <tr><td><b>Rating card</b></td><td>Your average rating with the breakdown by stars.</td></tr>
+    <tr><td><b>Rating card</b></td><td>Your rating and number of reviews as Google gives them, with a breakdown by stars counted from the imported reviews.</td></tr>
     <tr><td><b>Badge</b></td><td>A compact rating badge.</td></tr>
     <tr><td><b>Floating</b></td><td>A small card fixed in a corner of the page.</td></tr>
   </table></div>
-  <p>The <b>Customize</b> panel sets the theme and colors, corner radius, font (your site's font by default), text size, which parts show (summary, photos, your replies, dates), the wording and the date language. Clicking a review on your site opens it in full, with its photos and your reply. Design changes reach your published site on the next page load, without republishing.</p>
+  <p>The <b>Customize</b> panel sets the theme and colors, corner radius, font (your site's font by default), text size, which parts show (summary, photos, your replies, dates), the wording and the date language. The reviewer's name and the Google logo always show. Clicking a review on your site opens it in full, with its photos and your reply. Visitors can also use the keyboard: Tab moves through the review, Escape closes it, and the focus goes back to where it was. Design changes reach your published site on the next page load, without republishing.</p>
 
   <h2 id="place">5. Placing a widget and publishing</h2>
   <ol class="steps">
     <li>Open your site in the <b>Webflow Designer</b> and select the element the widget should go after.</li>
     <li>Open the <b>Apps</b> panel in the left toolbar and launch <b>Reviews - Vanssay</b>. It signs you in with your Webflow identity and lists your widgets and the pages they are on.</li>
-    <li>Press <b>Add to page</b> on the widget you want. The App first adds its script to this page's custom code (once per page), then adds a block right after the selected element. If nothing is selected, it adds nothing and asks you to select an element first; it never places the block anywhere else. If the widget is already on the page, it selects that block instead of adding a second one. If Webflow refuses the block, the App takes the script back off, so a failed attempt leaves nothing behind; if that clean-up itself fails, the App tells you exactly what is left and offers Retry cleanup before you can add the widget again.</li>
-    <li>The block is <b>invisible on the canvas</b> by design: it is empty and carries the style <b>vanssay-reviews-widget</b> (hidden, takes no space), because the Designer canvas does not run custom code. Find it in the Navigator, or press <b>Select on canvas</b> in the App.</li>
+    <li>Press <b>Add to page</b> on the widget you want. The App adds its script to this page's custom code (once per page), adds a block right after the element you selected, then reads the page again to check that the block is there. The page and the element are the ones you had when you pressed the button: if you switch page or that element is gone before the block is added, nothing is added to the canvas and the App tells you. If nothing is selected, it adds nothing and asks you to select an element first. If the widget is already on the page, the App selects that block instead of adding a second one. If it can't read the whole page, it adds nothing and says so.</li>
+    <li>The block is <b>invisible on the canvas</b> by design: it is empty and hidden, because the Designer canvas does not run custom code. It is called <b>Reviews - Vanssay</b> in the Navigator. You can also press <b>Select on canvas</b> in the App. The App creates no style and changes none of yours.</li>
     <li><b>Publish</b> your site. The widget appears on the published site where the block is. Without the App's script (for example after an uninstall) the block stays hidden: nothing shows and the layout does not change.</li>
   </ol>
-  <p>You can move the block like any element. The block is a <code>div</code> with the attribute <code>data-vanssay-reviews</code>, whose value is the widget's ID. Leave that attribute as it is: it tells the script which widget to show. The App never asks you to paste code.</p>
+  <p>You can move the block like any element. The block is an empty <code>div</code> with the attribute <code>data-vanssay-reviews</code> (the widget's ID, which tells the script what to show), <code>data-vanssay-ref</code> (a reference that lets the App recognize the block it created) and <code>hidden</code>. Leave these attributes as they are. The App never asks you to paste code.</p>
+  <h3>If something stops half-way</h3>
+  <p>Adding or removing a widget changes two things: the canvas and the page's custom code. The App writes down each change before it starts, with its site and page, and deletes that note only once both parts are checked. If Webflow refuses a step, the connection drops or you close the App, the widget shows <b>isn't finished</b>, with the page, what is left there and a button to finish or undo. You see the same thing after you reopen the App. Until then, <b>Add to page</b> stays off for that widget, so no second copy can be added.</p>
+  <ul>
+    <li>Clean-up only happens on the page where the change started. If another page is open, the App offers to open the right one and leaves the current page alone.</li>
+    <li>The App deletes only the block it created. If it can't tell whether an empty element is yours, it selects that element and lets you decide.</li>
+    <li>If the App can't read the page or refresh its list, it says so, shows when the list was last read, and turns changes off until <b>Refresh</b> works.</li>
+  </ul>
 
   <h2 id="code">6. What the App adds to your site</h2>
   <ul>
-    <li><b>What:</b> one script, shown in Webflow as <code>VanssayReviews</code>. It is loaded from <code>api.vanssay.net</code> as a fixed version with an integrity hash, so its content cannot change once registered. A new version is registered as a new version, never changed in place.</li>
+    <li><b>What:</b> one script, shown in Webflow as <code>VanssayReviews</code>. It is loaded from <code>api.vanssay.net</code> as a fixed version with an integrity hash, so the browser refuses it if its content ever changes. A new version is registered as a new version, never changed in place.</li>
     <li><b>Where:</b> the <b>footer custom code of the pages where you placed a widget</b>, and only those pages (in Webflow, the page's settings list it under custom code added by Apps). It is added through Webflow's Custom Code API when you press <b>Add to page</b>, and taken off a page when you remove its last widget with the App (<a href="#remove">§10</a>). Installing the App adds nothing. Your other custom code is not changed.</li>
-    <li><b>What it does:</b> it finds the widget blocks on the page and shows each widget inside an isolated container on its block, so your site's styles and the widget's styles cannot affect each other. It changes nothing else on your page: no styles on the page itself, no listeners outside the widget.</li>
+    <li><b>What it does:</b> it finds the widget blocks on the page and shows each widget inside an isolated container on its block, a shadow root: the widget's styles stay inside it, and your page's CSS rules don't select what is in it (your font can be used, if you choose it). It adds no styles to the page itself and no listeners outside the widget.</li>
     <li><b>What it loads:</b> the widget's settings and reviews from <code>api.vanssay.net</code>. Reviewer profile pictures and review photos load from Google's image servers (<code>googleusercontent.com</code>), with no referrer sent. The widget shows photos, never video. Nothing else is loaded.</li>
     <li><b>Data:</b> the script sends nothing back: no view counting, no cookies, no browser storage, nothing about the visitor. It calls <code>api.vanssay.net</code> with no referrer, so our server sees your site's address (the origin the browser adds), not the page address, and answers only your own site's domains. Like any web server, ours sees the visitor's IP address: its access log keeps it, with the time, the requested file or widget ID and the browser type (never the page address), for at most 15 days, only for security and rate limiting, never for analytics. Details in the <a href="/reviews/webflow/privacy/#site">Privacy Policy, §5</a>.</li>
     <li><b>Updates:</b> a new version of the script is a new file and a new registered version, approved by Webflow before we use it. We then put it on the pages that carry the old one, and your live site changes only when you next publish. Your design and review changes are data, not code: they reach your live site within about 5 minutes, without republishing.</li>
   </ul>
-  <p><b>Webflow plan needed.</b> Webflow runs custom code only on sites whose Webflow plan includes it. Check this before you start: the Vanssay plan you pick (Free included) does not change what your Webflow plan allows.</p>
+  <p><b>Webflow plan needed.</b> You need a Webflow Site plan or Workspace plan that supports Custom Code. Check this before you start: the Vanssay plan you pick (Free included) does not change what your Webflow plan allows.</p>
 
   <h2 id="sync">7. How and when reviews refresh</h2>
-  <p>Widgets are <b>not real-time</b>. They show the reviews we last retrieved from Google. We refresh every connected business automatically, about once every 24 hours, on every plan. A new Google review can therefore take up to a day to appear on your site. You do not need to republish for a refresh to show. A review you hid stays hidden, and a review deleted on Google disappears at the next refresh.</p>
+  <p>Widgets are <b>not real-time</b>. They show the reviews we last retrieved from Google. We refresh every connected business automatically, about once every 24 hours, on every plan. A new Google review can therefore take up to a day to appear on your site. You do not need to republish for a refresh to show. A review you hid stays hidden, and a review edited or deleted on Google changes or disappears at the next refresh. A widget can use up to 500 reviews of a business, the most recent first.</p>
+  <h3>If a refresh fails</h3>
+  <div class="scroll"><table>
+    <tr><th>What happens</th><th>What the App does</th><th>What your site shows</th></tr>
+    <tr><td><b>Google doesn't answer or returns an error</b></td><td>Tries again every hour. The <b>Google reviews</b> page of the web app shows the error, the date of the last successful refresh and <b>Sync reviews now</b></td><td>The reviews from the last successful refresh</td></tr>
+    <tr><td><b>No successful refresh for 28 days</b></td><td>Deletes the stored reviews, rating and business details, because Google allows them to be kept for 30 days at most. They come back at the next successful refresh</td><td>Nothing: the widget stays hidden</td></tr>
+    <tr><td><b>You removed our access in your Google account</b></td><td>Deletes the token, the reviews, the rating and the business details at the next refresh attempt, within a day. The web app shows <b>Reconnect</b></td><td>Nothing, until you sign in with Google again</td></tr>
+    <tr><td><b>You press Disconnect Google</b></td><td>Deletes all of it at once</td><td>Nothing</td></tr>
+  </table></div>
 
   <h2 id="plans">8. Plans</h2>
   <div class="scroll"><table>
@@ -156,6 +169,7 @@ footer a{color:#71717a}
   </table></div>
   <div class="key">
     <p><b>The Free plan works on your <code>*.webflow.io</code> address only.</b> On a custom domain, a Free widget shows nothing until you choose a paid plan. Starter and Pro start with a <b>7-day free trial</b> that needs a card, then renew monthly or yearly until you cancel. Prices are in US dollars, VAT may apply.</p>
+    <p><b>Every plan, Free included, needs a Webflow Site plan or Workspace plan that supports Custom Code.</b></p>
     <p><b>Launch offer:</b> 50% off your first year on Starter and Pro, for our first 100 customers, applied automatically at checkout while the app shows it. Details in the <a href="/reviews/webflow/terms/#s4">Terms, §4</a>.</p>
   </div>
 
@@ -166,7 +180,7 @@ footer a{color:#71717a}
   <h2 id="remove">10. Removing a widget, the script or the App</h2>
   <h3>Remove one widget from a page</h3>
   <ol class="steps">
-    <li>Open the page in the Designer, launch Reviews - Vanssay and press <b>Remove from this page</b> next to the widget. The App deletes the widget's block and, if it was the page's last widget, takes our script off that page's custom code. (Deleted the block by hand? Press <b>Remove from this page</b> afterwards to take the script off too.)</li>
+    <li>Open the page in the Designer, launch Reviews - Vanssay and press <b>Remove from this page</b> next to the widget. The App deletes the widget's block, checks the page and, if it was the page's last widget, takes our script off that page's custom code. If one part fails, the App says what is left and shows <b>Finish removing</b>. (Deleted the block by hand? Press <b>Clear the record</b>, which takes the script off too.)</li>
     <li>Publish your site.</li>
   </ol>
   <h3>Turn the App off on a site, and keep it installed</h3>
@@ -175,24 +189,46 @@ footer a{color:#71717a}
     <li>Publish your site. Until then, your live site keeps the script.</li>
   </ol>
   <p>Press <b>Turn back on</b> at any time to put the script back on the pages that have a widget, without reinstalling or authorizing again.</p>
-  <h3>Uninstall the App</h3>
+  <h3 id="uninstall">Uninstall the App</h3>
+  <p><b>Recommended order:</b> on each page with a widget, press <b>Remove from this page</b> in the App. Then uninstall, then publish. Nothing of the App stays in your project.</p>
   <ol class="steps">
-    <li>In Webflow, open your Workspace or site settings, go to <b>Apps &amp; Integrations</b>, find Reviews - Vanssay and uninstall it. Webflow ends the App's access and removes the script the App added. The removal reaches your live site the next time you publish.</li>
-    <li>Delete the widget blocks still on your pages (in the Navigator, the empty elements with the style <b>vanssay-reviews-widget</b>), then that style in the Style panel. Webflow does not remove canvas elements. Without the script these blocks stay hidden and take no space, so nothing shows on your live site, but they are no longer needed. Best: before uninstalling, press <b>Remove from this page</b> in the App on each page, which deletes them for you. Blocks placed by App versions before January 2027 carry a style named <b>Vanssay Reviews placeholder</b> and placeholder text: delete those too, as they would show their text without the script.</li>
-    <li>Publish your site.</li>
+    <li>In Webflow, open your Workspace or site settings, go to <b>Apps &amp; Integrations</b>, find Reviews - Vanssay and uninstall it. Webflow ends the App's access and removes the script the App added.</li>
+    <li>If you did not remove the widgets first, their blocks are still on your pages, because Webflow does not remove canvas elements. What they look like depends on the version of the App that added them: see the table below.</li>
+    <li>Publish your site. Until then, your live site keeps the script and the widgets.</li>
   </ol>
-  <p>After an uninstall we delete the access Webflow gave us and our record of your sites (we check daily). Your Vanssay account, widgets and imported reviews are kept, so you can reinstall and pick up where you left off. To delete them, open <b>Account</b> in the web app before you uninstall and press <b>Delete my data</b>: we take the script off your pages, revoke our Google access and delete your widgets and imported reviews. After uninstalling, email <a href="mailto:support@vanssay.net">support@vanssay.net</a> and we delete them within 30 days.</p>
+  <h3 id="older-versions">Blocks left on the canvas, by version</h3>
+  <p>Look at the block in the Navigator to know which version added it.</p>
+  <div class="scroll"><table>
+    <tr><th>Version of the App</th><th>How to recognize the block</th><th>Without the App's script, visitors see</th><th>What to do after an uninstall</th></tr>
+    <tr><td><b>1.3.0 and later</b></td><td>Empty, called <b>Reviews - Vanssay</b>, no style</td><td>Nothing, no empty space</td><td>Delete it when you like</td></tr>
+    <tr><td><b>1.2.0 to 1.2.3</b> (December 2026)</td><td>Empty, with the style <b>vanssay-reviews-widget</b></td><td>Nothing, no empty space, as long as that style is not edited or deleted</td><td>Delete the block first, then the style in the Style Manager</td></tr>
+    <tr><td><b>1.0.0 and 1.1.0</b> (November 2026)</td><td>Contains the text "★★★★★ Reviews - Vanssay", with the style <b>Vanssay Reviews placeholder</b></td><td><b>That placeholder text</b></td><td><b>Delete the block before you publish</b>, then the style in the Style Manager</td></tr>
+  </table></div>
+  <p><b>Still have the App installed?</b> You don't need to look for old blocks yourself:</p>
+  <ol class="steps">
+    <li>Open the site in the Designer and launch Reviews - Vanssay. Widgets added by an older version say so, and <b>Open</b> takes you to each page concerned.</li>
+    <li>On each of these pages, press <b>Update the block</b>. The App takes out the placeholder text and our old style, and hides the block. It stays in the same place, with the same widget.</li>
+    <li>Publish. From then on, these blocks show nothing if you uninstall the App. The old style is no longer used: you can delete it in the Style Manager.</li>
+  </ol>
+  <p><b>Already uninstalled, and the placeholder text shows on your site?</b> Open each page that had a widget, delete the block in the Navigator and publish. Or reinstall the App, press <b>Remove from this page</b> on each page, publish, and uninstall again.</p>
+  <p>Version 1.0.0 also added its script to the whole site instead of the pages with a widget. We took it off every site on November 19, 2026. If you have not published since that date, publish once so your live site stops loading that script.</p>
+  <p>After an uninstall we delete the access Webflow gave us and our record of your sites (we check daily). Your Vanssay account and widgets are kept, so you can reinstall and pick up where you left off. We stop reading your Google reviews, delete the ones we stored within 28 days, and then give up our Google access. To delete everything at once, open <b>Account</b> in the web app before you uninstall and press <b>Delete my data</b>: we take the script off your pages, revoke our Google access and delete your widgets and imported reviews. After uninstalling, email <a href="mailto:support@vanssay.net">support@vanssay.net</a> and we delete them within 30 days.</p>
 
   <h2 id="troubleshooting">11. Troubleshooting</h2>
   <h3>I can't see the widget on the canvas</h3>
   <p>That is expected: the block is hidden on the canvas because the Designer canvas does not run custom code. Use <b>Select on canvas</b> in the App to find it, and publish the site to see the widget.</p>
+  <h3>The App says a change isn't finished</h3>
+  <p>Use the buttons shown on that widget. They finish or undo the change on the page where it started (see <a href="#place">§5</a>). If Webflow doesn't let the App delete the unfinished block, the App selects the block for you: delete it in the Navigator, then press the button again.</p>
+  <h3>The App says the reviews script is missing</h3>
+  <p>This can happen after a reinstall, because uninstalling takes the script off your pages. Press <b>Put the script back</b>, then publish.</p>
   <h3>The widget shows nothing on my published site</h3>
   <ul>
     <li>Check that you published after adding the widget.</li>
     <li>On the Free plan, check that you are looking at your <code>*.webflow.io</code> address. On a custom domain, a Free widget shows nothing.</li>
     <li>In the web app, check under <b>Webflow sites</b> that the site is not turned off and has the script on that page, and that the widget is not paused.</li>
-    <li>Check that your Webflow plan runs custom code (see <a href="#code">§6</a>).</li>
+    <li>Check that you have a Webflow Site plan or Workspace plan that supports Custom Code.</li>
     <li>If Google shows "reconnect" for your business in the web app, sign in with Google again: the access was removed from your Google account.</li>
+    <li>If the web app says the reviews were not refreshed for 28 days, press <b>Sync reviews now</b> on the <b>Google reviews</b> page. The widget shows nothing until a refresh works (see <a href="#sync">§7</a>).</li>
   </ul>
   <h3>A new review is not showing</h3>
   <p>Reviews refresh about once every 24 hours, not instantly (see <a href="#sync">§7</a>). Also check the widget's filters (minimum stars, text only, excluded words) and that the review is not hidden.</p>

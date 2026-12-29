@@ -47,7 +47,7 @@ footer a{color:#71717a}
 <nav><div class="nav-in"><a class="logo" href="/"><svg width="22" height="22" viewBox="0 0 40 40" aria-hidden="true"><path d="M6,4H15L27,36H18Z" fill="#0e7afe"/><path d="M34,4H25L13,36H22Z" fill="#7c5cff"/></svg>Vanssay</a><a href="/reviews/webflow/" style="font-size:14px;font-weight:600">Reviews for Webflow →</a></div></nav>
 <main>
   <h1>Reviews - Vanssay Privacy Policy</h1>
-  <p class="date">For the Webflow App "Reviews - Vanssay". Last updated: November 19, 2026</p>
+  <p class="date">For the Webflow App "Reviews - Vanssay". Last updated: December 29, 2026</p>
 
   <div class="toc">
     <b>Contents</b>
@@ -76,15 +76,14 @@ footer a{color:#71717a}
     <li><b>Webflow sites.</b> For each site you authorize: its ID, name, Webflow address, custom domains and last publish date, the version of our script applied to it, and an access token issued by Webflow (see §4).</li>
     <li><b>Google connection.</b> If you sign in with Google: the email of that Google account and an access token issued by Google (see §3).</li>
     <li><b>Businesses and reviews.</b> The businesses you import and their reviews (see §3).</li>
-    <li><b>Widgets.</b> Each widget's name, layout and settings, the reviews you pinned or hid, the pages you placed it on (site, page title and path, recorded by the Designer app when you press Add to page). We do not count views.</li>
+    <li><b>Widgets.</b> Each widget's name, layout and settings, the reviews you pinned or hid, the pages you placed it on (site, page title and path, recorded by the Designer app when you press Add to page). While a widget is being added or removed, we also keep a note of that change: the site, the page, the references of the blocks concerned and any error. The note is deleted when the change is finished. We do not count views.</li>
     <li><b>Billing data.</b> Payments are processed by Stripe. We receive your plan, its status, and your country and tax details. We never see or store your card details.</li>
     <li><b>Support.</b> Emails you send us and their content.</li>
   </ul>
-  <p>The App never reads your Webflow pages, CMS or site content. The only parts of your site it touches are its own script in your site's custom code (§4) and the blocks you place with the Designer app.</p>
+  <p>Our servers never receive your page content or CMS. To find its own blocks, the Designer app looks through the elements of the page you have open, inside your browser. The only parts of your site the App changes are its own script in the custom code of your pages (§4) and the blocks you place with the Designer app.</p>
 
   <h2 id="google">3. Google Business Profile data</h2>
-  <p>You choose how to bring in reviews. <b>Search a business</b> uses Google's Places API: we send the name you typed and receive the business's public details and the up to 5 reviews Google shows publicly. No Google sign-in is involved.</p>
-  <p><b>Sign in with Google</b> lets us show <b>all</b> the reviews of a business you own or manage. We ask Google for one permission, <code>https://www.googleapis.com/auth/business.manage</code>, plus your Google account's email. Google offers no read-only version of that permission, so we limit ourselves in our own code: <b>we only read</b>. With it we read:</p>
+  <p>Your reviews come from one source: Google's Business Profile API, after you <b>sign in with Google</b> as an owner or manager of the business. We use no other source and no scraping. We ask Google for one permission, <code>https://www.googleapis.com/auth/business.manage</code>, plus your Google account's email. Google offers no read-only version of that permission, so we limit ourselves in our own code: <b>we only read</b>. With it we read:</p>
   <ul>
     <li>the list of Business Profile accounts and locations your Google account manages (business name, address, Google Maps and "write a review" links), so you can pick the business to show;</li>
     <li>for the locations you pick: the reviews (star rating, text, date, the reviewer's public display name and profile photo, photos attached to the review) and your replies to them, plus the average rating and total review count.</li>
@@ -92,7 +91,7 @@ footer a{color:#71717a}
   <p>We do <b>not</b> reply to reviews, edit your business information, post updates, upload photos, manage users, or change anything else on your Business Profile. We do not read your Gmail, contacts, calendar, Drive or any other Google data.</p>
   <p><b>How we use it.</b> Only to display your reviews in the widgets you create, on the websites you choose, and to show them to you in the web app so you can pick, hide or pin them. We refresh them automatically, about once a day, so new reviews appear without you doing anything.</p>
   <p><b>Who sees it.</b> The reviews you choose to show are published on your website by you, as you instructed. Apart from that we do not share, sell or transfer Google user data to anyone. It is never used for advertising, never sold to data brokers, never used to train artificial intelligence or machine learning models, and never used to assess creditworthiness. No person at Vanssay reads it, except with your permission (for example when you ask for support), when needed for security or abuse investigations, or when required by law.</p>
-  <p><b>Storage and deletion.</b> We store the access granted by Google (a refresh token) encrypted on our servers, never in your browser or on your published site. We keep a copy of the reviews of the businesses you connected, so your widgets load quickly. When you press <b>Disconnect Google</b> in the web app, or <b>Delete my data</b>, we revoke the access at Google and delete the token and the stored reviews of those businesses straight away. If you remove our access from your Google account settings (<a href="https://myaccount.google.com/connections" target="_blank" rel="noopener">myaccount.google.com/connections</a>), we delete the token and the stored reviews at the next sync attempt, within 48 hours.</p>
+  <p><b>Storage and deletion.</b> We store the access granted by Google (a refresh token) encrypted on our servers, never in your browser or on your published site. We keep a copy of the reviews of the businesses you connected, so your widgets load quickly. Each refresh replaces that copy, about once every 24 hours: what was edited or deleted on Google is edited or deleted here. If refreshes fail, we try again every hour. <b>After 28 days without a successful refresh, we delete the stored reviews, the rating and the business details</b>, and widgets show nothing until a refresh works again: Google allows this data to be kept for 30 days at most. When you press <b>Disconnect Google</b> in the web app, or <b>Delete my data</b>, we delete the token and the stored reviews of those businesses straight away and revoke the access at Google (if the same Google account is also connected to another Vanssay account of this App, Google's access ends when the last one is disconnected). If you remove our access from your Google account settings (<a href="https://myaccount.google.com/connections" target="_blank" rel="noopener">myaccount.google.com/connections</a>), we delete the token, the stored reviews and the business details at the next refresh attempt, within 48 hours.</p>
   <div class="callout"><p>Vanssay's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.</p></div>
 
   <h2 id="webflow">4. Webflow authorization, disconnect and uninstall</h2>
@@ -104,9 +103,9 @@ footer a{color:#71717a}
     <li><b>Custom code (read and write):</b> to register our one script, apply it to the custom code of the pages that show a widget, and remove it again, leaving your other custom code as it is.</li>
   </ul>
   <p>The authorization request is protected by a random, single-use code tied to your browser, so it cannot be completed from another browser. We store the access token <b>encrypted</b> on our servers. It never reaches your browser, the Designer or your published site, and it is never used for anything else.</p>
-  <p><b>Designer app.</b> When you open Reviews - Vanssay in the Designer, it asks Webflow for a short-lived token that identifies you, and our server checks it with Webflow before showing your widgets. It reads the current site and page only to place a widget and record where it is.</p>
+  <p><b>Designer app.</b> When you open Reviews - Vanssay in the Designer, it asks Webflow for a short-lived token that identifies you, and our server checks it with Webflow before showing your widgets. It reads the current site, page and selected element only to place, find and remove your widgets. For every request, our server checks that the widget belongs to your account, that the site is one you authorized and, with Webflow, that the page is on that site.</p>
   <p><b>Disconnect ("Remove from this site").</b> In the web app or the Designer app, this removes our script from every page of that site that carries it and unlinks the site from your account. "Remove from this page", in the Designer app, does the same for one page when you remove its last widget. We keep the Webflow authorization, so <b>Turn back on</b> works without authorizing again. To end the authorization, uninstall the App.</p>
-  <p><b>Uninstall.</b> Uninstalling the App in Webflow ends our access at once, and Webflow removes the script the App added (live after your next publish). We check daily whether each authorization is still valid; once it is not, we delete the token and our record of the sites it covered, and never use it again. Your Vanssay account, widgets and imported reviews are kept so you can reinstall. Ask us to delete them at any time (§8).</p>
+  <p><b>Uninstall.</b> Uninstalling the App in Webflow ends our access at once, and Webflow removes the script the App added (live after your next publish). We check daily whether each authorization is still valid; once it is not, we delete the token and our record of the sites it covered, and never use it again. From then on we no longer read your Google reviews: the stored ones are deleted within 28 days, and our Google access is then revoked too. Your Vanssay account and widgets are kept so you can reinstall. Ask us to delete them at any time (§8).</p>
 
   <h2 id="site">5. Your published site and its visitors</h2>
   <p>When a page with your widget is viewed, the visitor's browser makes these requests, and only these:</p>
@@ -134,7 +133,7 @@ footer a{color:#71717a}
   <h2 id="s7">7. Processors and transfers</h2>
   <div class="scroll"><table>
     <tr><th>Processor</th><th>Purpose</th><th>Location</th></tr>
-    <tr><td>Google (Business Profile API, Places API)</td><td>The source of your reviews, and the host of reviewer and review photos</td><td>EU / USA</td></tr>
+    <tr><td>Google (Business Profile API)</td><td>The source of your reviews, and the host of reviewer and review photos</td><td>EU / USA</td></tr>
     <tr><td>Stripe</td><td>Payments and billing</td><td>EU / USA</td></tr>
     <tr><td>Brevo</td><td>Transactional email (sign-in links)</td><td>EU</td></tr>
     <tr><td>Our server</td><td>The App's servers and database</td><td>France</td></tr>
@@ -143,7 +142,7 @@ footer a{color:#71717a}
 
   <h2 id="s8">8. Retention and deletion</h2>
   <ul>
-    <li><b>Google token and stored reviews:</b> kept while the connection exists. Deleted at once when you disconnect Google or delete your data, and within 48 hours after you remove our access in your Google account.</li>
+    <li><b>Google token and stored reviews:</b> kept while the connection exists and refreshes work, never more than 30 days without a refresh from Google. Deleted at once when you disconnect Google or delete your data, within 48 hours after you remove our access in your Google account, and within 28 days after an uninstall.</li>
     <li><b>Webflow token and site records:</b> kept while the App is installed. Deleted within a day of an uninstall (§4), or at once with Delete my data.</li>
     <li><b>Widgets and placements:</b> kept while the widget exists. Deleting a widget deletes them, and takes our script off the pages where it was the last widget.</li>
     <li><b>Server logs:</b> deleted after at most 15 days (§5).</li>

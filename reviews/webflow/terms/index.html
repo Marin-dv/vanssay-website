@@ -47,10 +47,10 @@ footer a{color:#71717a}
 <nav><div class="nav-in"><a class="logo" href="/"><svg width="22" height="22" viewBox="0 0 40 40" aria-hidden="true"><path d="M6,4H15L27,36H18Z" fill="#0e7afe"/><path d="M34,4H25L13,36H22Z" fill="#7c5cff"/></svg>Vanssay</a><a href="/reviews/webflow/" style="font-size:14px;font-weight:600">Reviews for Webflow →</a></div></nav>
 <main>
   <h1>Reviews - Vanssay Terms of Service</h1>
-  <p class="date">For the Webflow App "Reviews - Vanssay". Last updated: November 19, 2026</p>
+  <p class="date">For the Webflow App "Reviews - Vanssay". Last updated: December 29, 2026</p>
 
   <div class="callout">
-    <p><b>The short version.</b> Reviews - Vanssay shows the Google reviews of a business you own or manage on your Webflow site. Your free Vanssay account is created from your Webflow sign-in. The Free plan works on your <code>*.webflow.io</code> address only. Paid plans add custom domains. Reviews refresh about once a day. When you place a widget on a page, the App adds one script to that page's footer through Webflow's Custom Code API, and removes it when you remove the widget, when you ask, or when you uninstall. Your Webflow site plan must allow custom code.</p>
+    <p><b>The short version.</b> Reviews - Vanssay shows the Google reviews of a business you own or manage on your Webflow site. Your free Vanssay account is created from your Webflow sign-in. The Free plan works on your <code>*.webflow.io</code> address only. Paid plans add custom domains. Reviews refresh about once a day. When you place a widget on a page, the App adds one script to that page's footer through Webflow's Custom Code API, and removes it when you remove the widget, when you ask, or when you uninstall. You need a Webflow Site plan or Workspace plan that supports Custom Code.</p>
   </div>
 
   <div class="toc">
@@ -77,7 +77,7 @@ footer a{color:#71717a}
 
   <h2 id="s2">2. What the App does</h2>
   <ul>
-    <li>You connect a Google Business Profile you own or manage (by signing in with Google), or search a business (up to 5 public reviews). We import its reviews and you choose which show, in one of eight layouts (Grid, Slider, Masonry, Marquee, List, Rating card, Badge and Floating).</li>
+    <li>You connect a Google Business Profile you own or manage, by signing in with Google. We import its reviews and you choose which show, in one of eight layouts (Grid, Slider, Masonry, Marquee, List, Rating card, Badge and Floating).</li>
     <li>With the Designer app, you place a widget block on a page. The Designer canvas does not run custom code, so the block is empty and hidden there, and stays hidden on any page where the script does not run.</li>
     <li>Placing a widget adds the App's script to that page's footer, and only that page (see §6). On your published site, that script shows the widget in place of the block.</li>
     <li>Widgets are not real-time. They show the reviews we last retrieved from Google, refreshed about once every 24 hours.</li>
@@ -111,10 +111,10 @@ footer a{color:#71717a}
 
   <h2 id="s5">5. Google reviews and your rights</h2>
   <ul>
-    <li><b>Only businesses you own or manage.</b> When you sign in with Google, you may connect only Business Profiles your Google account is an owner or manager of. With the search, you may show the reviews of your own business or one you are authorized to represent.</li>
-    <li><b>Reviews are not ours or yours.</b> Reviews belong to their authors and are provided by Google under Google's terms. The App shows them as Google provides them, with the reviewer's name, rating, date and text, and a link to write a review on Google. It does not let you edit a review's content. You are responsible for how you present reviews on your site, including any rules that apply to you on the presentation of customer reviews.</li>
+    <li><b>Only businesses you own or manage.</b> When you sign in with Google, you may connect only Business Profiles your Google account is an owner or manager of.</li>
+    <li><b>Reviews are not ours or yours.</b> Reviews belong to their authors and are provided by Google under Google's terms. The App shows them as Google provides them, with the reviewer's name, rating, date and text, and the Google logo. The reviewer's name and the Google logo can't be turned off, and the App does not let you edit a review's content. The average rating and the number of reviews are Google's own figures for the business. Which reviews show is your choice. You are responsible for how you present reviews on your site, including any rules that apply to you on the presentation of customer reviews.</li>
     <li><b>Read only.</b> The App never replies to reviews or changes anything on your Business Profile (see the <a href="/reviews/webflow/privacy/#google">Privacy Policy, §3</a>).</li>
-    <li><b>Cached copies.</b> Reviews are stored on our servers so widgets load quickly. A review deleted or edited on Google can keep showing until the next refresh, about a day later.</li>
+    <li><b>Cached copies.</b> We keep a copy of the reviews on our servers so widgets load quickly, and refresh it about once a day. A review deleted or edited on Google can keep showing until the next refresh. A copy that has not been refreshed for 28 days is deleted, and the widget shows nothing until the next successful refresh. The same happens if you remove our access to your Google account.</li>
     <li><b>Takedown requests.</b> If you believe a widget shows content in breach of your rights, email us with the details. We will review it and act where appropriate. Reviews themselves are managed on Google.</li>
   </ul>
 
@@ -123,10 +123,10 @@ footer a{color:#71717a}
     <li><b>What we add.</b> One script, registered with Webflow under the name <code>VanssayReviews</code> and applied to the <b>footer custom code of the pages where you placed a widget</b>, and only those pages. It is loaded from <code>api.vanssay.net</code>, a fixed version with an integrity hash, so it cannot change once registered. It shows your widgets where you placed them, inside their own container, and changes nothing else on your pages. What it sends is described in the <a href="/reviews/webflow/privacy/#site">Privacy Policy, §5</a>.</li>
     <li><b>How we add it.</b> Only through Webflow's official Custom Code API, only on pages of sites you authorized, when you press Add to page in the Designer app or turn the App back on for a site. Installing the App adds nothing. Your other custom code is left as it is. We never ask you to paste code by hand, and the App never publishes your site for you.</li>
     <li><b>Updates.</b> A new version of the script is a new file and a new registered version, which Webflow reviews and approves before we use it. We never change a registered version or what its address serves. After approval we put the new version on the pages that carry the old one; your live site changes only when you next publish.</li>
-    <li><b>Removing it.</b> <b>Remove from this page</b> in the Designer app deletes a widget's block and, with the page's last widget, our script from that page. <b>Remove from this site</b> in the web app or the Designer app removes every version of our script from every page of that site. Your other custom code stays untouched. Then publish your site.</li>
-    <li><b>Uninstalling.</b> Uninstalling the App in Webflow ends our access, and Webflow removes the script the App added (live after your next publish). Two things stay in your Designer project for you to delete, because only you can edit your canvas: the widget blocks you placed (empty and hidden, they show nothing without the script) and the style named "vanssay-reviews-widget" ("Vanssay Reviews placeholder" for blocks placed before January 2027). Step-by-step instructions are in the <a href="/reviews/webflow/docs/#remove">documentation</a>.</li>
+    <li><b>Removing it.</b> <b>Remove from this page</b> in the Designer app deletes a widget's block and, with the page's last widget, our script from that page. <b>Remove from this site</b> in the web app or the Designer app removes every version of our script from every page of that site. Your other custom code is left as it is. If one part of a removal fails, the App tells you what is left and lets you finish it. Then publish your site.</li>
+    <li><b>Uninstalling.</b> Uninstalling the App in Webflow ends our access, and Webflow removes the script the App added (live after your next publish). The widget blocks you placed stay in your Designer project, because Webflow does not remove canvas elements. Blocks added or updated by version 1.3.0 or later are empty and hidden, and show nothing without the script. Blocks added by versions 1.0.0 and 1.1.0 contain a placeholder text that becomes visible on your site without the script: update them with the App before you uninstall, or delete them before you publish. How to recognize and remove each kind is explained in the <a href="/reviews/webflow/docs/#older-versions">documentation</a>.</li>
     <li><b>Your authorization.</b> Authorize only sites you own or are authorized to manage. The access token Webflow issues is stored encrypted and used only for the purposes above.</li>
-    <li><b>Custom code and your Webflow plan.</b> Whether Webflow runs custom code on your published site depends on your Webflow site plan. That is set by Webflow, not by us, and no Vanssay plan (Free included) changes it.</li>
+    <li><b>Custom code and your Webflow plan.</b> You need a Webflow Site plan or Workspace plan that supports Custom Code, on every Vanssay plan, Free included. This is set by Webflow, not by us, and no Vanssay plan changes it.</li>
   </ul>
 
   <h2 id="s7">7. Acceptable use</h2>
