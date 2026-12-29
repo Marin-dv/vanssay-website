@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Get All Your Google Reviews | Live Reviews Google</title>
+<meta name="description" content="Sign in with the Google account that manages your business, see your reviews, and get the code that shows all of them in Live Reviews Google, the Framer component." />
+<!-- Not open yet (2026-12-29). At launch: drop noindex, add to the sitemap, link it from guides/all-google-reviews.html. -->
+<meta name="robots" content="noindex" />
+<!-- This page holds a session: it only runs our own scripts and only talks to our own server. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.googleusercontent.com; connect-src https://api.vanssay.net; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<link rel="canonical" href="https://vanssay.net/all-reviews/" />
+<link rel="icon" type="image/png" href="/assets/live-reviews/logo-tab-black.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/assets/live-reviews/logo-tab.svg" />
+<link rel="apple-touch-icon" href="/assets/live-reviews/logo-touch.png" />
+<meta property="og:title" content="Get All Your Google Reviews" />
+<meta property="og:description" content="Sign in with the Google account that manages your business, see your reviews, and get the code that shows all of them in Live Reviews Google, the Framer component." />
+<meta property="og:image" content="https://vanssay.net/assets/live-reviews/demo.jpg" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://vanssay.net/all-reviews/" />
+<style>
+/* Same look as the guides of Live Reviews Google: Geist, light grey ground, dark opening,
+   white rounded cards. The page itself is drawn by assets/all-reviews.js. */
+@font-face{font-family:Geist;src:url(/assets/fonts/geist-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--bg:#f0f2f4;--card:#fbfdff;--line:#d2dae2;--ink:#2a2a2d;--muted:#55555c;--blue:#2f6fe4;--link:#1f5fd6;--red:#d5382b;--green:#1e8445;--yellow:#fbbc04;--font:Geist,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+button{font:inherit;color:inherit;cursor:pointer}
+:where(a,button,summary,[tabindex]):focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.vn-brand svg path{fill:#000}.vn-brand svg path:first-child{opacity:.62}
+main{max-width:1220px;margin:0 auto;padding:0 20px}
+.hero{background:#2a2a2d;color:#fff;border-radius:32px;padding:56px 56px 52px}
+.hero.split{display:grid;grid-template-columns:1.15fr 1fr;gap:20px 56px;align-items:center}.hero.split .steps{grid-column:1/-1;margin-bottom:14px}
+.demo{display:block;background:var(--card);border-radius:24px;overflow:hidden;color:var(--ink);text-decoration:none;font-weight:500;font-size:16px}
+.demo img{display:block;width:100%;height:auto}.demo span{display:block;padding:14px 20px 16px}.demo:hover span{text-decoration:underline}
+.steps{list-style:none;display:flex;flex-wrap:wrap;gap:8px 26px;margin-bottom:34px;font-size:15px;color:#aeb4bb}
+.steps li{display:flex;align-items:center;gap:9px}
+.steps i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;background:#3f3f44;color:#d9dde2}
+.steps .now{color:#fff;font-weight:500}.steps .done{color:#d9dde2}.steps .done i{background:var(--green);color:#fff}
+.steps .now i{background:var(--yellow);color:#2a2a2d}
+h1{font-size:clamp(2.2rem,1.4rem + 2.5vw,3.4rem);font-weight:500;letter-spacing:-.04em;line-height:1.06;text-wrap:balance;max-width:20ch;outline:0}
+.lead{font-size:18px;color:#d9dde2;margin-top:18px;max-width:640px;text-wrap:pretty}
+.hero .row{margin-top:28px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.fine{font-size:15px;color:#aeb4bb;margin-top:18px;max-width:600px}
+.fine a{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 24px;border:0;border-radius:99px;font-size:16px;font-weight:500;line-height:1.2;text-decoration:none;background:#e3e9ef;color:var(--ink)}
+.btn:hover{background:#d6dee6}.btn[disabled]{opacity:.6;cursor:default}
+.btn.dark{background:var(--ink);color:#fff}.btn.dark:hover{background:#000}
+.btn.white{background:#fff}.btn.white:hover{background:#e6ebf0}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px #66666d}.btn.ghost:hover{background:#3a3a3f}
+.btn.small{min-height:40px;padding:8px 18px;font-size:15px}
+.btn svg{flex:none}
+.link{background:none;border:0;padding:8px 0;font-size:15px;color:var(--link);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.who{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 20px;padding:12px 28px;font-size:15px;color:var(--muted);min-height:56px}
+.who div{display:flex;flex-wrap:wrap;gap:0 20px}
+.msg{border-radius:20px;padding:18px 24px;margin:0 0 14px;background:#fdeebf}.msg.good{background:#dcefe1}
+.card{background:var(--card);border-radius:28px;padding:36px 40px;margin-bottom:14px}
+.card.flat{background:transparent;padding:8px 40px 20px}
+h2{font-size:clamp(1.45rem,1.25rem + .8vw,1.85rem);font-weight:500;letter-spacing:-.03em;line-height:1.18;text-wrap:balance}
+h2:focus{outline:0}
+h3{font-size:18px;font-weight:600;line-height:1.35}
+.card p{color:var(--muted);margin-top:10px;max-width:720px;text-wrap:pretty}
+.card ul:not([class]){margin-top:10px;padding-left:20px;color:var(--muted);max-width:720px}.card ul:not([class]) li{margin-top:6px}
+.card .row{margin-top:20px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.two .card{margin:0}.two{margin-bottom:14px}
+.list{list-style:none;margin-top:16px}
+.list>li{display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;border-top:1px solid var(--line);padding:18px 0}
+.list>li:last-child{padding-bottom:0}.list.first{margin-top:0}.list.first>li:first-child{border-top:0;padding-top:0}
+.list .t{flex:1 1 300px;min-width:0}.list .t p{margin-top:2px;font-size:16px;overflow-wrap:anywhere}
+.state{display:inline-block;border-radius:99px;padding:3px 12px;font-size:14px;font-weight:600;background:#e3e9ef;margin-left:10px;vertical-align:2px;white-space:nowrap}
+.state.good{background:#dcefe1;color:#14602f}.state.warn{background:#fdeebf;color:#5c4400}
+.code{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:18px}
+.code code{font-family:var(--mono);font-size:clamp(1rem,.8rem + .9vw,1.35rem);background:#e6ebf0;border-radius:14px;padding:14px 20px;overflow-wrap:anywhere;user-select:all}
+ol.how{list-style:none;counter-reset:s;margin-top:6px}
+.how li{counter-increment:s;position:relative;padding-left:44px;margin-top:18px;color:var(--muted);max-width:720px}
+.how li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px;font-weight:600;display:grid;place-items:center}
+strong{color:var(--ink);font-weight:600}
+.check{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;align-items:start}
+.pay{position:sticky;top:92px;background:var(--blue);color:#fff;border-radius:28px;padding:32px 32px 30px}
+.pay b{display:block;font-size:2.6rem;font-weight:500;letter-spacing:-.04em;line-height:1.05}
+.pay p{margin-top:10px;font-size:16px}.pay a{color:#fff}
+.pay .btn{width:100%;margin-top:22px}.pay .link{color:#fff;margin-top:6px}
+.pay ul{list-style:none;margin-top:16px;font-size:16px}.pay li{padding:9px 0;border-top:1px solid #ffffff40}
+.score{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:10px;color:var(--muted)}
+.score b{font-size:1.5rem;font-weight:500;letter-spacing:-.02em;color:var(--ink)}
+.stars{display:inline-flex;gap:2px;color:var(--yellow)}.stars .off{color:#d2dae2}
+.rev{border-top:1px solid var(--line);padding:22px 0}.rev:last-child{padding-bottom:0}.revs{margin-top:22px}
+.rev header{display:flex;align-items:center;gap:12px}
+.rev img.face,.face{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:600;font-size:16px;color:#fff;background:#6b7280;object-fit:cover}
+.rev .by{font-weight:600;line-height:1.3}.rev .on{font-size:15px;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card .rev p{margin-top:12px;color:var(--ink);white-space:pre-line;overflow-wrap:anywhere}.card .rev p.none{color:var(--muted)}
+.photos{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.photos img{width:104px;height:78px;object-fit:cover;border-radius:12px;background:#e6ebf0}
+.reply{margin-top:14px;background:#e9eef3;border-radius:16px;padding:14px 18px;font-size:16px}.card .reply p{margin-top:2px;color:var(--muted)}
+.wait{display:flex;align-items:center;gap:14px;color:var(--muted)}
+.spin{width:22px;height:22px;border-radius:50%;border:3px solid #c6d0da;border-top-color:var(--blue);animation:spin .8s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.field{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.field input{flex:1 1 320px;min-width:0;height:48px;border:1px solid #aab6c2;border-radius:14px;background:#fff;padding:0 16px;font:15px var(--mono);color:var(--ink)}
+.site-foot{padding:40px 0;font-size:15px;color:var(--muted)}
+.site-foot .wrap{max-width:1220px;margin:0 auto;padding:0 48px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}.site-foot a{color:var(--muted)}
+@media(max-width:940px){.hero.split{grid-template-columns:minmax(0,1fr);gap:28px}.check{grid-template-columns:minmax(0,1fr)}.pay{position:static;order:-1}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:680px){main{padding:0 16px}.hero{padding:34px 24px 32px;border-radius:26px}.steps{gap:8px 16px;margin-bottom:26px}.steps li:not(.now) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.card{padding:28px 22px;border-radius:24px}.card.flat{padding:8px 22px 18px}.who{padding:10px 22px}.pay{padding:26px 24px}.btn:not(.small){width:100%}.state{margin-left:0;display:table;margin-top:4px}.site-foot .wrap{padding:0 22px}}
+@media(prefers-reduced-motion:reduce){.spin{animation-duration:3s}}
+</style>
+<link rel="stylesheet" href="/assets/chrome.css?v=1" />
+<script defer src="/assets/chrome.js?v=1"></script>
+<script defer src="/assets/track.js"></script>
+<script defer src="/assets/all-reviews.js?v=1"></script>
+</head>
+<body>
+<!-- vn:nav -->
+<div class="vn-shell" role="banner">
+  <div class="vn-nav" id="vn-nav">
+    <a class="vn-brand" href="/"><svg width="24" height="24" viewBox="0 0 40 40" aria-hidden="true"><path d="M6,4H15L27,36H18Z" fill="#16151b"/><path d="M34,4H25L13,36H22Z" fill="#2b50ff"/></svg>Vanssay</a>
+    <div class="vn-links" role="navigation" aria-label="Main">
+      <div class="vn-has-menu">
+        <a class="vn-link" href="/#plugins">Plugins</a>
+        <div class="vn-menu">
+          <div class="vn-mm-group"><span>Reviews &amp; social proof</span><a class="vn-mm-item" href="/google-reviews/framer/">Google Reviews 2027</a><a class="vn-mm-item" href="/reviews/framer">Google &amp; Trustpilot Reviews</a><a class="vn-mm-item" href="/instagram">Instagram Feed</a></div>
+          <div class="vn-mm-group"><span>Access &amp; traffic control</span><a class="vn-mm-item" href="/geoblock">Bouncer</a><a class="vn-mm-item" href="/router">Router</a></div>
+          <div class="vn-mm-group"><span>Site status</span><a class="vn-mm-item" href="/maintenance">Maintenance Mode <em class="vn-soon">soon</em></a></div>
+          <div class="vn-mm-group vn-mm-wide"><span>Missing one?</span><a class="vn-mm-item" href="/suggest">Suggest a plugin &rarr;</a></div>
+        </div>
+      </div>
+      <a class="vn-link" href="/#components">Components</a>
+      <a class="vn-link" href="/guides/">Guides</a>
+      <a class="vn-link" href="/contact">Contact</a>
+    </div>
+    <div class="vn-cta"><a href="/accounts" class="vn-btn">Your account →</a></div>
+  </div>
+</div>
+<div class="vn-spacer" aria-hidden="true"></div>
+<!-- /vn:nav -->
+<main id="app" aria-live="off">
+<div class="hero"><h1>Get all your Google reviews</h1><p class="lead">One moment.</p>
+<noscript><p class="lead">This page needs JavaScript. Turn it on in your browser, then reload.</p></noscript></div>
+</main>
+<div id="say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+<footer class="site-foot"><div class="wrap">
+<span>© 2026 Vanssay</span>
+<span><a href="/guides/all-google-reviews.html">How it works</a> · <a href="/all-reviews/privacy/">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="mailto:support@vanssay.net">support@vanssay.net</a></span>
+</div></footer>
+</body>
+</html>
