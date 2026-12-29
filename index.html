@@ -17,6 +17,8 @@
 <link rel="stylesheet" href="/assets/chrome.css?v=1" />
 <script defer src="/assets/chrome.js?v=1"></script>
 <script src="assets/hero-data.js?v=1"></script>
+<!-- Smooth scrolling starts once the page has settled: during loading, the live numbers push the page down and a smooth jump to #plugins or #components overshot to the footer. -->
+<style>html:not(.settled){scroll-behavior:auto}</style>
 </head>
 <body>
 
@@ -342,6 +344,7 @@
   }
   // The numbers push the page down when they arrive: keep a link to #plugins or #components on target.
   var moved = false;
+  addEventListener('load', function () { setTimeout(function () { document.documentElement.classList.add('settled'); }, 1500); });
   ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(function (t) { addEventListener(t, function () { moved = true; }, { once: true, passive: true }); });
   fetch('https://api.vanssay.net/stats/social-proof').then(function (r) { return r.ok ? r.json() : null; }).then(function (p) {
     if (!p) return;
