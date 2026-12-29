@@ -58,7 +58,7 @@
     <p class="lede">Connect your business or paste a handle, pick a layout, publish. Free to start, and on paid plans new reviews and posts sync in on their own.</p>
     <div class="ctas">
       <a href="#plugins" class="btn btn-primary">Browse plugins →</a>
-      <a href="/instagram#demo" class="btn btn-ghost">See a live demo</a>
+      <a href="/instagram-preview" class="btn btn-ghost">See a live demo</a>
     </div>
     <p class="stat" data-stat-wrap hidden><span class="dot"></span><span>Live on <b data-stat="liveSites"></b> sites · <b data-stat="views"></b> widget views</span></p>
   </div>
@@ -107,7 +107,7 @@
         <p class="mk-desc">Google and Trustpilot in one combined rating. 25 layouts, 57 card styles.</p>
       </a>
       <a class="mk-card" href="instagram">
-        <div class="mk-cover"><img src="assets/covers/instagram.webp?v=2" alt="Instagram Feed plugin cover" width="960" height="720" loading="lazy" /></div>
+        <div class="mk-cover" style="position:relative"><img src="assets/covers/instagram.webp?v=3" alt="Instagram Feed 2027 plugin cover" width="960" height="720" loading="lazy" /><video id="ig-cover" data-src="assets/covers/instagram.mp4" width="800" height="600" muted loop playsinline preload="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease"></video></div>
         <div class="mk-meta">
           <span class="mk-icn" style="background:#e0457b"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.2"/></svg></span>
           <span class="mk-name">Instagram Feed</span>
@@ -225,6 +225,20 @@
   var q = false;
   addEventListener('scroll', function () { if (!q) { q = true; requestAnimationFrame(function () { q = false; render(); }); } }, { passive: true });
   render();
+})();
+</script>
+
+<script>
+/* The Instagram cover moves, as on the marketplace. Loaded when it comes near. */
+(function () {
+  var v = document.getElementById('ig-cover');
+  if (!v || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  v.addEventListener('playing', function () { v.style.opacity = 1; });
+  new IntersectionObserver(function (es) {
+    if (!es[0].isIntersecting) return v.pause();
+    if (!v.src) v.src = v.dataset.src;
+    v.play().catch(function () {});
+  }, { rootMargin: '200px' }).observe(v);
 })();
 </script>
 

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Instagram Feed: the editor, on a sample feed</title>
+<meta name="robots" content="noindex" />
+<link rel="canonical" href="https://vanssay.net/instagram" />
+<!-- Shown in a frame by /instagram. Source: tools/instagram-preview/editor.tsx -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/instagram/editor.css" />
+<style>
+@font-face{font-family:"Inter Variable";font-weight:100 900;font-display:swap;src:url(/assets/instagram/inter.woff2) format("woff2")}
+/* The plugin keeps the wheel to itself; here the page around it scrolls on. */
+.builder-panel{overscroll-behavior:auto}
+@media (max-width:719px){
+  html,body{overflow:hidden}
+  .builder{flex-direction:column-reverse}
+  .builder-main{flex:1 1 0;min-height:0}
+  .builder-panel{width:100%;flex:none;overflow:hidden;border-right:0;border-top:1px solid var(--border)}
+  .builder-panel .screen-nav,.builder-panel .panel-section:not(:nth-of-type(1)),.preview-actionbar,.builder-bar .segmented{display:none}
+  .builder-stage{padding:14px;overflow:hidden;scrollbar-gutter:auto}
+}
+</style>
+<script defer src="/assets/instagram/editor.js"></script>
+</head>
+<body><div id="root"></div></body>
+</html>
