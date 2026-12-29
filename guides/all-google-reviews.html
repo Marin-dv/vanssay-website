@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Show All Your Google Reviews in Framer, Not Just Five</title>
+<meta name="description" content="Google gives a component five reviews at most. How to show every Google review on your Framer site with Live Reviews Google: sign in, pick your business, paste a code." />
+<!-- Not open yet (2026-12-29): the sign-in page doesn't exist. At launch: drop noindex and "Opens soon", link the sign-in page, add to the sitemap. -->
+<meta name="robots" content="noindex" />
+<link rel="canonical" href="https://vanssay.net/guides/all-google-reviews.html" />
+<link rel="icon" type="image/png" href="/assets/live-reviews/logo-tab-black.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/assets/live-reviews/logo-tab.svg" />
+<link rel="apple-touch-icon" href="/assets/live-reviews/logo-touch.png" />
+<meta property="og:title" content="Show All Your Google Reviews in Framer, Not Just Five" />
+<meta property="og:description" content="Google gives a component five reviews at most. How to show every Google review on your Framer site with Live Reviews Google: sign in, pick your business, paste a code." />
+<meta property="og:image" content="https://vanssay.net/assets/live-reviews/demo.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://vanssay.net/guides/all-google-reviews.html" />
+<style>
+/* Same look as the demo (live-reviews.framer.website): Geist, light grey ground,
+   dark opening, white rounded cards. Self-contained; guide.js drives the rail. */
+@font-face{font-family:Geist;src:url(/assets/fonts/geist-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--bg:#f0f2f4;--card:#fbfdff;--line:#d2dae2;--ink:#2a2a2d;--muted:#55555c;--blue:#2f6fe4;--link:#1f5fd6;--font:Geist,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+:where(a,summary):focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+/* shared navbar (assets/chrome.css), with the black and white logo */
+.vn-brand svg path{fill:#000}.vn-brand svg path:first-child{opacity:.62}
+.btn{display:inline-flex;align-items:center;height:44px;padding:0 22px;border-radius:99px;font-size:15px;font-weight:500;text-decoration:none;white-space:nowrap}
+.btn-primary{background:var(--ink);color:#fff}.btn-primary:hover{background:#000}
+.hero{max-width:1220px;margin:0 auto;padding:0 20px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.acts .btn{background:#fff;color:var(--ink)}.acts .btn:hover{background:#e6ebf0}
+.hero-in{background:#2a2a2d;color:#fff;border-radius:32px;padding:64px 56px;display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.eyebrow{font-size:15px;color:#c9ced4;margin-bottom:16px}
+h1{font-size:clamp(2.3rem,1.4rem + 2.7vw,3.6rem);font-weight:500;letter-spacing:-.04em;line-height:1.05;text-wrap:balance}
+.lead{font-size:18px;color:#d9dde2;margin-top:22px}
+.meta{font-size:14px;color:#aeb4bb;margin-top:22px}
+.demo{display:block;background:var(--card);border-radius:24px;overflow:hidden;color:var(--ink);text-decoration:none;font-weight:500}
+.demo img{display:block;width:100%;height:auto}.demo span{display:block;padding:16px 22px 18px}
+.demo:hover span{text-decoration:underline;text-underline-offset:3px}
+.layout{max-width:1220px;margin:0 auto;padding:24px 20px 0;display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:48px;align-items:start}
+article{min-width:0}
+.rail{position:sticky;top:96px;padding:12px 12px 0 0}
+.toc-t{font-size:15px;font-weight:500;margin-bottom:10px}
+.rail nav a{display:block;color:var(--muted);font-size:15px;line-height:1.35;padding:6px 0;text-decoration:none}
+.rail nav a:hover{color:var(--ink)}.rail nav a.active{color:var(--ink);font-weight:600}
+.rail-try{display:block;margin-top:20px;font-size:14px;color:var(--muted)}
+.byline{padding:4px 40px 22px;color:var(--muted)}.byline b{color:var(--ink);font-weight:500}
+.card{background:var(--card);border-radius:28px;padding:44px 48px;margin-bottom:16px}
+.card>*{max-width:720px}.card>.tbl,.card>.costs,.card>.endcta{max-width:none}
+.num{display:inline-block;border-radius:99px;padding:5px 15px;font-size:14px;font-weight:600;color:#fff;margin-bottom:16px}
+.c0{background:#2f6fe4}.c1{background:#d5382b}.c2{background:#fbbc04;color:#2a2a2d}.c3{background:#1e8445}
+h2{font-size:clamp(1.6rem,1.3rem + 1vw,2.1rem);font-weight:500;letter-spacing:-.03em;line-height:1.15;text-wrap:balance;margin-bottom:14px}
+h3{font-size:1.25rem;font-weight:500;letter-spacing:-.02em;margin:30px 0 6px}
+article p,article ul,article ol{margin-top:14px;color:var(--muted)}
+article ul,article ol{padding-left:22px}article li{margin-top:9px}
+article strong{color:var(--ink);font-weight:600}
+code{font-family:var(--mono);font-size:.85em;background:#e6ebf0;padding:2px 6px;border-radius:6px;color:var(--ink);overflow-wrap:anywhere}
+ol.steps{list-style:none;padding:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding-left:44px;margin-top:20px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px;font-weight:600;display:grid;place-items:center}
+.note{background:#e3e9ef;border-radius:18px;padding:18px 22px;margin-top:22px;font-size:16px;color:#46464c}
+.note.warn{background:#fdeebf}
+.tbl{overflow-x:auto;margin-top:20px}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th,td{padding:15px 24px 15px 0;text-align:left;vertical-align:top;border-top:1px solid var(--line);color:var(--muted)}
+th{border-top:0;color:var(--ink);font-weight:600}td:first-child{width:38%;color:var(--ink)}
+.costs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.cost{border-radius:20px;padding:24px;color:#fff;background:#2f6fe4}.cost:nth-child(2){background:#d5382b}.cost:nth-child(3){background:#1e8445}
+.cost b{display:block;font-size:2.1rem;font-weight:500;letter-spacing:-.03em;line-height:1.1}.cost span{display:block;font-size:15px;line-height:1.45;margin-top:8px}
+.endcta{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:#2a2a2d;color:#d9dde2;border-radius:22px;padding:26px 28px;margin-top:28px}
+.endcta .t{flex:1 1 300px}.endcta b{color:#fff;font-weight:500}
+.endcta .btn{background:#fff;color:var(--ink)}
+details{border-top:1px solid var(--line);padding:18px 0}
+summary{display:flex;justify-content:space-between;gap:16px;font-weight:500;font-size:18px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:24px;line-height:1}details[open] summary::after{content:"\2212"}
+.refs{font-size:14px;padding:10px 40px}
+.site-foot{padding:44px 0;font-size:15px;color:var(--muted)}
+.site-foot .wrap{max-width:1220px;margin:0 auto;padding:0 28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}.site-foot a{color:var(--muted)}
+@media(max-width:980px){.layout{grid-template-columns:minmax(0,1fr)}.rail{display:none}.hero-in{grid-template-columns:minmax(0,1fr);gap:36px}}
+@media(max-width:680px){.hero,.layout{padding-left:16px;padding-right:16px}.btn{height:44px;padding:0 18px}.hero-in{padding:40px 24px 24px;border-radius:26px}.demo{border-radius:18px}.card{padding:32px 22px;border-radius:24px}.byline,.refs{padding-left:22px;padding-right:22px}.costs{grid-template-columns:1fr}
+.errtable,.errtable tbody,.errtable tr,.errtable td{display:block}.errtable tr:first-child{display:none}.errtable tr{border-top:1px solid var(--line);padding:16px 0}.errtable td{border:0;padding:0;width:auto!important}.errtable td+td{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* this page only */
+.soon{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:99px;font-size:15px;font-weight:600;background:#fbbc04;color:#2a2a2d}
+.offer{display:grid;gap:12px}
+.offer div{border-radius:24px;padding:30px 32px 32px}
+.offer .five{background:#3b3b40;color:#d9dde2}.offer .all{background:#2f6fe4;color:#fff;padding-top:44px;padding-bottom:46px}
+.offer b{display:block;font-weight:500;letter-spacing:-.04em;line-height:1.05;color:#fff;font-size:clamp(1.8rem,1.4rem + 1.2vw,2.3rem)}
+.offer .all b{font-size:clamp(2.6rem,1.9rem + 2.4vw,3.8rem)}
+.offer span{display:block;font-size:16px;line-height:1.45;margin-top:10px;text-wrap:balance}
+.cmp th[scope=row]{border-top:1px solid var(--line);font-weight:500;width:30%}.cmp td:first-child{width:auto}.cmp thead td{border-top:0}
+.cmp td{color:var(--muted)}
+.endcta a:not(.btn){color:#fff}
+@media(max-width:680px){.offer div{border-radius:18px;padding:24px 22px}.offer .all{padding:32px 22px 34px}
+.cmp,.cmp tbody,.cmp tr,.cmp td,.cmp th{display:block}.cmp thead{display:none}.cmp tr{border-top:1px solid var(--line);padding:16px 0}.cmp th[scope=row],.cmp td{border:0;padding:0;width:auto}.cmp td{margin-top:6px}.cmp td::before{content:attr(data-of) ": ";color:var(--ink);font-weight:500}}
+</style>
+<link rel="stylesheet" href="/assets/chrome.css?v=1" />
+<script defer src="/assets/chrome.js?v=1"></script>
+</head>
+<body>
+<!-- vn:nav -->
+<div class="vn-shell" role="banner">
+  <div class="vn-nav" id="vn-nav">
+    <a class="vn-brand" href="/"><svg width="24" height="24" viewBox="0 0 40 40" aria-hidden="true"><path d="M6,4H15L27,36H18Z" fill="#16151b"/><path d="M34,4H25L13,36H22Z" fill="#2b50ff"/></svg>Vanssay</a>
+    <div class="vn-links" role="navigation" aria-label="Main">
+      <div class="vn-has-menu">
+        <a class="vn-link" href="/#plugins">Plugins</a>
+        <div class="vn-menu">
+          <div class="vn-mm-group"><span>Reviews &amp; social proof</span><a class="vn-mm-item" href="/google-reviews/framer/">Google Reviews 2027</a><a class="vn-mm-item" href="/reviews/framer">Google &amp; Trustpilot Reviews</a><a class="vn-mm-item" href="/instagram">Instagram Feed</a></div>
+          <div class="vn-mm-group"><span>Access &amp; traffic control</span><a class="vn-mm-item" href="/geoblock">Bouncer</a><a class="vn-mm-item" href="/router">Router</a></div>
+          <div class="vn-mm-group"><span>Site status</span><a class="vn-mm-item" href="/maintenance">Maintenance Mode <em class="vn-soon">soon</em></a></div>
+          <div class="vn-mm-group vn-mm-wide"><span>Missing one?</span><a class="vn-mm-item" href="/suggest">Suggest a plugin &rarr;</a></div>
+        </div>
+      </div>
+      <a class="vn-link" href="/#components">Components</a>
+      <a class="vn-link" href="/guides/">Guides</a>
+      <a class="vn-link" href="/contact">Contact</a>
+    </div>
+    <div class="vn-cta"><a href="/accounts" class="vn-btn">Your account →</a></div>
+  </div>
+</div>
+<div class="vn-spacer" aria-hidden="true"></div>
+<!-- /vn:nav -->
+
+<header class="hero"><div class="hero-in">
+<div>
+<p class="eyebrow">More than five reviews</p>
+<h1>Show all your Google reviews on your Framer site</h1>
+<p class="lead">Google gives a component five reviews, never more. To show the rest, sign in with the Google account that manages your business. Live Reviews Google then shows every review, with customer photos and your replies, in the design you already have.</p>
+<p class="meta">Updated December 2026 · 4 min read · No plugin to install</p>
+<div class="acts"><span class="soon">Opens soon</span><a class="btn" href="live-reviews-google.html">Start with five reviews</a></div>
+</div>
+<div class="offer">
+<div class="five"><b>5 reviews</b><span>With your own Google key. Included in the $19 component.</span></div>
+<div class="all"><b>All of them</b><span>With a Google sign-in. $50 a year for one business.</span></div>
+</div>
+</div></header>
+
+<div class="layout">
+<article>
+<div class="byline"><div>This guide is for <b>Live Reviews Google</b>, the Framer component made by <b>Marin at Vanssay</b> with <b>Greg Lewis at <a href="https://goodlookingdesign.co.uk/" target="_blank" rel="noopener">Good Looking Design</a></b>. It isn't on your site yet? Do the <a href="live-reviews-google.html">setup guide</a> first, then come back here.</div></div>
+
+<section class="card" id="before"><h2>Before you start</h2>
+<p>You need three things:</p>
+<ul>
+<li><strong>Live Reviews Google</strong> on your page.</li>
+<li>A <strong>Google account that is an owner or manager</strong> of the business. To check, open <a href="https://business.google.com/locations" target="_blank" rel="noopener">your Business Profiles</a> and look for the business in the list.</li>
+<li>A business that is <strong>verified</strong> on Google.</li>
+</ul>
+<div class="note"><strong>Building the site for a client?</strong> You don't need their password. You can send them a sign-in link instead: see <a href="#client">client sites</a>.</div>
+</section>
+
+<section class="card" id="signin"><span class="num c0">Step 1</span><h2>Sign in with Google</h2>
+<p>Open the sign-in page on vanssay.net and choose the Google account that manages the business.</p>
+<p>Google then asks you to allow access to your Business Profile. Keep that box ticked, otherwise we can't read the reviews.</p>
+<div class="note"><strong>Google's wording sounds bigger than what we do.</strong> It asks for permission to manage your Business Profile, because Google has no read-only option. We only read: the list of your businesses, their rating and their reviews. We never edit your profile or answer a review for you.</div>
+</section>
+
+<section class="card" id="pick"><span class="num c1">Step 2</span><h2>Pick your business</h2>
+<p>You see every business that account manages. Pick the one whose reviews you want on your site.</p>
+<p>More than one location? Each location has its own plan and its own code.</p>
+</section>
+
+<section class="card" id="check"><span class="num c2">Step 3</span><h2>Check that they're your reviews</h2>
+<p>We fetch the reviews and show you the latest 20, with the rating and the total. If it's not the business you meant, go back and pick another one.</p>
+<p>You haven't paid anything at this point.</p>
+</section>
+
+<section class="card" id="pay"><span class="num c3">Step 4</span><h2>Pay for the year</h2>
+<p>It's <strong>$50 a year for one business</strong>, paid through Stripe. It renews every year until you cancel, and you can ask for a full refund during the first 7 days.</p>
+<p>Once it's paid, the page gives you your <strong>reviews code</strong>.</p>
+</section>
+
+<section class="card" id="paste"><span class="num c0">Step 5</span><h2>Paste the code in Framer</h2>
+<ol class="steps">
+<li>Select the component on your page and set <strong>Source</strong> to <strong>All reviews</strong>.</li>
+<li>Paste your code into <strong>Reviews code</strong>. All your reviews replace the five you had.</li>
+<li>Set <strong>Max reviews</strong> to the number you want. In Grid and List, <strong>Show first</strong> keeps the page short: the rest open with a "Show more reviews" button.</li>
+<li>Publish your site.</li>
+</ol>
+<p>Your layout, colours, fonts and text sizes stay as you set them. There's nothing to redo afterwards: new reviews are added every day, and you don't have to republish.</p>
+</section>
+
+<section class="card" id="compare"><h2>Five reviews, or all of them?</h2>
+<p>Five is enough for many sites. It costs nothing more, and your site talks to Google without us in between. Here's the difference:</p>
+<div class="tbl"><table class="cmp">
+<thead><tr><td></td><th scope="col">Five reviews</th><th scope="col">All your reviews</th></tr></thead>
+<tbody>
+<tr><th scope="row">Reviews</th><td data-of="Five">Up to five, chosen by Google</td><td data-of="All">Every one, updated daily</td></tr>
+<tr><th scope="row">Customer photos and your replies</th><td data-of="Five">No</td><td data-of="All">Yes</td></tr>
+<tr><th scope="row">Design</th><td data-of="Five">All seven layouts</td><td data-of="All">All seven layouts</td></tr>
+<tr><th scope="row">To set it up</th><td data-of="Five">A Google API key and a Place ID</td><td data-of="All">A Google sign-in and a code</td></tr>
+<tr><th scope="row">Who can use it</th><td data-of="Five">Anyone</td><td data-of="All">An owner or manager of the business</td></tr>
+<tr><th scope="row">Reviews come from</th><td data-of="Five">Google, directly</td><td data-of="All">Our server, which reads them from Google</td></tr>
+<tr><th scope="row">Price</th><td data-of="Five">Included in the $19 component</td><td data-of="All">$50 a year for one business</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section class="card" id="server"><h2>What depends on us</h2>
+<p>With five reviews, your site doesn't need us at all. With all your reviews, it does.</p>
+<p>Google only gives the full list to someone who is signed in as the owner or a manager, and a sign-in can't be left inside a public web page. So our server keeps it, encrypted, and sends your site the reviews and nothing else.</p>
+<div class="note"><strong>Keep your API key and Place ID filled in.</strong> They're your backup. If our server doesn't answer, or if you stop paying, the component goes back to the five reviews from your own key. Without a key, the section stays empty.</div>
+<p>You can disconnect Google whenever you like. We then give up the access and delete the reviews we stored.</p>
+</section>
+
+<section class="card" id="client"><h2>Client sites</h2>
+<p>You build the site, and your client manages the Google profile? Send them a sign-in link. They sign in with Google on their own computer, and you pick up at step 2. You never see their password.</p>
+<p>The link works once and lasts 7 days.</p>
+</section>
+
+<section class="card" id="faq"><h2>Common questions</h2>
+<details><summary>Do I have to install a plugin?</summary><p>No. You sign in on one web page, then paste a code into the component you already have.</p></details>
+<details><summary>Do I still need a Google API key?</summary><p>Not to show all your reviews. You need it for the five-review setup, and it's worth keeping as a backup.</p></details>
+<details><summary>Can I leave some reviews out?</summary><p>Yes. Min rating, Text only and Keywords work on the full list. We'd keep a few less than perfect ones: a page of only five-star reviews looks less real.</p></details>
+<details><summary>How fast do new reviews appear?</summary><p>We check Google once a day. Your site shows them without republishing.</p></details>
+<details><summary>What happens when I cancel?</summary><p>You keep all your reviews until the end of the year you paid for. After that, the component goes back to five, from your own key.</p></details>
+<div class="endcta">
+  <div class="t"><b>Opens soon.</b> The sign-in page isn't ready yet. Want to hear when it is? Write to <a href="mailto:support@vanssay.net">support@vanssay.net</a>.</div>
+  <a class="btn" href="live-reviews-google.html">Start with five reviews</a>
+</div>
+</section>
+
+<p class="refs">Sources: <a href="https://developers.google.com/maps/documentation/places/web-service/place-details" target="_blank" rel="noopener">Places API (New) place details</a> · <a href="https://developers.google.com/my-business/content/review-data" target="_blank" rel="noopener">Business Profile review data</a>. Live Reviews Google is not made or endorsed by Google.</p>
+</article>
+
+<aside class="rail">
+  <div class="toc-t">On this page</div>
+  <nav>
+    <a href="#before">Before you start</a>
+    <a href="#signin">1. Sign in with Google</a>
+    <a href="#pick">2. Pick your business</a>
+    <a href="#check">3. Check the reviews</a>
+    <a href="#pay">4. Pay for the year</a>
+    <a href="#paste">5. Paste the code</a>
+    <a href="#compare">Five or all?</a>
+    <a href="#server">What depends on us</a>
+    <a href="#client">Client sites</a>
+    <a href="#faq">Common questions</a>
+  </nav>
+  <a class="rail-try" href="live-reviews-google.html">New to the component? <b>Setup guide</b> →</a>
+</aside>
+</div>
+
+<footer class="site-foot"><div class="wrap">
+<span>© 2026 Vanssay</span>
+<span><a href="../google-reviews-live.html">Live Reviews Google</a> · <a href="live-reviews-google.html">Setup guide</a> · <a href="../index.html">All plugins</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a></span>
+</div></footer>
+<script src="guide.js?v=2" defer></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Google Reviews 2027: the editor, on sample reviews</title>
+<meta name="robots" content="noindex" />
+<link rel="canonical" href="https://vanssay.net/google-reviews/framer/" />
+<!-- Shown in a frame by /google-reviews/framer/. Source: tools/google-reviews/editor.tsx -->
+<link rel="stylesheet" href="/assets/google-reviews-2027/editor.css" />
+<style>
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(/assets/instagram/inter.woff2) format("woff2")}
+@font-face{font-family:Geist;src:url(/assets/fonts/geist-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+html,body{height:100%}
+body{background:#f6f6f4;overflow:hidden}
+/* The plugin is one tall page; here its two halves scroll on their own, inside the frame. */
+#root,.editor{height:100%}
+.editor{display:flex;flex-direction:column;padding:18px}
+.layout-picker{flex:none}
+.editor-body{flex:1;min-height:0;align-items:stretch}
+.preview{display:flex;flex-direction:column;min-height:0}
+.preview-stage{flex:1;overflow:hidden auto}
+.preview-frame{font-family:Geist,system-ui,sans-serif}
+.preview-scale{position:sticky;display:block;text-align:right;right:auto;bottom:0}
+.panel{position:static;max-height:none;min-height:0}
+#toast{position:fixed;z-index:2147483002;left:50%;bottom:26px;translate:-50% 8px;max-width:calc(100% - 32px);padding:11px 18px;border-radius:99px;background:#16151b;color:#fff;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s ease,translate .25s ease}
+#toast.on{opacity:1;translate:-50% 0}
+@media (max-width:1000px) and (min-width:720px){.editor-body{grid-template-columns:minmax(0,1fr) 280px}}
+@media (max-width:719px){
+  .editor{padding:12px}
+  .layout-picker{flex-wrap:nowrap;overflow-x:auto;margin:0 -12px 12px;padding:0 12px;scrollbar-width:none}
+  .layout-picker::-webkit-scrollbar{display:none}
+  .layout-chip{flex:none;min-height:44px}
+  .editor-body{display:block}
+  .preview{height:100%}
+  .panel,.preview-tools,.preview-scale{display:none}
+  .preview-stage{padding:12px}
+}
+</style>
+<script defer src="/assets/google-reviews-2027/editor.js"></script>
+</head>
+<body><div id="root"></div><div id="toast" role="status"></div></body>
+</html>

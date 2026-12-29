@@ -68,7 +68,7 @@
 .vn-foot{display:block;padding:56px 0 66px;background:transparent;border:0;font-size:13.5px}
 .vn-wrap{max-width:1180px;margin:0 auto;padding:0 32px}
 @media (max-width:720px){.vn-wrap{padding:0 20px}}
-.vn-foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px;padding-bottom:40px;border-bottom:1px solid var(--vn-line)}
+.vn-foot-grid{display:grid;grid-template-columns:1.4fr 1.25fr 1.05fr 1fr 1fr;gap:32px;padding-bottom:40px;border-bottom:1px solid var(--vn-line)}
 @media (max-width:760px){.vn-foot-grid{grid-template-columns:1fr 1fr}.vn-foot-brand{grid-column:1/-1}}
 .vn-foot-brand p{margin-top:12px;font-size:13.5px;line-height:1.6;color:var(--vn-ink-soft);max-width:260px}
 .vn-foot-col{display:flex;flex-direction:column;gap:10px;font-size:13.5px;color:var(--vn-ink-soft)}
