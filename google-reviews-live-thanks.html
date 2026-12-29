@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Your component is ready — Google Reviews Live</title>
+<title>Your component is ready | Live Reviews Google</title>
 <link rel="icon" href="/favicon.ico" sizes="any" />
 <link rel="icon" type="image/png" href="/favicon-48.png" sizes="48x48" />
 <link rel="apple-touch-icon" href="/favicon-180.png" />
 <meta name="robots" content="noindex, nofollow" />
-<meta name="description" content="Thanks for buying Google Reviews Live. Add the component to your Framer project and connect your Google reviews." />
+<meta name="description" content="Thanks for buying Live Reviews Google. Add the component to your Framer project and connect your Google reviews." />
 <script defer src="assets/track.js"></script>
 <style>
 /* Same light Google styling as the product page and the setup guide. */
@@ -55,6 +55,16 @@ ol li{margin:10px 0}
 
 .note{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:4px;padding:14px 18px;margin:22px 0;font-size:14.5px;color:var(--muted)}
 .note strong{color:var(--ink);font-weight:500}
+
+.routes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+.route{border:1px solid var(--border);border-radius:10px;padding:24px 24px 26px;display:flex;flex-direction:column;align-items:flex-start}
+.route.easy{border-color:var(--accent);background:var(--accent-soft)}
+.route .tag{font-size:13px;font-weight:500;color:var(--accent)}
+.route h3{font-size:1.2rem;font-weight:500;letter-spacing:-.015em;margin-top:6px}
+.route .cost-line{color:var(--ink);margin:2px 0 0}
+.route ol{margin:14px 0 4px 20px}.route ol li{margin:6px 0}
+.route .btn{margin-top:auto}.route>:nth-last-child(2){margin-bottom:20px}
+@media(max-width:680px){.routes{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="/assets/chrome.css?v=1" />
 <script defer src="/assets/chrome.js?v=1"></script>
@@ -120,17 +130,33 @@ ol li{margin:10px 0}
   </ol>
 
   <h2>Connect your Google reviews</h2>
-  <p>The component reads your reviews directly from Google, so it needs your own Google API key and your Place ID. That takes about five minutes in Google Cloud Console, and the guide walks through every step including the key restrictions that keep it safe to publish.</p>
-  <p>
-    <a class="btn btn-line" href="/guides/google-reviews-framer-setup.html">Open the setup guide</a>
-  </p>
+  <p>There are two ways to do it. The component and the design are the same, and you can start with one and switch later.</p>
+
+  <div class="routes">
+    <div class="route easy">
+      <span class="tag">Easiest to set up</span>
+      <h3>All your reviews</h3>
+      <p class="cost-line">$50 a year for one business</p>
+      <ol><li>Sign in with Google.</li><li>Pick your business.</li><li>Paste a code into the component.</li></ol>
+      <p>Every review, with customer photos and your replies. You see your reviews before you pay. You need to be an owner or manager of the business on Google.</p>
+      <a class="btn btn-primary" href="/guides/all-google-reviews.html">See the easy setup</a>
+    </div>
+    <div class="route">
+      <span class="tag">Free</span>
+      <h3>Five reviews</h3>
+      <p class="cost-line">Nothing more to pay</p>
+      <ol><li>Create an API key in Google Cloud.</li><li>Lock the key to your site.</li><li>Find your Place ID, then paste both.</li></ol>
+      <p>More steps, around ten minutes. Google picks which five you get. It works for any business on Google Maps.</p>
+      <a class="btn btn-line" href="/guides/live-reviews-google.html">Open the free setup guide</a>
+    </div>
+  </div>
 
   <div class="note">
-    <strong>One thing worth doing properly.</strong> Restrict your Google API key to your own domain before you publish. The key is visible in the page source of any site that uses it, and an unrestricted key can be used by anyone. Step 3 of the guide covers it.
+    <strong>If you use the free setup, do this one properly.</strong> Restrict your Google API key to your own domain before you publish. The key is visible in the page source of any site that uses it, and an unrestricted key can be used by anyone. Step 3 of the guide covers it.
   </div>
 
   <h2>If something is not working</h2>
-  <p>The component explains problems on the Framer canvas, and the guide has a <a href="/guides/google-reviews-framer-setup.html#trouble">troubleshooting table</a> matching every message to its fix. If you are still stuck, email <a href="mailto:support@vanssay.net">support@vanssay.net</a> and include what the canvas says.</p>
+  <p>The component explains problems on the Framer canvas, and the guide has a <a href="/guides/live-reviews-google.html#trouble">troubleshooting table</a> matching every message to its fix. If you are still stuck, email <a href="mailto:support@vanssay.net">support@vanssay.net</a> and include what the canvas says.</p>
 </div>
 
 <!-- vn:foot -->
@@ -141,7 +167,7 @@ ol li{margin:10px 0}
       <p>Focused plugins for Framer sites. Made in Nantes, France.</p>
     </div>
     <div class="vn-foot-col"><span>Plugins</span><a href="/google-reviews/framer/">Google Reviews 2027</a><a href="/reviews/framer">Google &amp; Trustpilot Reviews</a><a href="/instagram">Instagram Feed</a><a href="/geoblock">Bouncer</a><a href="/router">Router</a></div>
-    <div class="vn-foot-col"><span>Components</span><a href="https://perfect-employees-093613.framer.app/blog" target="_blank" rel="noopener">Live Reviews Google</a><a href="https://highlight-carousel.framer.website/" target="_blank" rel="noopener">Highlight Carousel</a><a href="https://giving-pluto-663390.framer.app/" target="_blank" rel="noopener">Navbar Liquid Glass</a></div>
+    <div class="vn-foot-col"><span>Components</span><a href="https://live-reviews.framer.website/" target="_blank" rel="noopener">Live Reviews Google</a><a href="https://highlight-carousel.framer.website/" target="_blank" rel="noopener">Highlight Carousel</a><a href="https://giving-pluto-663390.framer.app/" target="_blank" rel="noopener">Navbar Liquid Glass</a></div>
     <div class="vn-foot-col"><span>Resources</span><a href="/guides/">Guides</a><a href="/suggest">Suggest a plugin</a><a href="/accounts">Your account</a><a href="/contact">Contact</a></div>
     <div class="vn-foot-col"><span>Company</span><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:support@vanssay.net">support@vanssay.net</a></div>
   </div>

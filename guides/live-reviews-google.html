@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>How to Add Live Google Reviews to a Framer Site (Full Setup Guide)</title>
 <meta name="description" content="Step by step: create a Google Places API key, restrict it properly, find your Place ID, and show live Google reviews on a Framer site with the Live Reviews Google component. Includes every error message and its fix." />
-<meta name="robots" content="noindex" />
 <link rel="canonical" href="https://vanssay.net/guides/live-reviews-google.html" />
 <link rel="icon" type="image/png" href="/assets/live-reviews/logo-tab-black.png" sizes="96x96" />
 <link rel="icon" type="image/svg+xml" href="/assets/live-reviews/logo-tab.svg" />
@@ -83,6 +82,20 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";font-siz
 @media(max-width:680px){.hero,.layout{padding-left:16px;padding-right:16px}.btn{height:44px;padding:0 18px}.hero-in{padding:40px 24px 24px;border-radius:26px}.demo{border-radius:18px}.card{padding:32px 22px;border-radius:24px}.byline,.refs{padding-left:22px;padding-right:22px}.costs{grid-template-columns:1fr}
 .errtable,.errtable tbody,.errtable tr,.errtable td{display:block}.errtable tr:first-child{display:none}.errtable tr{border-top:1px solid var(--line);padding:16px 0}.errtable td{border:0;padding:0;width:auto!important}.errtable td+td{margin-top:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* the two ways to connect */
+.acts .btn+.btn{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}.acts .btn+.btn:hover{background:rgba(255,255,255,.1)}
+.routes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}.card>.routes{max-width:none}
+.route{border-radius:22px;padding:28px 28px 30px;background:#e3e9ef;display:flex;flex-direction:column;align-items:flex-start}
+.route.easy{background:#2f6fe4}
+.route .tag{border-radius:99px;padding:5px 14px;font-size:14px;font-weight:600;background:#fff;color:var(--ink)}
+.route h3{margin:18px 0 2px;font-size:1.6rem;letter-spacing:-.03em;line-height:1.15}
+.route .cost-line{margin:0;font-weight:500;color:var(--ink)}
+.route ol{padding-left:20px;margin-top:16px}.route p{margin-top:14px}
+.route .btn{margin-top:auto;background:var(--ink);color:#fff}.route .btn:hover{background:#000}
+.route>:nth-last-child(2){margin-bottom:24px}
+.route.easy,.route.easy h3,.route.easy p,.route.easy ol,.route.easy .cost-line{color:#fff}
+.route.easy .btn{background:#fff;color:var(--ink)}.route.easy .btn:hover{background:#e6ebf0}
+@media(max-width:680px){.routes{grid-template-columns:1fr}.route{border-radius:18px;padding:24px 22px 26px}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"HowTo","name":"Add live Google reviews to a Framer site","description":"Create a Google Places API key, restrict it, find your Place ID, and display live Google reviews on a Framer site.","totalTime":"PT10M","step":[
@@ -133,9 +146,9 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";font-siz
 <div>
 <p class="eyebrow">Setup guide</p>
 <h1>Get your Google reviews live on your Framer site</h1>
-<p class="lead">Framer can't read your Google reviews on its own, so we built a component that does. Here's the whole setup: make a Google API key, lock it to your site, find your Place ID, and drop the component on your page. It takes around ten minutes, and most of that is in Google Cloud.</p>
-<p class="meta">Updated December 2026 · 9 min read · No account, no subscription</p>
-<div class="acts"><a class="btn" href="../google-reviews-live.html">Get the component</a></div>
+<p class="lead">Framer can't read your Google reviews on its own, so we built a component that does. There are two ways to connect it: an easy one for $50 a year that shows all your reviews, and a free one that takes longer and shows five. This guide compares them, then walks you through the free one.</p>
+<p class="meta">Updated December 2026 · 9 min read</p>
+<div class="acts"><a class="btn" href="#routes">Compare the two ways</a><a class="btn" href="../google-reviews-live.html">Get the component</a></div>
 </div>
 <a class="demo" href="https://live-reviews.framer.website/" target="_blank" rel="noopener"><img src="/assets/live-reviews/demo.jpg" width="1488" height="923" alt="The grid layout on the live demo site, showing real Google reviews" /><span>See it running on the live demo</span></a>
 </div></header>
@@ -144,16 +157,39 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";font-siz
 <article>
 <div class="byline"><div>Made by <b>Marin at Vanssay</b> with <b>Greg Lewis at <a href="https://goodlookingdesign.co.uk/" target="_blank" rel="noopener">Good Looking Design</a></b>. The Google Cloud steps are the same for any review widget that uses your own API key, so they're worth following either way.</div></div>
 
-<section class="card" id="before"><h2>Before you start</h2>
+<section class="card" id="routes"><h2>Two ways to connect your reviews</h2>
+<p>It's the same component and the same design either way. What changes is the setup, the number of reviews and the price.</p>
+<div class="routes">
+<div class="route easy">
+<span class="tag">Easiest to set up</span>
+<h3>All your reviews</h3>
+<p class="cost-line">$50 a year for one business</p>
+<ol><li>Sign in with Google.</li><li>Pick your business.</li><li>Paste a code into the component.</li></ol>
+<p>You get every review, with customer photos and your replies. There's no API key to create. You need to be an owner or manager of the business on Google.</p>
+<a class="btn" href="all-google-reviews.html">See the easy setup</a>
+</div>
+<div class="route">
+<span class="tag">Free</span>
+<h3>Five reviews</h3>
+<p class="cost-line">Nothing to pay on top of the component</p>
+<ol><li>Create an API key in Google Cloud.</li><li>Lock the key to your site.</li><li>Find your Place ID, then paste both.</li></ol>
+<p>It has more steps and takes around ten minutes. Google picks which five you get. It works for any business on Google Maps, even one you don't manage.</p>
+<a class="btn" href="#before">Start the free setup</a>
+</div>
+</div>
+<p>You can start with one and switch later. Your layout, colours and fonts stay as they are.</p>
+</section>
+
+<section class="card" id="before"><h2>Before you start the free setup</h2>
 <p>You need three things, and you can get all of them for free:</p>
 <ul>
 <li>A <strong>Google account</strong> with access to <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Google Cloud Console</a>.</li>
 <li>A <strong>credit card</strong> to enable billing on the Cloud project. Google requires one even inside the free allowance, and a normal small business site will not exceed it.</li>
 <li>Your <strong>business on Google Maps</strong>. You do not need to own or have claimed the listing to display its reviews.</li>
 </ul>
-<p>You do <em>not</em> need a Vanssay account, a server, or a subscription. The component talks to Google directly from your site.</p>
+<p>With this setup you do <em>not</em> need a Vanssay account, a server, or a subscription. The component talks to Google directly from your site.</p>
 
-<div class="note"><strong>A note on the five review limit before you spend ten minutes.</strong> Google's Places API returns a maximum of five reviews per business. That is Google's cap, not the component's, and it applies to every review widget that works from an API key. If you need more than five, see <a href="#five">why five</a> below.</div>
+<div class="note"><strong>A note on the five review limit before you spend ten minutes.</strong> Google's Places API returns a maximum of five reviews per business. That is Google's cap, not the component's, and it applies to every review widget that works from an API key. If you want more than five, use <a href="all-google-reviews.html">the easy setup</a> instead. You can skip everything on this page.</div>
 </section>
 
 <section class="card" id="enable"><span class="num c0">Step 1</span><h2>Enable the Places API</h2>
@@ -199,7 +235,7 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";font-siz
 </section>
 
 <section class="card" id="paste"><span class="num c1">Step 6</span><h2>Paste the key and the Place ID</h2>
-<p>Select the component and look at the properties panel on the right. Paste your API key into <strong>API key</strong> and your Place ID into <strong>Place ID</strong>. Your real reviews replace the samples within a second.</p>
+<p>Select the component and look at the properties panel on the right. Leave <strong>Source</strong> on <strong>5 reviews</strong>, then paste your API key into <strong>API key</strong> and your Place ID into <strong>Place ID</strong>. Your real reviews replace the samples within a second.</p>
 
 <p>The settings you'll use most:</p>
 <ul>
@@ -239,22 +275,23 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";font-siz
 <p>To get your full list, Google wants the owner or a manager of the business to sign in. That can't happen inside a public web page, so it needs a server. We run it for you.</p>
 
 <h3>All your reviews, in this same component</h3>
-<p>You sign in with the Google account that manages the business, pick the business, and paste the code you get into the component. There's no plugin to install.</p>
+<p>It's also the easier setup. You sign in with the Google account that manages the business, pick the business, and paste the code you get into the component. There's no API key to create and no plugin to install.</p>
 <ul>
-<li><strong>Every review</strong>, with customer photos and your replies. New ones are added every day.</li>
+<li><strong>Every review</strong>, with customer photos and your replies. We check for new ones every day.</li>
 <li><strong>The same design.</strong> Your layout, colours and fonts don't change.</li>
 <li><strong>$50 a year</strong> for one business. Your five-review setup stays in place as a backup.</li>
 </ul>
 <p>If you'd rather pay once and have your site talk to Google directly, stay with five.</p>
 
 <div class="endcta">
-  <div class="t"><b>Need more than five?</b> See how it works, step by step. It opens soon.</div>
+  <div class="t"><b>Need more than five?</b> See how it works, step by step.</div>
   <a class="btn btn-primary" href="all-google-reviews.html">Read the guide</a>
 </div>
 </section>
 
 <section class="card" id="trouble"><h2>Troubleshooting</h2>
 <p>The component tells you what is wrong, but only inside the Framer editor. On your published site a failure renders nothing at all, so visitors never see a broken box or an error meant for you. If reviews are missing on the live site, open the canvas and read the message there.</p>
+<p>If Google Cloud is giving you a hard time, <a href="all-google-reviews.html">the easy setup</a> doesn't use it at all.</p>
 
 <div class="tbl"><table class="errtable">
 <tr><th>What you see</th><th>What to do</th></tr>
@@ -309,7 +346,7 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";font-siz
 </table></div>
 
 <div class="endcta">
-  <div class="t"><b>Live Reviews Google</b>, seven layouts, styled to match your site, no subscription and no server in between. One-time purchase.</div>
+  <div class="t"><b>Live Reviews Google</b>, seven layouts, styled to match your site. $19 once, with five reviews included.</div>
   <a class="btn btn-primary" href="../google-reviews-live.html">See the component</a>
 </div>
 </section>
@@ -329,6 +366,7 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";font-siz
 <aside class="rail">
   <div class="toc-t">On this page</div>
   <nav>
+    <a href="#routes">Two ways to connect</a>
     <a href="#before">Before you start</a>
     <a href="#enable">1. Enable the API</a>
     <a href="#key">2. Create the key</a>
