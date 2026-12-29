@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/home.css?v=5" />
-<link rel="stylesheet" href="assets/hero.css?v=1" />
+<link rel="stylesheet" href="assets/hero.css?v=8" />
 <script defer src="assets/track.js"></script>
 <link rel="stylesheet" href="/assets/chrome.css?v=1" />
 <script defer src="/assets/chrome.js?v=1"></script>
@@ -70,20 +70,18 @@
 <!-- /logos -->
 </section>
 
-<section class="pf" aria-label="Live numbers and platforms">
+<section class="pf" aria-label="Live numbers">
   <div class="wrap">
-    <div class="pf-card reveal">
-      <div class="pf-top" id="proof" hidden>
-        <div class="pf-head">
-          <div>
-            <p class="eyebrow"><i></i>Live right now</p>
-            <h2>Counted, not <span class="acc">claimed.</span></h2>
-          </div>
-          <p class="pf-note">Read from the Reviews plugin's production database when this page loaded.</p>
+    <div id="proof" hidden>
+      <div class="sec-head reveal">
+        <div>
+          <p class="eyebrow">Live right now</p>
+          <h2>Counted, not claimed.</h2>
+          <p>Read from the Reviews plugin's production database when this page loaded.</p>
         </div>
-        <div class="pf-grid" id="proof-grid"></div>
       </div>
-</div>
+      <div class="pf-grid reveal" id="proof-grid"></div>
+    </div>
   </div>
 </section>
 
@@ -92,7 +90,7 @@
     <div class="sec-head reveal">
       <div>
         <p class="eyebrow">Plugins</p>
-        <h2>On the Framer Marketplace</h2>
+        <h2>Plugins for Framer</h2>
         <p>Each one has a free plan you can keep, not a trial.</p>
       </div>
       <a href="suggest" class="btn btn-ghost btn-sm">Suggest a plugin →</a>
@@ -135,13 +133,16 @@
         </div>
         <p class="mk-desc">Redirect by country, region, language or device, or suggest it with a banner.</p>
       </a>
+      <a class="mk-card" href="/helium/">
+        <div class="mk-cover"><img src="assets/covers/helium.webp" alt="Helium plugin cover: lighter assets for your Framer site" width="960" height="720" loading="lazy" /></div>
+        <div class="mk-meta">
+          <span class="mk-icn" style="background:#16151b"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/></svg></span>
+          <span class="mk-name">Helium</span>
+          <span class="mk-price">Soon</span>
+        </div>
+        <p class="mk-desc">Moves your videos and images to a fast CDN, with lighter files for every screen.</p>
+      </a>
     </div>
-
-    <a class="next-up reveal" href="maintenance">
-      <span class="next-tag">Coming next</span>
-      <span><b>Maintenance Mode</b> · a live on/off maintenance page with an IP whitelist, no republish.</span>
-      <span class="next-arrow">→</span>
-    </a>
   </section>
 
   <section class="maker reveal">
@@ -240,20 +241,45 @@
     targets.forEach(function (t) { io.observe(t); });
   }
   var COUNTERS = [
-    { k: 'liveSites', l: 'Live sites', d: 'showing the widget to real visitors' },
-    { k: 'widgets', l: 'Widgets', d: 'running on published pages' },
-    { k: 'businesses', l: 'Businesses', d: 'connected across Google and Trustpilot' },
-    { k: 'views', l: 'Widget views', d: 'served to visitors so far' }
+    { k: 'liveSites', l: 'Live sites', d: 'Showing the widget to real visitors.', c: 'ink',
+      i: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/>' },
+    { k: 'widgets', l: 'Widgets', d: 'Running on published pages.', c: 'pink',
+      i: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>' },
+    { k: 'businesses', l: 'Businesses', d: 'Connected across Google and Trustpilot.', c: 'green',
+      i: '<path d="M3 9l1.5-5h15L21 9M3 9h18M5 9v11h14V9M10 20v-6h4v6"/>' },
+    { k: 'views', l: 'Widget views', d: 'Served to visitors so far.', c: 'amber',
+      i: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>' }
   ];
-  function fmt(n) { return n >= 10000 ? (Math.round(n / 100) / 10).toLocaleString('en-US') + 'k' : n.toLocaleString('en-US'); }
+  function fmt(n) { return n.toLocaleString('en-US'); }
+  // The counts run up from zero the first time the cards are on screen.
+  function countUp(grid) {
+    var nums = [].slice.call(grid.querySelectorAll('.pf-n'));
+    if (reduced || !('IntersectionObserver' in window)) return;
+    nums.forEach(function (el) { el.textContent = '0'; });
+    var io = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      var t0 = null;
+      requestAnimationFrame(function step(t) {
+        t0 = t0 || t;
+        var k = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - k, 3);
+        nums.forEach(function (el) { el.textContent = fmt(Math.round(el.getAttribute('data-n') * e)); });
+        if (k < 1) requestAnimationFrame(step);
+      });
+    }, { threshold: .4 });
+    io.observe(grid);
+  }
   fetch('https://api.vanssay.net/stats/social-proof').then(function (r) { return r.ok ? r.json() : null; }).then(function (p) {
     if (!p) return;
     var tiles = COUNTERS.filter(function (c) { return typeof p[c.k] === 'number' && p[c.k] > 0; });
     if (tiles.length < 2) return;
-    document.getElementById('proof-grid').innerHTML = tiles.map(function (c) {
-      return '<div class="ctr"><div class="ctr-n">' + fmt(p[c.k]) + '</div><div class="ctr-l">' + c.l + '</div><div class="ctr-d">' + c.d + '</div></div>';
+    var grid = document.getElementById('proof-grid');
+    grid.innerHTML = tiles.map(function (c) {
+      return '<div class="pf-tile pf-' + c.c + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + c.i + '</svg>'
+        + '<div class="pf-n" data-n="' + p[c.k] + '">' + fmt(p[c.k]) + '</div><div class="pf-l">' + c.l + '</div><div class="pf-d">' + c.d + '</div></div>';
     }).join('');
     document.getElementById('proof').hidden = false;
+    countUp(grid);
   }).catch(function () {});
 })();
 </script>
