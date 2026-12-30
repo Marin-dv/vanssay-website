@@ -34,7 +34,6 @@ p{margin:0;line-height:1.65}
 
 /* live stat line */
 .stat{display:inline-flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;color:var(--ink-soft)}
-.stat .dot{width:7px;height:7px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 4px rgba(22,163,74,.14);animation:pulse 1.8s ease-in-out infinite}
 .stat b{color:var(--ink);font-variant-numeric:tabular-nums}
 @keyframes pulse{50%{opacity:.4}}
 
@@ -74,9 +73,6 @@ p{margin:0;line-height:1.65}
 /* One screen tall, normal scrolling. The only scroll effect: the side pieces
    rise a little slower than the page and fade out. */
 .fh{position:relative;height:100vh;min-height:640px;overflow:hidden}
-.fh-bg{position:absolute;inset:0;pointer-events:none}
-.fh-glow{position:absolute;top:-260px;left:50%;width:1000px;height:680px;transform:translateX(-50%);background:radial-gradient(ellipse at center,var(--accent-soft),transparent 68%)}
-.fh .dotgrid{position:absolute;inset:0;background-image:radial-gradient(rgba(128,128,140,.28) 1px,transparent 1px);background-size:26px 26px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 0%,#000 40%,transparent 85%);mask-image:radial-gradient(ellipse 70% 60% at 50% 0%,#000 40%,transparent 85%)}
 
 .fh-copy{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 16px 120px}
 .fh-copy h1{margin-top:18px;font-size:clamp(32px,min(4.9vw,8.2vh),66px);line-height:1.13;max-width:1000px;text-wrap:pretty}
@@ -125,7 +121,7 @@ p{margin:0;line-height:1.65}
 .fh .logos .eyebrow{display:none}
 .fh .logos::before{content:'';display:block;width:min(1180px,calc(100% - 32px));height:1px;margin:0 auto 22px;background:linear-gradient(90deg,transparent,var(--line) 20%,var(--line) 80%,transparent)}
 /* stat line as a quiet pill, same family as the platform pill above the headline */
-.fh-copy .stat{margin-top:26px;padding:7px 14px 7px 12px;border-radius:999px;background:color-mix(in srgb,var(--surface) 70%,transparent);border:1px solid var(--line-soft);font-size:13px;font-weight:500;color:var(--ink-soft)}
+.fh-copy .stat{margin-top:26px;font-size:13.5px;font-weight:500;color:var(--ink-soft)}
 .fh-copy .stat b{font-weight:700}
 .fh .lg-item{font-size:19px}
 .fh .lg-item svg{width:21px;height:21px;flex-basis:21px}
