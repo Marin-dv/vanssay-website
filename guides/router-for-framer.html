@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="guide.css?v=2" />
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Can Framer redirect visitors by country or language?","acceptedAnswer":{"@type":"Answer","text":"By country, only with Advanced Hosting or Enterprise, through Framer's Firewall (country and path rules, no VPN detection). The Firewall does not route by language. The Router plugin works on every Framer plan and routes visitors server-side. Its free plan redirects by country. Paid plans add region, language, VPN and device rules."}},
+{"@type":"Question","name":"Can Framer redirect visitors by country or language?","acceptedAnswer":{"@type":"Answer","text":"By country, only with Advanced Hosting or Enterprise, through Framer's Firewall (country and path rules, no VPN detection). The Firewall does not route by language. The Router plugin works on every Framer plan and routes visitors server-side. Its free plan has one rule, which sends everyone outside one country to another page of your site. Paid plans redirect only the countries you pick, and add region, language, VPN and device rules."}},
 {"@type":"Question","name":"Is Router better than a JavaScript redirect?","acceptedAnswer":{"@type":"Answer","text":"Yes. A pasted JS redirect flashes the wrong page first, can expose an API key, and forced client-side redirects are what Google's guidance warns against. Router decides server-side and can suggest rather than force."}},
 {"@type":"Question","name":"Does Router hurt SEO?","acceptedAnswer":{"@type":"Answer","text":"Used with its suggestion banner, no. Google recommends letting users and crawlers reach any version and suggesting the better one, which a dismissible banner does without blocking crawling."}}]}
 </script>
@@ -68,32 +68,32 @@
 </div>
 
 <h2 id="why">What Framer does on its own</h2>
-<p>Framer's standard redirects map one path to another, the same rule for every visitor. Since October 2026, Framer's Firewall can also block or redirect by country and path. It needs the Advanced Hosting add-on or an Enterprise plan, and it has no VPN detection. It does not look at browser language or device, so it won't send a French speaker to <code>/fr</code> or a mobile user to a lighter page. Localization gives you translated pages, but doesn't route a visitor <em>to</em> the right one. Router fills that gap on every Framer plan. Its free plan redirects by country. VPN-aware rules, language routing and the suggestion banner start with Pro.</p>
+<p>Framer's standard redirects map one path to another, the same rule for every visitor. Since October 2026, Framer's Firewall can also block or redirect by country and path. It needs the Advanced Hosting add-on or an Enterprise plan, and it has no VPN detection. It does not look at browser language or device, so it won't send a French speaker to <code>/fr</code> or a mobile user to a lighter page. Localization gives you translated pages, but doesn't route a visitor <em>to</em> the right one. Router fills that gap on every Framer plan. Its free plan has one rule, which sends everyone outside one country to another page of your site. Picking the countries to redirect, language and VPN rules and the banner start with Pro.</p>
 
 <h2 id="what">What Router does</h2>
 <p>Router lets you stack redirect rules that are evaluated for each visitor, on the server, the moment the page loads. Each rule matches on one or more signals and sends (or offers) the visitor a destination. Rules run top to bottom, and the first match wins.</p>
 
 <figure class="shot">
-  <img src="img/router-rules-ui.png" alt="The Router plugin's Redirect rules panel in the Framer editor: an ordered list of rules with toggles, each matching a condition and sending visitors to a path, first match wins" loading="lazy" width="1268" height="810" />
-  <figcaption>The Router plugin's Redirect rules panel, running inside the Framer editor.</figcaption>
+  <img src="img/router-rules-ui.webp" alt="The Rules screen of the Router plugin: visitors from France, Belgium and Switzerland go to the /fr version of the page, German speakers from Germany and Austria are asked first, visitors from Japan go to another website" loading="lazy" width="1800" height="1170" />
+  <figcaption>Rules are written as sentences. Each visitor follows the first one that fits.</figcaption>
 </figure>
 
 <p>You can match on:</p>
 <ul>
 <li><strong>Country or region</strong>, send France to <code>/fr</code>, or the DACH region to <code>/de</code>.</li>
 <li><strong>Browser language</strong>, often the better signal for choosing a language version than country.</li>
-<li><strong>Device</strong>, route mobile and desktop visitors to different pages.</li>
+<li><strong>Device</strong>, route mobile and desktop visitors to different pages (Agency plan).</li>
 <li><strong>VPN / proxy</strong>, treat anonymised traffic differently.</li>
 </ul>
-<p>Every decision is made server-side from the real IP, so there's no flash of the wrong page, no API key sitting in your published source, and nothing for a visitor to tamper with. There's also a built-in test console: preview exactly which rule fires for any country, language or device without spinning up a VPN.</p>
+<p>Every decision is made on our server from the real IP, so there's no API key in your published source. On Pro, you can blur the first page for a moment so visitors don't see the wrong one flash by. You can also try any visitor from the plugin's Home screen: pick a country, a language and a device, and see where they would go, without a VPN.</p>
 
 <h2 id="suggest">Suggest, don't force (the SEO-safe part)</h2>
 <p>A forced redirect is the wrong default for language and region: Google's own internationalization guidance recommends letting users and crawlers reach any version and <em>suggesting</em> the better one, rather than bouncing everyone automatically. Googlebot crawls mostly from US IPs, so blanket forced redirects can leave your other versions poorly crawled.</p>
-<p>Router's answer is a small, dismissible suggestion banner ("It looks like you're in France, view the French page?") that auto-translates into the visitor's language and remembers their choice so they're never asked twice. You keep forced redirects for the cases that genuinely need them (a legally separate regional store, for example), and suggest everywhere else.</p>
+<p>Router's answer is a small, dismissible suggestion banner ("Continue in French?"). It can speak the visitor's language, with ready-made words in ten languages, and it remembers their choice so they aren't asked twice in the same browser. You keep forced redirects for the cases that genuinely need them (a legally separate regional store, for example), and suggest everywhere else.</p>
 
-<figure class="shot" style="max-width:440px">
-  <img src="img/router-suggestion.png" alt="A Router suggestion banner on a Framer site: a Stay? prompt offering a location-matched version, with Take me there and Stay here buttons" loading="lazy" width="648" height="570" />
-  <figcaption>The suggestion banner in action: it offers the better-matched page and lets the visitor choose, instead of forcing a redirect.</figcaption>
+<figure class="shot">
+  <img src="img/router-suggestion.webp" alt="A Router banner over a web page, in French: Continuer en français, with a button to go to the French page and one to stay" loading="lazy" width="2000" height="1280" />
+  <figcaption>The banner on <a href="/router">our own Router page</a>, as a visitor from France gets it. They choose to go or to stay.</figcaption>
 </figure>
 
 <h2 id="when">When Router is worth it</h2>
@@ -112,13 +112,13 @@
 
 <div class="endcta">
   <div class="t"><b>Router</b>, geo, language and device routing for Framer, with an SEO-safe suggestion banner. Free plan available.</div>
-  <a class="btn btn-green" href="https://www.framer.com/community/marketplace/plugins/router-vanssay/" target="_blank" rel="noopener">View Router on Framer</a>
+  <a class="btn btn-green" href="https://www.framer.com/marketplace/plugins/router-vanssay/" target="_blank" rel="noopener">View Router on Framer</a>
 </div>
 
 <h2 id="faq">Common questions</h2>
-<details><summary>Can I combine signals in one rule?</summary><p>Yes. A rule can match country, region, language, device and VPN status together, so you can express things like "German speakers outside DACH → /de".</p></details>
+<details><summary>Can I combine signals in one rule?</summary><p>Yes, on paid plans. A rule can match country, region, language and VPN status together, plus device on Agency, so you can express things like "German speakers outside DACH → /de".</p></details>
 <details><summary>Does it work with Framer Localization?</summary><p>Yes. Router just sends or suggests whichever locale URL you specify, including Framer's own localized paths.</p></details>
-<details><summary>Will my UTM / campaign parameters survive the redirect?</summary><p>Yes, on paid plans Router can carry the visitor's query string onto the destination, so ad attribution keeps working.</p></details>
+<details><summary>Will my UTM / campaign parameters survive the redirect?</summary><p>Yes, on Pro and Agency, Router can carry the visitor's query string onto the destination, so ad attribution keeps working.</p></details>
 <details><summary>Can visitors dodge a geo rule with a VPN?</summary><p>Geo is IP-based, so a VPN can change what Router sees. On paid plans you can add VPN/proxy awareness to handle that traffic explicitly.</p></details>
 
 <p class="refs">Sources: <a href="https://developers.google.com/search/docs/specialty/international/locale-adaptive-pages" target="_blank" rel="noopener">Google Search Central: locale-adaptive pages</a> · <a href="https://www.framer.com/help/" target="_blank" rel="noopener">Framer help</a>.</p>
@@ -142,7 +142,7 @@
       <a href="block-countries-framer.html">Block countries instead</a>
     </nav>
   </div>
-  <a class="rail-try" href="https://www.framer.com/community/marketplace/plugins/router-vanssay/" target="_blank" rel="noopener">The plugin in this guide is <b>Router</b>, on the Framer marketplace →</a>
+  <a class="rail-try" href="https://www.framer.com/marketplace/plugins/router-vanssay/" target="_blank" rel="noopener">The plugin in this guide is <b>Router</b>, on the Framer marketplace →</a>
 </aside>
 </div>
 
