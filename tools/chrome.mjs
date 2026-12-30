@@ -36,7 +36,7 @@ const COMPONENTS = [
 const FROZEN = ["reviews/webflow"];
 
 const MARK = (s) =>
-  `<svg width="${s}" height="${s}" viewBox="0 0 40 40" aria-hidden="true"><path d="M6,4H15L27,36H18Z" fill="#16151b"/><path d="M34,4H25L13,36H22Z" fill="#2b50ff"/></svg>`;
+  `<svg width="${s}" height="${s}" viewBox="0 0 40 40" aria-hidden="true"><path d="M6,4H15L27,36H18Z" fill="#000" opacity=".62"/><path d="M34,4H25L13,36H22Z" fill="#000"/></svg>`;
 
 const NAV = (spacer) => `
 <div class="vn-shell" role="banner">
