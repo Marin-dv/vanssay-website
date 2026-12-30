@@ -38,7 +38,7 @@
       --crit:#c22a2a; --crit-mark:#d03b3b; --crit-soft:#fce9e9;
       --pink:#b4235f; --pink-soft:#fde9f1;
       --c-reviews:#2a78d6; --c-instagram:#e87ba4; --c-bouncer:#008300; --c-router:#6250d6; --c-grl:#eda100; --c-hlc:#0f8f9c;
-      --c-rwf:#0f8f8f; --c-rwx:#b04a1f; --c-rfr:#a3329e; --c-helium:#5c7a00;
+      --c-rwf:#0f8f8f; --c-rwx:#b04a1f; --c-rfr:#a3329e; --c-helium:#5c7a00; --c-html:#7a4f2a;
       --c-framer:#0a7cff; --c-webflow:#4353ff; --c-wix:#1d1d1f; --c-web:#7a7980;
       --c-vpn:#2a78d6; --c-ink:#2a2930; --c-ctx:#dcdbd6; --c-accent:#2b50ff; --c-other:#a9a8a2;
       --grid:#edece8; --axis:#cdccc6; --band:rgba(22,21,27,.045);
@@ -64,7 +64,7 @@
         --crit:#f27272; --crit-mark:#d03b3b; --crit-soft:rgba(208,59,59,.18);
         --pink:#f28bb5; --pink-soft:rgba(213,81,129,.18);
         --c-reviews:#3987e5; --c-instagram:#d55181; --c-bouncer:#008300; --c-router:#9085e9; --c-grl:#c98500; --c-hlc:#1b9eab;
-        --c-rwf:#2fb3b3; --c-rwx:#e0703f; --c-rfr:#d26acd; --c-helium:#9bbd2e;
+        --c-rwf:#2fb3b3; --c-rwx:#e0703f; --c-rfr:#d26acd; --c-helium:#9bbd2e; --c-html:#b98a5e;
         --c-framer:#4da3ff; --c-webflow:#7c86ff; --c-wix:#e9e9ec; --c-web:#8e8d95;
         --c-vpn:#3987e5; --c-ink:#e4e4e8; --c-ctx:#34343a; --c-accent:#5b7cff; --c-other:#5c5c63;
         --grid:#222226; --axis:#3a3a40; --band:rgba(255,255,255,.05);
@@ -85,7 +85,7 @@
       --crit:#f27272; --crit-mark:#d03b3b; --crit-soft:rgba(208,59,59,.18);
       --pink:#f28bb5; --pink-soft:rgba(213,81,129,.18);
       --c-reviews:#3987e5; --c-instagram:#d55181; --c-bouncer:#008300; --c-router:#9085e9; --c-grl:#c98500; --c-hlc:#1b9eab;
-      --c-rwf:#2fb3b3; --c-rwx:#e0703f; --c-rfr:#d26acd; --c-helium:#9bbd2e;
+      --c-rwf:#2fb3b3; --c-rwx:#e0703f; --c-rfr:#d26acd; --c-helium:#9bbd2e; --c-html:#b98a5e;
       --c-framer:#4da3ff; --c-webflow:#7c86ff; --c-wix:#e9e9ec; --c-web:#8e8d95;
       --c-vpn:#3987e5; --c-ink:#e4e4e8; --c-ctx:#34343a; --c-accent:#5b7cff; --c-other:#5c5c63;
       --grid:#222226; --axis:#3a3a40; --band:rgba(255,255,255,.05);
@@ -806,6 +806,8 @@ const PRODUCTS = [
   { key: "reviews-wix", label: "Google Reviews 2027", route: "reviews-wix", base: "/reviews-wix", icon: "star", c: "--c-rwx", cache: false, activity: null, tiers: [], platforms: ["wix"], billing: "wix" },
   { key: "reviews-framer", label: "Google Reviews 2027 · Framer", nav: "Reviews 2027", route: "reviews-framer", base: "/reviews-framer", icon: "star", c: "--c-rfr", cache: false, activity: ["/admin/owners", "owners"], tiers: ["free", "starter", "pro"], platforms: ["framer"], billing: "accounts" },
   { key: "helium", label: "Helium", route: "helium", base: "/helium", icon: "play", c: "--c-helium", cache: false, activity: ["/admin/owners", "owners"], tiers: ["free", "pro", "ultra"], platforms: ["framer"], billing: "accounts" },
+  // No backend of its own (base ""): `stats` is where Accounts answers its usage.
+  { key: "html-importer", label: "HTML Importer", route: "html-importer", base: "", stats: "/admin/free-uses?product=html-importer", icon: "code", c: "--c-html", cache: false, activity: null, tiers: ["free", "pro"], platforms: ["framer"], billing: "accounts" },
 ];
 const PROD = Object.fromEntries(PRODUCTS.map((p) => [p.key, p]));
 // Products with Vanssay accounts: the Users page, the account drawer and the plan overrides.
@@ -909,7 +911,7 @@ const todayKey = () => new Date().toISOString().slice(0, 10);
 const isLifetime = (b) => b === "lifetime" || String(b || "").startsWith("lifetime_");
 // Reviews sells its `ultra` tier as "Agency"; the key stays `ultra` everywhere else.
 // Wix's top plan is "business", folded onto `ultra` where plans are counted together.
-const tierLabel = (plan, product) => (plan === "ultra" && (product === "reviews" || product === "helium") ? "Agency" : plan === "ultra" && product === "reviews-wix" ? "Business" : cap(plan || "free"));
+const tierLabel = (plan, product) => (plan === "ultra" && (product === "reviews" || product === "helium") ? "Agency" : plan === "ultra" && product === "reviews-wix" ? "Business" : plan === "pro" && product === "html-importer" ? "Unlimited" : cap(plan || "free"));
 const wixPlanBadge = (plan) => `<span class="bdg ${plan === "business" ? "ultra" : esc(plan || "free")}">${esc(cap(plan || "free"))}</span>`;
 const cycleLabel = (c) => (!c ? "" : /YEAR|ANNUAL/i.test(c) ? "yearly" : /MONTH/i.test(c) ? "monthly" : String(c).toLowerCase());
 function planBadge(plan, billing, product) {
@@ -1044,6 +1046,7 @@ const ICONS = {
   clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
   pause: '<rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/>',
   play: '<path d="m7 4 13 8-13 8z"/>',
+  code: '<path d="m8 6-6 6 6 6M16 6l6 6-6 6"/>',
   send: '<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>',
   gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
   key: '<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/>',
@@ -2380,13 +2383,14 @@ async function renderDrawer(id, prefer, keep) {
     const x = val(all[ACCT_PRODUCTS.findIndex((p) => p.key === "instagram")]);
     return !!x && (x.plan !== "free" || (x.user.products || []).includes("instagram"));
   });
-  const [rs, igR, gbR, rtR, rfR, heR] = await Promise.all([
+  const [rs, igR, gbR, rtR, rfR, heR, hiR] = await Promise.all([
     detsP,
     onInstagram.then((on) => (on ? get("/instagram/admin/users/" + id, { quiet: true }).then((x) => x, () => null) : null)),
     get("/geoblock/admin/sites", { quiet: true }).then((x) => x, () => null),
     get("/router/admin/sites", { quiet: true }).then((x) => x, () => null),
     get("/reviews-framer/admin/owners", { quiet: true }).then((x) => x, () => null),
     get("/helium/admin/owners", { quiet: true }).then((x) => x, () => null),
+    get(PROD["html-importer"].stats, { quiet: true }).then((x) => x, () => null),
   ]);
   if (drawerFor !== id || !root.isConnected) return;
   const dets = {};
@@ -2405,6 +2409,7 @@ async function renderDrawer(id, prefer, keep) {
   const rSites = rtR ? (rtR.sites || []).filter((s) => s.userId === id) : [];
   const rfOwner = rfR ? (rfR.owners || []).find((o) => o.userId === id) || null : null;
   const heOwner = heR ? (heR.owners || []).find((o) => o.userId === id) || null : null;
+  const hiUse = hiR ? (hiR.accounts || []).find((a) => a.userId === id) || { used: 0, lastAt: null } : null;
   const totalViews = rv ? sum(rv.views, (v) => v.views) : 0;
   const totalClicks = rv ? sum(rv.pages, (p) => p.poweredClicks) : 0;
   const uses = {
@@ -2415,6 +2420,7 @@ async function renderDrawer(id, prefer, keep) {
     "reviews-webflow": !!dets["reviews-webflow"] && dets["reviews-webflow"].plan !== "free",
     "reviews-framer": (!!dets["reviews-framer"] && dets["reviews-framer"].plan !== "free") || !!rfOwner,
     helium: (!!dets.helium && dets.helium.plan !== "free") || !!heOwner,
+    "html-importer": (!!dets["html-importer"] && dets["html-importer"].plan !== "free") || !!(hiUse && hiUse.used),
   };
   (u.products || []).forEach((k) => { uses[k] = true; });
   const allSubs = ACCT_PRODUCTS.flatMap((p) => (dets[p.key] ? dets[p.key].subscriptions : []).map((s) => ({ ...s, product: p })));
@@ -2483,6 +2489,11 @@ async function renderDrawer(id, prefer, keep) {
       const o = heOwner || { videos: 0, sites: [], storedBytes: 0, bytesMonth: 0, playsMonth: 0 };
       blocks.push(`${sec(`<span class="pc paid" style="--c:var(--c-helium)"><i></i>Helium</span>`, { sub: `${plural(o.videos, "video")} · ${plural(o.sites.length, "site")}` })}
         ${card({ body: `<div class="kv"><span>Sites</span><span>${o.sites.length ? esc(o.sites.join(", ")) : "none"}</span></div><div class="kv"><span>Stored</span><span>${heSize(o.storedBytes)}</span></div><div class="kv"><span>Served this month</span><span>${heSize(o.bytesMonth)} · ${plural(o.playsMonth, "play")}</span></div>` })}`);
+    }
+    if (k === "html-importer" && uses["html-importer"]) {
+      const bought = !!dets["html-importer"] && dets["html-importer"].plan !== "free";
+      blocks.push(`${sec(`<span class="pc paid" style="--c:var(--c-html)"><i></i>HTML Importer</span>`, { sub: hiUse ? plural(hiUse.used, "import") : "" })}
+        ${card({ body: hiUse ? kv("Free imports", bought ? "no limit any more" : `${fmt(hiUse.used)} of ${fmt(hiR.free)} used`) + kv("Last import", dt(hiUse.lastAt)) : unavailable("The import counts") })}`);
     }
     if (k === "router" && uses.router) {
       blocks.push(`${sec(`<span class="pc paid" style="--c:var(--c-router)"><i></i>Router</span>`, { sub: plural(rSites.length, "routed site") })}
@@ -2657,7 +2668,7 @@ function wixBill(o) {
 }
 const wixOverview = (o) => get(PROD["reviews-wix"].base + "/admin/overview", o);
 const overviews = () => Promise.allSettled(PRODUCTS.map((p) => (p.billing === "wix" ? wixOverview().then(wixBill) : acct("/overview", p.key))));
-const domainOverviews = () => Promise.allSettled(PRODUCTS.map((p) => (p.base ? get(p.base + "/admin/overview") : Promise.resolve(null))));
+const domainOverviews = () => Promise.allSettled(PRODUCTS.map((p) => (p.base ? get(p.base + "/admin/overview") : p.stats ? get(p.stats) : Promise.resolve(null))));
 // The Accounts answer that carries the shared account totals (users, signups, sources).
 const acctBill = (rs) => PRODUCTS.map((p, i) => (p.billing === "accounts" ? val(rs[i]) : null)).find(Boolean) || null;
 const mrrLabel = (b) => money(b.revenue.mrr) + (b.estimated ? `<small class="muted" title="Estimated: converted to USD, before Wix's share"> est.</small>` : "");
@@ -2701,7 +2712,7 @@ const salesPath = (range) => "/admin/sales" + (range === "all" ? "" : range === 
 function planBreakdown(pl, product) {
   const parts = [];
   if (pl.starter) parts.push(fmt(pl.starter) + " Starter");
-  if (pl.pro) parts.push(fmt(pl.pro) + " Pro");
+  if (pl.pro) parts.push(fmt(pl.pro) + " " + tierLabel("pro", product));
   if (pl.ultra) parts.push(fmt(pl.ultra) + " " + tierLabel("ultra", product));
   if (pl.lifetime) parts.push(fmt(pl.lifetime) + " Lifetime");
   if (pl.gifted) parts.push(fmt(pl.gifted) + (product === "reviews-wix" ? " not paying" : " gifted"));
@@ -2991,6 +3002,7 @@ async function pageHome(ctx) {
     "reviews-webflow": (b, d) => d ? [["Businesses", fmt(d.businesses)], ["Reviews synced", fmt(d.reviews)], ["Widgets", fmt(d.widgets)]] : [["Domain data", "unavailable"]],
     "reviews-framer": (b, d) => d && d.widgetsBy ? [["Businesses", `${fmt(d.businesses)} <span class="muted">· ${fmt(d.reviews)} reviews</span>`], ["Live widgets · 30d", `${fmt(d.widgetsBy.live30d)} <span class="muted">/ ${fmt(d.widgets)}</span>`], ["Published sites", `${fmt(d.sites.total)}${d.sites.customHidden ? ` <span class="muted">· ${fmt(d.sites.customHidden)} hidden by Free</span>` : ""}`]] : [["Domain data", "unavailable"]],
     helium: (b, d) => d && d.videos ? [["Videos", `${fmt(d.videos.total)} <span class="muted">· ${heSize(d.videos.storedBytes)}</span>`], ["Plays · mo", fmt(d.traffic.month.plays)], ["Served · mo", heSize(d.traffic.month.bytes)]] : [["Domain data", "unavailable"]],
+    "html-importer": (b, d) => d ? [["Accounts that imported", fmt(d.accounts.length)], ["Imports", fmt(d.total)], ["Imports · 30d", fmt(d.last30d)]] : [["Import counts", "unavailable"]],
     "reviews-wix": (b, d) => d ? [["Users", `${fmt(d.users.total)} <span class="muted">· +${fmt(d.users.newThisMonth)} this month · ${plural(d.installs.live, "site")}</span>`], ["Widget views · 30d", fmt(d.views.last30d)], ["Aria calls · 30d", fmt(d.aria.last30d)]] : [["Domain data", "unavailable"]],
   };
 
@@ -3441,7 +3453,7 @@ function billingKpis(bill, p) {
 function planMix(bill, p) {
   if (!bill) return empty("Billing unavailable.");
   const pl = bill.plans;
-  const rows = [["Free", pl.free], ["Starter", pl.starter], ["Pro", pl.pro], [tierLabel("ultra", p.key), pl.ultra], ["Lifetime", pl.lifetime], ["Gifted", pl.gifted]]
+  const rows = [["Free", pl.free], ["Starter", pl.starter], [tierLabel("pro", p.key), pl.pro], [tierLabel("ultra", p.key), pl.ultra], ["Lifetime", pl.lifetime], ["Gifted", pl.gifted]]
     .filter(([, n], i) => n || i === 0).map(([label, n]) => ({ label, value: n || 0, c: label === "Free" ? "--c-other" : p.c }));
   return barList(rows, { keepZero: true }) + `<div class="kv" style="margin-top:8px"><span>Paid of all ${p.billing === "wix" ? "live sites" : "accounts"}</span><span>${pctOf(pl.paid, pl.free + pl.paid, 1)}</span></div>`;
 }
@@ -4079,6 +4091,55 @@ async function pageReviewsWebflow(ctx) {
           { key: "createdAt", label: "Joined", v: (u) => `${date(u.createdAt)}<span class="sub">${ago(u.createdAt)}</span>`, csv: (u) => u.createdAt },
         ] }) })}`);
   }
+}
+
+/* ── HTML importer ─────────────────────────────────────────────────────────────
+   Framer plugin (products/html-importer): 3 free imports, then $39 once. No backend
+   of its own: the imports are counted by Accounts (/admin/free-uses), like the money. */
+const HI_TABS = [["overview", "Overview"], ["accounts", "Accounts"]];
+async function pageHtmlImporter(ctx) {
+  const p = PROD["html-importer"], tab = ctx.r.tab;
+  const head = () => productHead(p, "The Framer plugin that turns HTML pages and Claude designs into Framer pages: 3 free imports, then one payment for good.", HI_TABS, tab);
+  const rs = await Promise.allSettled([acct("/overview", p.key), acct("/users?pageSize=1000", p.key), get(p.stats)]);
+  if (!ctx.live()) return;
+  const [bill, ud, st] = rs.map(val);
+  const usedBy = new Map(((st && st.accounts) || []).map((a) => [a.userId, a]));
+  const rows = ((ud && ud.users) || []).filter((u) => (u.products || []).includes(p.key) || u.plan !== "free" || usedBy.has(u.id))
+    .map((u) => ({ ...u, imports: (usedBy.get(u.id) || {}).used || 0, lastAt: (usedBy.get(u.id) || {}).lastAt || null }));
+  const spent = (u) => !!st && u.plan === "free" && u.imports >= st.free;
+  if (tab === "accounts") {
+    if (!ud) throw new Error(why(rs[1]) || "Accounts unavailable");
+    paint(ctx, `${head()}
+      ${!st ? card({ body: unavailable("The import counts", rs[2]), cls: "mb" }) : ""}
+      ${card({ flush: true, body: table({ rows, noun: "accounts", searchPh: "Search by email…", search: (u) => u.email, sort: { key: "createdAt", dir: "desc" }, csv: "html-importer-accounts.csv",
+        onRow: (u) => openUser(u.id, p.key), empty: "Nobody has signed in to it yet.",
+        cols: [
+          { key: "email", label: "Email", v: (u) => `<strong>${esc(u.email)}</strong>` },
+          { key: "plan", label: "Plan", v: (u) => planBadge(u.plan, u.billing, p.key) + (spent(u) ? ` <span class="bdg warn">free imports used</span>` : "") },
+          { key: "imports", label: "Imports", r: true, v: (u) => (!st ? "–" : u.plan === "free" ? `${fmt(u.imports)} <span class="muted">/ ${fmt(st.free)}</span>` : fmt(u.imports)), csv: (u) => (st ? u.imports : "") },
+          { key: "lastAt", label: "Last import", v: (u) => dt(u.lastAt), csv: (u) => u.lastAt || "" },
+          { key: "createdAt", label: "Joined", v: (u) => `${date(u.createdAt)}<span class="sub">${ago(u.createdAt)}</span>`, csv: (u) => u.createdAt },
+        ] }) })}`);
+    return;
+  }
+  const r = bill && bill.revenue, out = rows.filter(spent).length, tried = rows.filter((u) => u.imports > 0).length;
+  paint(ctx, `${head()}
+    ${kpis([
+      r ? { label: "One-time sales", value: money(r.lifetimeRevenue), sub: `${plural(r.lifetimeCount, "licence")} · ${money(r.lifetimeUnitPrice)} each today`, hero: true, info: "<p>What each buyer actually paid. This plugin has no subscription, so it never adds to MRR.</p>" } : null,
+      ud ? { label: "Accounts using it", value: fmt(rows.length), sub: st ? `${fmt(tried)} imported at least once` : "signed in to the plugin", href: "#/html-importer/accounts" } : null,
+      st ? { label: "Imports", value: fmt(st.total), sub: `${fmt(st.last30d)} in the last 30 days` } : null,
+      st && ud ? { label: "Free imports used up", value: fmt(out), sub: "reached the limit, not bought", href: "#/html-importer/accounts" } : null,
+    ])}
+    ${!bill ? card({ body: unavailable("Billing", rs[0]), cls: "mb" }) : ""}
+    ${!ud ? card({ body: unavailable("Accounts", rs[1]), cls: "mb" }) : ""}
+    ${!st ? card({ body: unavailable("The import counts", rs[2]), cls: "mb" }) : ""}
+    <div class="grid g2">
+      ${st ? card({ title: "Imports per day", sub: "last 30 days", info: "<p>An import that failed or was cancelled is handed back by the plugin, so it is not counted.</p>",
+        body: chart({ keys: st.days.map((x) => x.day), gran: "day", height: 210, integer: true, series: [{ id: "imports", label: "Imports", c: p.c, values: st.days.map((x) => x.count) }], empty: "No import in the last 30 days." }) }) : ""}
+      ${st && ud ? card({ title: "How far free accounts get", body: barList(Array.from({ length: st.free + 1 }, (_, i) => ({
+        label: i === 0 ? "No import yet" : i === st.free ? `All ${st.free} used` : plural(i, "import"),
+        value: rows.filter((u) => u.plan === "free" && Math.min(u.imports, st.free) === i).length, c: p.c })), { keepZero: true }) }) : ""}
+    </div>`);
 }
 
 /* ── Helium ────────────────────────────────────────────────────────────────────
@@ -5511,6 +5572,7 @@ const PAGES = {
   "reviews-framer": { title: "Google Reviews 2027 · Framer", render: pageReviewsFramer, tabs: RFR_TABS },
   "reviews-wix": { title: "Google Reviews 2027", render: pageWix, tabs: WX_TABS },
   helium: { title: "Helium", render: pageHelium, tabs: HE_TABS },
+  "html-importer": { title: "HTML Importer", render: pageHtmlImporter, tabs: HI_TABS },
   ...Object.fromEntries(COMPONENTS.map((x) => [x.route, { title: x.label, render: pageComponent }])),
   website: { title: "Website", render: pageWebsite },
   ranks: { title: "Marketplace ranks", render: pageRanks },
