@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Router: the plugin, on demo rules</title>
+<meta name="robots" content="noindex" />
+<link rel="canonical" href="https://vanssay.net/router" />
+<!-- Shown in a frame by /router. Source: tools/router/editor.tsx -->
+<link rel="stylesheet" href="/assets/router/editor.css" />
+<style>
+@font-face{font-family:"Inter Tight Variable";font-weight:100 900;font-display:swap;src:url(/assets/router/inter-tight.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(/assets/instagram/inter.woff2) format("woff2")}
+/* "Leave the demo" leads nowhere here, and folding the menu isn't what people came for. */
+.rail .who small,.rail .brand .ghost-icon{display:none}
+@media (max-width:719px){
+  /* The page's four buttons stand in for the menu. */
+  .shell,.shell.narrow{grid-template-columns:minmax(0,1fr)}
+  .rail{display:none}
+  main{margin:0;border-radius:0;scrollbar-gutter:auto}
+  .page{padding:22px 16px 48px}
+  .design{grid-template-columns:minmax(0,1fr)}
+  .design nav{display:flex;overflow-x:auto;margin:0 -16px;padding:0 16px;scrollbar-width:none}
+  .design nav button{flex:none}
+  .preview{position:static}
+  .rules{grid-template-columns:minmax(0,1fr)}
+  .rule-tools{display:none}
+  .say{font-size:20px}
+  .word{max-width:100%;text-align:left}
+}
+</style>
+<script defer src="/assets/router/editor.js"></script>
+</head>
+<body><div id="root"></div></body>
+</html>

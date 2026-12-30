@@ -2,130 +2,224 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Router: Geo-redirect for your Framer site</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Router for Framer: redirect visitors by country and language | Vanssay</title>
+<meta name="description" content="Router sends each visitor to the right page of your Framer site by country, region, language, device or VPN, or shows a banner and lets them choose. Free to start, Pro $9 a month." />
+<link rel="canonical" href="https://vanssay.net/router" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Router for Framer: redirect by country and language" />
+<meta property="og:description" content="Send each visitor to the right page of your Framer site, or show a banner and let them choose. Try the plugin on the page." />
+<meta property="og:image" content="https://vanssay.net/assets/router/share.jpg" />
+<meta property="og:url" content="https://vanssay.net/router" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#3551ff" />
 <link rel="icon" href="/favicon.ico" sizes="any" />
 <link rel="icon" type="image/png" href="/favicon-48.png" sizes="48x48" />
 <link rel="apple-touch-icon" href="/favicon-180.png" />
-<meta name="description" content="Router for Framer: redirect visitors by country, region, language or device, or suggest the right page with a non-forced banner. No-code, UTM-safe, VPN-aware." />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#f6f6f4;--surface:#fffefb;--border:#dedcd6;--line:#16151b;--text:#16151b;--text-2:#56545f;--muted:#8f8d86;
-  --green:#7c3aed;--green-2:#8b5cf6;--green-soft:#ede9fe;--ink:#13111b;--accent:#7c3aed;--accent-soft:#ede9fe;
-  --shadow:0 1px 0 rgba(0,0,0,.02);--shadow-md:0 2px 0 rgba(0,0,0,.03);--shadow-lg:0 16px 50px rgba(22,21,27,.10);
-}
-html{scroll-behavior:smooth}
-body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
-h1,h2,.serif{font-family:'Bricolage Grotesque',-apple-system,sans-serif}
-.serif{font-weight:800;font-style:normal;letter-spacing:-.03em;color:var(--green);
-  text-decoration:underline;text-decoration-thickness:5px;text-underline-offset:7px;background:none;-webkit-text-fill-color:currentColor}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:8px;
-  font-weight:600;font-size:14.5px;border:1px solid transparent;cursor:pointer;transition:.18s}
-.btn-green{background:var(--green);color:#fff}
-.btn-green:hover{filter:brightness(1.08)}
-.btn-dark{background:var(--text);color:#fff}.btn-dark:hover{background:var(--green)}
-.btn-line{background:transparent;border-color:var(--line);color:var(--text)}.btn-line:hover{border-color:var(--green);color:var(--green)}
-
-.soon-pill{display:inline-flex;align-items:center;gap:7px;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green);background:var(--green-soft);border-radius:99px;padding:6px 14px;margin-bottom:18px}
-.soon-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green)}
-
-.hero{padding:80px 0 40px;position:relative;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;position:relative;z-index:2}
-@media(max-width:880px){.hero-grid{grid-template-columns:1fr;gap:36px}}
-h1{font-size:clamp(38px,6vw,66px);font-weight:800;letter-spacing:-.04em;line-height:1.02;margin:14px 0 18px}
-.sub{font-size:clamp(16px,2vw,19px);color:var(--text-2);max-width:520px}
-.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.tiny{margin-top:14px;font-size:12.5px;color:var(--muted)}
-
-/* browser + suggestion-banner mock */
-.mock{background:#fff;border-radius:14px;box-shadow:var(--shadow-lg);overflow:hidden;border:1px solid var(--border)}
-.mock .bar{display:flex;align-items:center;gap:6px;padding:11px 14px;border-bottom:1px solid var(--border);background:#faf9f7}
-.mock .bar i{width:9px;height:9px;border-radius:50%;background:#dcdcdc}
-.mock .bar i:nth-child(1){background:#fb7185}.mock .bar i:nth-child(2){background:#fbbf24}.mock .bar i:nth-child(3){background:#34d399}
-.mock .bar .u{flex:1;text-align:center;font-size:11px;color:#a7a5a0;font-family:ui-monospace,monospace}
-.mock .screen{position:relative;min-height:280px;background:linear-gradient(180deg,#fbfbfa,#f1f0ed);padding:26px}
-.mock .skel{height:12px;border-radius:6px;background:#e7e6e2;margin-bottom:12px}
-.mock .skel.w1{width:50%;height:20px}.mock .skel.w2{width:78%}.mock .skel.w3{width:64%}
-.mock .banner{position:absolute;left:18px;right:18px;bottom:18px;display:flex;gap:12px;align-items:center;
-  background:var(--ink);color:#f4f4f6;border-radius:12px;padding:14px 16px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
-.mock .banner .bt{flex:1;min-width:0}
-.mock .banner .bt b{display:block;font-size:13.5px}
-.mock .banner .bt span{font-size:12px;color:rgba(255,255,255,.65)}
-.mock .banner .ba{background:var(--green);color:#fff;font-size:12px;font-weight:700;border-radius:8px;padding:8px 12px;white-space:nowrap}
-.mock .banner .bd{border:1px solid rgba(255,255,255,.25);color:#f4f4f6;font-size:12px;border-radius:8px;padding:8px 10px;white-space:nowrap}
-
-section{padding:80px 0}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--green);margin-bottom:14px}
-.eyebrow::before{content:"";width:22px;height:1px;background:var(--green)}
-h2{font-size:clamp(28px,4.4vw,48px);font-weight:800;letter-spacing:-.03em;line-height:1.06}
-.lead{font-size:17px;color:var(--text-2);margin-top:14px;max-width:560px}
-.center{text-align:center}.center .lead{margin-inline:auto}.center .eyebrow::after{content:"";width:22px;height:1px;background:var(--green)}
-.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
-@media(max-width:880px){.feat-grid{grid-template-columns:1fr}}
-.feat{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:28px 26px;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s}
-.feat:hover{transform:translateY(-5px);box-shadow:var(--shadow-md)}
-.feat .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:16px;background:var(--green-soft);color:var(--green)}
-.feat h3{font-size:17px;font-weight:800;margin-bottom:6px}
-.feat p{font-size:14px;color:var(--text-2)}
-
-#pricing{background:var(--bg)}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px;align-items:stretch}
-@media(max-width:900px){.plans{grid-template-columns:1fr;max-width:440px;margin-inline:auto}}
-.plan{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:32px 28px;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s}
-.plan:hover{transform:translateY(-5px);box-shadow:var(--shadow-md)}
-.plan.featured{border:2px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(135deg,var(--green),var(--green-2)) border-box;box-shadow:var(--shadow-lg)}
-@media(min-width:901px){.plan.featured{transform:scale(1.04)}.plan.featured:hover{transform:scale(1.04) translateY(-5px)}}
-.flag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);padding:5px 16px;border-radius:99px;font-size:11.5px;font-weight:800;color:#fff;background:linear-gradient(90deg,var(--green),var(--green-2));white-space:nowrap}
-.plan-name{font-weight:800;font-size:16px}
-.plan-price{font-size:46px;font-weight:900;letter-spacing:-.04em;margin:10px 0 2px}
-.plan-price span{font-size:14px;font-weight:600;color:var(--muted)}
-.plan-for{font-size:13px;color:var(--text-2);margin-bottom:22px}
-.plan ul{list-style:none;display:flex;flex-direction:column;gap:11px;font-size:13.5px;margin-bottom:26px;text-align:left}
-.plan li{display:flex;gap:9px;align-items:flex-start;color:var(--text-2)}
-.plan li strong{color:var(--text);font-weight:700}
-.plan li::before{content:"✓";font-weight:900;color:var(--green);flex-shrink:0}
-.plan li.no{opacity:.45}.plan li.no::before{content:"-";color:var(--muted)}
-.plan .btn{margin-top:auto;width:100%}
-.faq{max-width:720px;margin:46px auto 0;display:flex;flex-direction:column;gap:12px;text-align:left}
-details{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px 24px;box-shadow:var(--shadow)}
-summary{font-weight:700;font-size:15px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:22px;font-weight:300;color:var(--green)}
-details[open] summary::after{content:"–"}
-details p{margin-top:10px;font-size:14px;color:var(--text-2)}
-h1,h2{font-weight:800}
-h3,.feat h3,.plan-name,.plan-price,summary{font-family:'Bricolage Grotesque',-apple-system,sans-serif}
-.plan-for,.tiny,.flag,.mock .u{font-family:'Space Mono',monospace;letter-spacing:.03em}
-.btn,.feat,.feat .ico,.plan,details{border-radius:4px}
-.feat:hover,.plan:hover,details:hover{border-color:var(--green)}
-/* carousel */
-.carousel{position:relative;max-width:460px;margin:44px auto 0}
-.carousel-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-ms-overflow-style:none;scrollbar-width:none;border-radius:12px}
-.carousel-track::-webkit-scrollbar{display:none}
-.carousel-track figure{flex:0 0 100%;margin:0;scroll-snap-align:center;padding:0 2px}
-.carousel-track figure img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--border)}
-.carousel-track figcaption{font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);margin-top:10px;line-height:1.5}
-.carousel-btn{position:absolute;top:38%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:18px;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 12px rgba(22,21,27,.14);z-index:2}
-.carousel-btn:hover{border-color:var(--green);color:var(--green)}
-.carousel-btn:disabled{opacity:.3;cursor:default}
-.carousel-btn.prev{left:-13px}.carousel-btn.next{right:-13px}
-.carousel-dots{display:flex;gap:7px;justify-content:center;margin-top:12px}
-.carousel-dots button{width:7px;height:7px;padding:0;border-radius:50%;border:none;background:var(--border);cursor:pointer;transition:.15s}
-.carousel-dots button.active{background:var(--green);transform:scale(1.25)}
-</style>
-<script defer src="assets/track.js"></script>
+<link rel="preload" href="/assets/router/inter-tight.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/assets/chrome.css?v=1" />
 <script defer src="/assets/chrome.js?v=1"></script>
+<script defer src="/assets/track.js"></script>
+<!-- Script: tools/router/page.ts. The plugin in the frame: router-editor.html. Build: node tools/router/build.mjs -->
+<script defer src="/assets/router/app.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Router","applicationCategory":"BusinessApplication","operatingSystem":"Framer","url":"https://vanssay.net/router","image":"https://vanssay.net/assets/router/share.jpg","description":"Framer plugin that redirects visitors by country, region, language, device or VPN, or shows them a banner and lets them choose.","publisher":{"@type":"Organization","name":"Vanssay","url":"https://vanssay.net"},"offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Pro, per month","price":"9","priceCurrency":"USD"},{"@type":"Offer","name":"Agency, per month","price":"29","priceCurrency":"USD"}]}
+</script>
+<style>
+@font-face{font-family:"Inter Tight Variable";font-weight:100 900;font-display:swap;src:url(/assets/router/inter-tight.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(/assets/instagram/inter.woff2) format("woff2")}
+:root{
+  --cobalt:#2f4bf5; --cobalt-dark:#1f37d3; --ink:#0b1248; --soft:#3d4676; --tint:#e6ebff; --yellow:#ffd21f;
+  --gut:clamp(20px,4vw,64px); --max:1240px;
+  --display:"Inter Tight Variable",Inter,system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  /* The arrow end of a road sign, stretched to the height of its board. */
+  --tip:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0Q3.9 0 16 6L91 43Q105 50 91 57L16 94Q3.9 100 0 100z'/%3E%3C/svg%3E");
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 18px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{overflow-x:clip}
+h1,h2,h3,p,ul,figure{margin:0;padding:0}
+ul{list-style:none}
+a{color:inherit}
+button{font:inherit;color:inherit;letter-spacing:inherit}
+.wrap{width:min(var(--max),100% - 2*var(--gut));margin-inline:auto}
+section{padding-block:clamp(72px,9vw,136px)}
+#pricing{scroll-margin-top:110px}
+h1,h2,h3,.price{font-family:var(--display)}
+h2{font-size:clamp(42px,6.2vw,88px);font-weight:700;line-height:.96;letter-spacing:-.05em;margin-left:-.03em;text-wrap:balance}
+h3{font-size:22px;font-weight:700;line-height:1.2;letter-spacing:-.025em}
+.lead{font-size:clamp(18px,1.5vw,21px);line-height:1.45;text-wrap:pretty}
+.top{display:grid;gap:20px;justify-items:start;margin-bottom:clamp(32px,4vw,56px)}
+.top .lead{max-width:35em;color:var(--soft)}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border:0;border-radius:14px;background:var(--cobalt);color:#fff;font-size:17px;font-weight:600;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s var(--ease)}
+.btn:hover{background:var(--cobalt-dark)}
+.btn:active{transform:scale(.98)}
+.btn.white{background:#fff;color:var(--cobalt-dark)}
+.btn.white:hover{background:var(--tint)}
+.btn.clear{background:rgba(255,255,255,.14);color:#fff}
+.btn.clear:hover{background:rgba(255,255,255,.24)}
+.btn.ink{background:var(--ink)}
+.btn.ink:hover{background:#1a2470}
+.go{display:flex;flex-wrap:wrap;gap:12px}
+
+/* ── The site's nav, white while it sits on the signpost ── */
+.vn-nav:not(.scrolled)>.vn-brand,.vn-nav:not(.scrolled) .vn-link{color:#fff}
+.vn-nav:not(.scrolled) .vn-link::after{background:#fff}
+.vn-nav:not(.scrolled)>.vn-brand path{fill:#fff}
+.vn-nav:not(.scrolled) .vn-btn{background:#fff;color:var(--ink)}
+.vn-shell a.vn-btn{color:inherit}
+.vn-nav.scrolled a.vn-btn{color:#f6f6f4}
+.vn-foot{--vn-ink:#fff;--vn-ink-soft:rgba(255,255,255,.76);--vn-ink-faint:rgba(255,255,255,.64);--vn-line:rgba(255,255,255,.16);background:var(--ink)}
+.vn-foot .vn-brand{color:#fff}.vn-foot .vn-brand path{fill:#fff}
+
+/* ── Hero: the cover, with flags you can press ── */
+.hero{--h:max(640px,min(100svh,68.9vw,1060px));position:relative;height:var(--h);padding:0;overflow:hidden;color:#fff;background:linear-gradient(180deg,#2f47e6,#2538c2)}
+.hero :focus-visible,.end :focus-visible{outline-color:#fff}
+/* Never so wide that the French board climbs into the headline. */
+#scene{position:absolute;right:0;bottom:0;width:min(max(100vw,930px),2*var(--h));aspect-ratio:2560/1766;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28%);mask-image:linear-gradient(90deg,transparent,#000 28%)}
+#scene img{display:block;width:100%;height:100%}
+.board{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;outline:0}
+.edge{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke:#fff;stroke-width:4;stroke-linejoin:round;opacity:0}
+.edge polygon{vector-effect:non-scaling-stroke}
+.board:focus-visible+.edge{opacity:1}
+.say{position:relative;width:calc(100% - 2*var(--gut));margin-inline:auto;padding-top:clamp(84px,11.5svh,124px);pointer-events:none}
+.say>*{pointer-events:auto}
+h1{font-size:min(10.2vw,17.4svh,170px);font-weight:700;line-height:.94;letter-spacing:-.055em;margin-left:-.05em}
+h1 span{display:block}
+h1:lang(de){font-size:min(8.6vw,14.6svh,146px)}
+h1:lang(ja){font-size:min(9vw,15svh,150px);line-height:1.08}
+.pitch{display:grid;gap:clamp(18px,3svh,28px);width:min(30vw,27em);margin-top:clamp(18px,3.4svh,36px)}
+.pitch .lead{font-size:clamp(17px,1.4vw,21px)}
+#hint{font-size:clamp(15px,1.15vw,18px);line-height:1.35;font-weight:500}
+#hint button{padding:0;border:0;background:none;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media (max-width:1180px) and (min-width:901px){.pitch .go{gap:8px}.pitch .btn{min-height:48px;padding:0 15px;font-size:15px}}
+@media (max-width:900px),(max-aspect-ratio:1/1){
+  .hero{height:auto;padding-bottom:50vw;background:linear-gradient(180deg,#3853ff,#3049ee 60%,#2539c9)}
+  #scene{width:139vw;-webkit-mask-image:linear-gradient(transparent 6%,#000 46%);mask-image:linear-gradient(transparent 6%,#000 46%)}
+  .say{padding-top:104px}
+  h1{font-size:min(15.4vw,120px)}
+  h1:lang(fr),h1:lang(de){font-size:min(13vw,104px)}
+  h1:lang(de) span{display:inline}
+  h1:lang(ja){font-size:min(14vw,110px)}
+  .pitch{width:auto;max-width:34em;margin-top:22px;gap:22px}
+  .pitch .lead{font-size:18px}
+  #hint{justify-self:end;text-align:right;font-size:16px}
+}
+
+/* ── What just happened ── */
+#say{position:fixed;z-index:2147483000;left:50%;top:24px;max-width:calc(100% - 32px);width:max-content;padding:13px 20px;border-radius:14px;background:var(--ink);color:#fff;font-size:16px;font-weight:500;line-height:1.35;opacity:0;transform:translate(-50%,-14px);pointer-events:none;transition:opacity .25s,transform .35s var(--ease)}
+#say.on{opacity:1;transform:translate(-50%,0)}
+
+/* ── The plugin ── */
+#tour{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+#tour button{display:grid;gap:3px;align-content:start;padding:16px 18px 18px;border:0;border-radius:16px;background:#f3f5fd;text-align:left;font-size:15.5px;line-height:1.4;color:var(--soft);cursor:pointer;transition:background .2s}
+#tour b{font:700 20px/1.25 var(--display);letter-spacing:-.025em;color:var(--ink)}
+#tour button:hover{background:var(--tint)}
+#tour [aria-pressed=true],#tour [aria-pressed=true]:hover{background:var(--cobalt);color:#fff}
+#tour [aria-pressed=true] b{color:#fff}
+.studio{position:relative;height:clamp(600px,86svh,800px);border-radius:22px;overflow:hidden;background:var(--cobalt)}
+.studio iframe{display:block;width:100%;height:100%;border:0}
+.shield{position:absolute;inset:0;display:none;width:100%;border:0;background:none;cursor:pointer}
+.shield span{position:absolute;left:50%;bottom:20px;translate:-50%;padding:13px 20px;border-radius:14px;background:var(--ink);color:#fff;font-size:16px;font-weight:600;white-space:nowrap}
+.small{margin-top:16px;font-size:16px;color:var(--soft);text-wrap:pretty}
+@media (max-width:900px){#tour{grid-template-columns:1fr 1fr}}
+@media (max-width:719px){
+  #tour button{padding:13px 14px 14px;font-size:14.5px;line-height:1.35}
+  #tour b{font-size:18px}
+  .studio{height:640px;border-radius:20px;box-shadow:0 0 0 2px var(--cobalt)}
+  .shield:not([hidden]){display:block}
+}
+
+/* ── The 14 looks ── */
+.looks{background:var(--tint)}
+#wall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3.4vw,48px);align-items:start}
+#wall>div{display:grid;gap:clamp(26px,2.8vw,38px)}
+#wall figure{position:relative}
+.spot{position:relative;isolation:isolate;transition:transform .35s var(--ease)}
+#wall button{position:absolute;inset:-6px -6px 0;width:calc(100% + 12px);border:0;border-radius:20px;background:none;cursor:pointer}
+#wall figure:hover .spot{transform:translateY(-4px)}
+#wall figcaption{margin-top:12px;font-size:16px;font-weight:600;color:var(--soft)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(28px,4vw,56px);margin-top:clamp(48px,5.4vw,80px)}
+.facts p{margin-top:8px;color:var(--soft);text-wrap:pretty}
+@media (max-width:719px){#wall,.facts{grid-template-columns:minmax(0,1fr)}.facts{gap:26px}}
+
+/* ── The countdown ── */
+.wait{background:var(--yellow)}
+.wait .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:40px clamp(40px,6vw,96px);align-items:center}
+.wait .top{margin:0;gap:24px}
+.wait .top .lead{color:var(--ink)}
+#clock{position:relative;isolation:isolate;height:clamp(400px,38vw,500px);border-radius:22px;overflow:hidden;background:#fff}
+@media (max-width:820px){.wait .wrap{grid-template-columns:minmax(0,1fr)}#clock{height:400px}}
+
+/* ── Where a rule can lead ── */
+.ways{display:grid;gap:12px}
+.ways li{display:grid;grid-template-columns:minmax(0,1fr) 130px minmax(0,1.15fr);align-items:center;gap:12px 28px;padding-block:14px;border-bottom:1px solid #dfe4f8}
+.ways li:last-child{border:0}
+.ways h3 small{display:block;margin-top:2px;font:400 16px/1.45 Inter,sans-serif;letter-spacing:0;color:var(--soft)}
+.ways .from{font:500 20px/1.2 var(--display);letter-spacing:-.01em;color:var(--soft)}
+.sign{position:relative;display:block;width:max-content;max-width:calc(100% - 34px);padding:17px 14px 17px 24px;border-radius:12px 0 0 12px;background:var(--b,var(--cobalt));color:var(--c,#fff);font:700 clamp(20px,2.1vw,26px)/1.2 var(--display);letter-spacing:-.025em}
+.sign::after,.plan::after{content:"";position:absolute;left:calc(100% - 1px);top:0;bottom:0;width:34px;background:inherit;-webkit-mask:var(--tip) 0 0/100% 100% no-repeat;mask:var(--tip) 0 0/100% 100% no-repeat}
+.pro{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:8px;background:var(--tint);color:var(--cobalt-dark);font:600 14px/1.45 Inter,sans-serif;letter-spacing:0;vertical-align:.12em}
+@media (max-width:820px){
+  .ways li{grid-template-columns:minmax(0,1fr);gap:10px;padding-block:18px 24px}
+  .ways .from{font-size:18px}
+  .ways h3 small{margin-top:0}
+}
+
+/* ── Plans: three boards on a post ── */
+.plans{background:#fff;padding-top:0}
+.post{position:relative;display:grid;gap:22px;padding-block:26px 0}
+.post::before{content:"";position:absolute;left:50%;top:0;bottom:calc(-1*clamp(72px,9vw,136px));width:40px;margin-left:-20px;border-radius:20px 20px 0 0;background:linear-gradient(90deg,#c9d0ea,#f4f6fd 38%,#dde3f6 62%,#b9c1e0)}
+.plan{--w:56px;position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr) auto;align-items:center;gap:20px clamp(24px,3.4vw,52px);margin-right:var(--w);padding:clamp(26px,2.8vw,38px) 14px clamp(26px,2.8vw,38px) clamp(24px,3vw,42px);border-radius:22px 0 0 22px;background:var(--b);color:var(--c)}
+.plan::after{width:var(--w)}
+.plan h3{font-size:clamp(30px,3vw,42px);letter-spacing:-.045em;line-height:1}
+.price{margin-top:8px;font-size:20px;font-weight:600;letter-spacing:-.02em}
+.plan ul{display:grid;gap:7px;font-size:17px;line-height:1.4}
+.plan ul b{font-weight:600}
+.plan:nth-child(2){margin:0 0 0 var(--w);padding-left:14px;padding-right:clamp(24px,3vw,42px);border-radius:0 22px 22px 0}
+.plan:nth-child(2)::after{left:auto;right:calc(100% - 1px);transform:scaleX(-1)}
+.deal{position:relative;margin-top:30px;padding:16px 24px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px #dfe4f8;justify-self:center;text-align:center;max-width:46em;color:var(--soft);font-size:17px;text-wrap:balance}
+@media (max-width:900px){
+  .plan,.plan:nth-child(2){--w:26px;grid-template-columns:minmax(0,1fr);gap:18px;padding:26px 8px 28px 24px}
+  .plan:nth-child(2){padding:26px 24px 28px 8px}
+  .plan .btn{justify-self:start}
+}
+
+/* ── Questions ── */
+.ask{background:#f3f5fd}
+.ask .wrap{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1fr);gap:40px clamp(40px,6vw,96px);align-items:start}
+.ask .top{margin:0;position:sticky;top:110px}
+.ask .top p{color:var(--soft)}
+details{border-bottom:1px solid #d5dcf5}
+summary{display:flex;justify-content:space-between;gap:20px;padding:20px 0;font:700 21px/1.3 var(--display);letter-spacing:-.025em;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:11px;height:11px;margin:6px 6px 0 0;border:solid var(--cobalt);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .25s var(--ease)}
+details[open] summary::after{transform:translateY(5px) rotate(225deg)}
+details p{padding:0 44px 24px 0;color:var(--soft);text-wrap:pretty}
+.ask a{color:var(--cobalt-dark);text-underline-offset:3px}
+@media (max-width:820px){.ask .wrap{grid-template-columns:minmax(0,1fr)}.ask .top{position:static}details p{padding-right:0}}
+
+/* ── The way out ── */
+.end{--s:min(84vw,1400px);position:relative;height:calc(var(--s)*.565);padding:0;overflow:hidden;color:#fff;background:linear-gradient(180deg,#2d48ec,#2338c6)}
+.end img{position:absolute;left:calc(50% - var(--s)*.64);bottom:0;width:var(--s);height:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 76%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 76%,transparent)}
+.end div{position:absolute;inset:0 var(--gut) 0 calc(50% + var(--s)*.135);display:grid;align-content:center;justify-items:start;gap:28px}
+.end h2{font-size:clamp(42px,5.4vw,88px)}
+@media (max-width:900px){
+  .end{height:auto;padding-bottom:82vw;background:linear-gradient(180deg,#3650f5,#2d47e6 40%,#2338c6)}
+  .end img{left:-8vw;width:142vw;-webkit-mask-image:linear-gradient(transparent,#000 14%);mask-image:linear-gradient(transparent,#000 14%)}
+  .end div{position:relative;inset:auto;padding:80px var(--gut) 0;z-index:1}
+  .end h2{font-size:clamp(46px,13vw,84px)}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+</style>
 </head>
 <body>
 
-<!-- vn:nav -->
+<!-- vn:nav nospacer -->
 <div class="vn-shell" role="banner">
   <div class="vn-nav" id="vn-nav">
     <a class="vn-brand" href="/"><svg width="24" height="24" viewBox="0 0 40 40" aria-hidden="true"><path d="M6,4H15L27,36H18Z" fill="#000" opacity=".62"/><path d="M34,4H25L13,36H22Z" fill="#000"/></svg>Vanssay</a>
@@ -146,133 +240,164 @@ h3,.feat h3,.plan-name,.plan-price,summary{font-family:'Bricolage Grotesque',-ap
     <div class="vn-cta"><a href="/accounts" class="vn-btn">Your account →</a></div>
   </div>
 </div>
-<div class="vn-spacer" aria-hidden="true"></div>
 <!-- /vn:nav -->
 
-<header class="hero"><div class="wrap">
-  <div class="hero-grid">
+<main>
+<section class="hero" aria-label="Router for Framer">
+  <div id="scene">
+    <img src="/assets/router/signpost.webp" srcset="/assets/router/signpost-1500.webp 1500w, /assets/router/signpost.webp 2560w" sizes="(max-width:900px) 139vw, 100vw" width="2560" height="1766" fetchpriority="high" alt="A signpost with three boards: France and Japan point right, Germany points left." />
+  </div>
+  <div class="say">
+    <h1 id="title"><span>Redirect by country</span> <span>&amp; language</span></h1>
+    <div class="pitch">
+      <p class="lead" id="lead">Router sends each visitor to the right page of your Framer site, or shows them a banner and lets them choose.</p>
+      <div class="go">
+        <a class="btn white" href="https://www.framer.com/marketplace/plugins/router-vanssay/" target="_blank" rel="noopener">Get the plugin</a>
+        <a class="btn clear" href="#demo">Try the demo</a>
+      </div>
+      <p id="hint" role="status">Press a flag to arrive from that country.</p>
+    </div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <div class="top">
+      <h2>Write a rule like a&nbsp;sentence</h2>
+      <p class="lead">Visitors from France go to the /fr version of the page. Press any blue word in the plugin below to change it.</p>
+    </div>
+    <div id="tour" role="group" aria-label="Screens of the plugin">
+      <button type="button" data-open="Rules" aria-pressed="true"><b>Write the rules</b>By country, region, language, VPN, device or date.</button>
+      <button type="button" data-open="Home" aria-pressed="false"><b>Try any visitor</b>See where someone in Japan would go, without a VPN.</button>
+      <button type="button" data-open="Design" aria-pressed="false"><b>Design the banner</b>Colors, fonts, shape, position and words.</button>
+      <button type="button" data-open="Results" aria-pressed="false"><b>Read the results</b>Visitors and redirects by day, country and device.</button>
+    </div>
+    <div class="studio">
+      <iframe id="plugin" src="/router-editor.html" title="The Router plugin, in demo mode" loading="lazy"></iframe>
+      <button class="shield" type="button"><span>Tap to use the plugin</span></button>
+    </div>
+    <p class="small">This is the plugin’s own demo. It isn’t connected to a site and everything is unlocked, including what needs Pro or Agency.</p>
+  </div>
+</section>
+
+<section class="looks">
+  <div class="wrap">
+    <div class="top">
+      <h2>Or ask them first</h2>
+      <p class="lead">Show a banner in the visitor’s language and let them decide. These are the 14 looks to start from. Press one to see it on this page.</p>
+    </div>
+    <div id="wall"></div>
+    <div class="facts">
+      <div><h3>Already translated</h3><p>Ready-made words in ten languages, from French to Japanese. Change them, or add another language.</p></div>
+      <div><h3>Matches your site</h3><p>Router can read the colors and font of your Framer project and dress the banner in them.</p></div>
+      <div><h3>Their choice is kept</h3><p>Someone who chose to stay isn’t asked again in that browser. The banner comes with Pro.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="wait">
+  <div class="wrap">
+    <div class="top">
+      <h2>Or give them a few seconds</h2>
+      <p class="lead">A countdown says where they’re going before the page changes, with a button to stay. It lasts from 1 to 15 seconds and comes with Pro.</p>
+      <button class="btn ink" id="play" type="button">Show the countdown on this page</button>
+    </div>
+    <div id="clock"></div>
+  </div>
+</section>
+
+<section class="lead-to">
+  <div class="wrap">
+    <div class="top">
+      <h2>One rule can move a whole site</h2>
+      <p class="lead">You don’t need a redirect for every page. Pick how the address changes, and every page follows.</p>
+    </div>
+    <ul class="ways">
+      <li><h3>The same page in another folder</h3><span class="from">/pricing</span><span class="sign">/fr/pricing</span></li>
+      <li><h3>Swap one folder for another</h3><span class="from">/en/pricing</span><span class="sign">/fr/pricing</span></li>
+      <li><h3>Match pages one by one <small>When the addresses are translated too.</small></h3><span class="from">/pricing</span><span class="sign">/tarifs</span></li>
+      <li><h3>Always one page</h3><span class="from">any page</span><span class="sign">/fr-home</span></li>
+      <li><h3>Another website <span class="pro">Pro</span> <small>The same page there, or its home page.</small></h3><span class="from">/pricing</span><span class="sign" style="--b:var(--yellow);--c:var(--ink)">acme.fr/pricing</span></li>
+    </ul>
+    <div class="facts">
+      <div><h3>Search engines stay put</h3><p>Google and the others are never redirected, so they can read every language of your site.</p></div>
+      <div><h3>Campaign tags follow</h3><p>With Pro, the utm tags in the address go along to the new page.</p></div>
+      <div><h3>Your site works without us</h3><p>If the Router server can’t be reached, visitors stay on the page they opened.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="plans" id="pricing">
+  <div class="wrap">
+    <div class="top">
+      <h2>Free for one rule, Pro&nbsp;for&nbsp;the&nbsp;rest</h2>
+    </div>
+    <div class="post">
+      <article class="plan" style="--b:var(--tint);--c:var(--ink)">
+        <div><h3>Free</h3><p class="price">$0</p></div>
+        <ul>
+          <li><b>1 rule: everyone outside one country goes to another page of your site</b></li>
+          <li>Choose which pages it works on</li>
+          <li>Try it as a visitor from any country</li>
+        </ul>
+        <a class="btn" href="https://www.framer.com/marketplace/plugins/router-vanssay/" target="_blank" rel="noopener">Get the plugin</a>
+      </article>
+      <article class="plan" style="--b:var(--cobalt);--c:#fff">
+        <div><h3>Pro</h3><p class="price">$9 a month</p></div>
+        <ul>
+          <li><b>As many rules as you like, for only the countries you pick</b></li>
+          <li>Regions, cities, languages and VPNs</li>
+          <li>Banner and countdown, in every language</li>
+          <li>Other websites, campaign tags, results</li>
+        </ul>
+        <a class="btn white" href="/router-account#plans">Choose Pro</a>
+      </article>
+      <article class="plan" style="--b:var(--yellow);--c:var(--ink)">
+        <div><h3>Agency</h3><p class="price">$29 a month</p></div>
+        <ul>
+          <li><b>Everything in Pro, and different rules for phones and computers</b></li>
+          <li>Rules with a start and an end date</li>
+          <li>Messages to Slack or your own tools</li>
+          <li>Results as a CSV file, priority support</li>
+        </ul>
+        <a class="btn ink" href="/router-account#plans">Choose Agency</a>
+      </article>
+      <p class="deal">One subscription covers all your Framer projects. Your money back within 7 days if Router isn’t for you.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ask">
+  <div class="wrap">
+    <div class="top">
+      <h2>Questions</h2>
+      <p>Something else? Write to <a href="mailto:support@vanssay.net">support@vanssay.net</a>.</p>
+      <p>Guides: <a href="/guides/router-for-framer.html">what Router does</a>, <a href="/guides/framer-redirect-by-country.html">redirect by country</a>, <a href="/guides/framer-redirect-by-language.html">redirect by language</a>.</p>
+    </div>
     <div>
-      <span class="eyebrow">Framer plugin · smart geo-redirect</span>
-      <h1>Send every visitor<br/>the <span class="serif">right way.</span></h1>
-      <p class="sub">Redirect by country, region, language or device, or suggest the better page with a soft, non-forced banner. No Cloudflare Workers, no JS to paste. UTM-safe, VPN-aware, all no-code inside Framer.</p>
-      <div class="cta-row">
-        <a class="btn btn-green" href="https://www.framer.com/community/marketplace/plugins/router-vanssay/" target="_blank" rel="noopener">Add to Framer (free)</a>
-        <a class="btn btn-line" href="#pricing">See pricing</a>
-      </div>
-      <p class="tiny">No API keys, no Cloudflare Workers. Location resolves server-side from the real IP: fast, and it never breaks your site. One login across every Vanssay plugin.</p>
-    </div>
-    <div class="mock" aria-hidden="true">
-      <div class="bar"><i></i><i></i><i></i><span class="u">yoursite.framer.website</span></div>
-      <div class="screen">
-        <div class="skel w1"></div><div class="skel w2"></div><div class="skel w3"></div><div class="skel" style="width:40%"></div>
-        <div class="banner">
-          <div class="bt"><b>Continue in your region?</b><span>We have a version better suited to your location.</span></div>
-          <span class="ba">Take me there</span>
-          <span class="bd">Stay</span>
-        </div>
-      </div>
+      <details open><summary>Will it hurt my SEO?</summary><p>Search engines are never redirected. They see each page as it is, in every language.</p></details>
+      <details><summary>Does it work with Framer Localization?</summary><p>Yes. Framer puts each language in its own folder, like /fr, and a rule can send visitors to the same page in that folder. If the page addresses are translated too, match them one by one.</p></details>
+      <details><summary>What about visitors who use a VPN?</summary><p>On Pro, a rule can apply only to visitors on a VPN or proxy. No detection catches all of them.</p></details>
+      <details><summary>Do I have to publish my site after every change?</summary><p>No. Rules and designs change on your live site when you save them. You publish when you turn Router on or off, or when the plugin asks you to update its script.</p></details>
+      <details><summary>What does Router add to my site?</summary><p>One marked block in your project’s custom code. Turning Router off removes it. There is no secret key in it.</p></details>
+      <details><summary>What do you learn about my visitors?</summary><p>Your pages ask our server where to send each visitor. The server works out the country from the IP address and gets the browser’s language, the type of device and the page address. Your results are counts, not people. More in the <a href="/privacy">privacy policy</a>.</p></details>
+      <details><summary>Can I use it on several sites?</summary><p>Yes, one subscription covers them all. For now they share the same rules, so it suits sites that redirect the same way.</p></details>
+      <details><summary>Do I need an account?</summary><p>Not for the demo. To use Router on your site you need a Vanssay account, which is separate from your Framer account.</p></details>
+      <details><summary>What happens if I cancel?</summary><p>You cancel from <a href="/router-account">your account</a>. Rules that need Pro stop working, and they stay saved in case you come back.</p></details>
     </div>
   </div>
-</div></header>
+</section>
 
-<section id="features"><div class="wrap center">
-  <div class="eyebrow">What it does</div>
-  <h2>Routing that<br/>respects the <span class="serif">visitor.</span></h2>
-  <p class="lead">Every redirect decision is made on the server from the visitor's real IP, so it can't be spoofed, and it works the moment the page loads.</p>
-  <div class="feat-grid">
-    <div class="feat"><div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></svg></div><h3>Geo redirect</h3><p>Route by country out of the box; add region, city, postal code or continent on Pro. Group many countries into one rule.</p></div>
-    <div class="feat"><div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h7"/></svg></div><h3>Language &amp; device</h3><p>Combine country with browser language (US + EN → /us-en), or send mobile and desktop visitors to different pages.</p></div>
-    <div class="feat"><div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="10" width="18" height="8" rx="4"/><circle cx="8" cy="14" r="1.5"/></svg></div><h3>Suggestion banner</h3><p>Instead of a hard redirect, show an Airbnb-style banner suggesting the better page. Far less bounce: the visitor chooses.</p></div>
-    <div class="feat"><div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h8l-1 8 10-12h-8z"/></svg></div><h3>UTM-safe</h3><p>Carry query strings and UTM params onto the destination, so your ad &amp; campaign tracking survives the redirect.</p></div>
-    <div class="feat"><div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h3>VPN-aware</h3><p>Reuses the Vanssay Bouncer engine to spot VPN/proxy traffic, so visitors can't dodge your geo rules with a VPN.</p></div>
-    <div class="feat"><div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18"/></svg></div><h3>Test console</h3><p>Preview exactly which rule fires for a visitor from any country, language or device, without a VPN. Plus memory so no one is redirected twice.</p></div>
+<section class="end">
+  <img src="/assets/router/signpost-2.webp" srcset="/assets/router/signpost-2-1500.webp 1500w, /assets/router/signpost-2.webp 2400w" sizes="(max-width:900px) 142vw, 84vw" width="2400" height="1400" loading="lazy" alt="" />
+  <div>
+    <h2>Send them the right&nbsp;way</h2>
+    <a class="btn white" href="https://www.framer.com/marketplace/plugins/router-vanssay/" target="_blank" rel="noopener">Get the plugin</a>
   </div>
-</div></section>
+</section>
+</main>
 
-<section id="howto"><div class="wrap center">
-  <div class="eyebrow">How it works</div>
-  <h2>Route by <span class="serif">anything.</span></h2>
-  <p class="lead">Stack rules by country, region, language, device or VPN status. They run top to bottom and the first match wins, so a French visitor lands on <code>/fr</code>, a mobile US visitor gets your mobile URL, and everyone else stays put. Every decision is made server-side in milliseconds, so there's no flash of the wrong page and nothing for a visitor to bypass.</p>
-  <div class="carousel"><div class="carousel-track">
-    <figure>
-      <img src="guides/img/router-rules.png" alt="Router for Framer redirect rules: France to /fr, DACH to /de, Spanish language to /es, mobile US to a mobile URL, VPN to /global, first match wins, with a test console" loading="lazy" width="1600" height="1200" />
-      <figcaption>Build rules visually and test which one fires for any country, language or device, no VPN needed.</figcaption>
-    </figure>
-    <figure>
-      <img src="guides/img/router-banner.png" alt="Router suggestion banner on a Framer site offering a French visitor the French version while letting them stay" loading="lazy" width="1600" height="1200" />
-      <figcaption>Prefer not to force it? Suggest the better page with a dismissible, auto-translated banner. Kinder to SEO and to visitors.</figcaption>
-    </figure>
-  </div></div>
-</div></section>
-
-<section id="pricing"><div class="wrap center">
-  <div class="eyebrow">Pricing</div>
-  <h2>Start free.<br/>Upgrade when you <span class="serif">scale.</span></h2>
-  <p class="lead">One subscription covers every Framer project you own.</p>
-  <div class="plans">
-    <div class="plan">
-      <div class="plan-name">Free</div><div class="plan-price">$0</div><div class="plan-for">Try it out</div>
-      <ul>
-        <li><span>Redirect by <strong>country</strong></span></li>
-        <li><span><strong>Whitelist</strong> + global fallback</span></li>
-        <li><span>Internal paths · <strong>visitor memory</strong></span></li>
-        <li><span><strong>Test console</strong></span></li>
-        <li class="no"><span>External URLs &amp; blacklist</span></li>
-        <li class="no"><span>Suggestion banner</span></li>
-      </ul>
-      <a class="btn btn-line" href="router-account">Start free</a>
-    </div>
-    <div class="plan featured">
-      <span class="flag">Most popular</span>
-      <div class="plan-name">Pro</div><div class="plan-price">$9<span>/mo</span></div><div class="plan-for">For real sites</div>
-      <ul>
-        <li><span><strong>Unlimited</strong> grouped rules</span></li>
-        <li><span><strong>External URLs</strong> + blacklist</span></li>
-        <li><span>Region / city / language / <strong>VPN</strong></span></li>
-        <li><span><strong>Suggestion banner</strong> + i18n</span></li>
-        <li><span><strong>UTM preservation</strong>, delay, stay</span></li>
-        <li><span><strong>Analytics</strong> breakdown</span></li>
-      </ul>
-      <a class="btn btn-green" href="router-account">Upgrade to Pro</a>
-    </div>
-    <div class="plan">
-      <div class="plan-name">Agency</div><div class="plan-price">$29<span>/mo</span></div><div class="plan-for">Power &amp; scale</div>
-      <ul>
-        <li><span>Everything in Pro</span></li>
-        <li><span><strong>Per-device</strong> rules</span></li>
-        <li><span><strong>Scheduling</strong></span></li>
-        <li><span><strong>Webhooks</strong> (Slack / backend)</span></li>
-        <li><span><strong>CSV</strong> log export</span></li>
-        <li><span>Priority support &amp; SLA</span></li>
-      </ul>
-      <a class="btn btn-dark" href="router-account">Go Agency</a>
-    </div>
-  </div>
-  <p class="tiny center" style="margin-top:26px">Cancel anytime, in two clicks.</p>
-</div></section>
-
-<section id="faq" style="padding-top:20px"><div class="wrap center">
-  <div class="eyebrow">FAQ</div>
-  <h2>Questions, <span class="serif">answered.</span></h2>
-  <div class="faq">
-    <details><summary>How is this different from a Cloudflare redirect?</summary><p>No Workers, no DNS, no JS to paste. Router is a no-code dashboard inside Framer: pick a country, choose a destination, activate. The geo lookup runs on the Vanssay backend from the visitor's real IP. You never touch code or API keys.</p></details>
-    <details><summary>What's a "suggestion banner"?</summary><p>Instead of forcing a redirect, Router can show a small, dismissible banner suggesting the better-matched page (like Airbnb). The visitor decides, which bounces far fewer people, and their choice is remembered so they're never asked twice.</p></details>
-    <details><summary>Will my UTM / campaign tracking survive?</summary><p>Yes. Turn on "Preserve query / UTM params" and Router carries the visitor's query string onto the destination URL, so your analytics and ad attribution keep working through the redirect.</p></details>
-    <details><summary>Can people dodge it with a VPN?</summary><p>On Pro and up, enable VPN-aware rules: the backend flags anonymising proxies and datacenter IPs (the same engine as Vanssay Bouncer), which makes geo rules much harder to get around. No VPN detection catches everything.</p></details>
-    <details><summary>Does one subscription cover multiple sites?</summary><p>Yes, your plan is tied to your Vanssay account, not a project, and it's the same login as every other Vanssay plugin.</p></details>
-  </div>
-</div></section>
-
-<section id="guides"><div class="wrap center">
-  <div class="eyebrow">Guides</div>
-  <h2>Framer routing, <span class="serif">explained.</span></h2>
-  <p class="lead">Guides for sending visitors to the right page, and for blocking the ones you can't serve.</p>
-  <div class="feat-grid" style="text-align:left">
-    <a class="feat" href="guides/router-for-framer.html"><h3>What Router does &amp; why</h3><p>An intro to geo, language and device routing for Framer.</p></a>
-    <a class="feat" href="guides/framer-redirect-by-country.html"><h3>Redirect visitors by country</h3><p>Geo-redirects done the SEO-safe way: suggest, don't force.</p></a>
-    <a class="feat" href="guides/framer-redirect-by-language.html"><h3>Send visitors to the right language</h3><p>Route by browser language to your localized pages.</p></a>
-  </div>
-</div></section>
+<div id="say" role="status"></div>
 
 <!-- vn:foot -->
 <div class="vn-foot" role="contentinfo">
@@ -289,6 +414,5 @@ h3,.feat h3,.plan-name,.plan-price,summary{font-family:'Bricolage Grotesque',-ap
   <div class="vn-wrap vn-foot-bottom"><span>© 2026 Vanssay</span></div>
 </div>
 <!-- /vn:foot -->
-<script src="guides/carousel.js" defer></script>
 </body>
 </html>
