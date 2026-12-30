@@ -311,7 +311,7 @@
           h("li", null, "Paste your code into ", strong("Reviews code"), ". Your own reviews show up on the canvas."),
           h("li", null, "Set ", strong("Max reviews"), " to the number you want."),
           h("li", null, "Publish your site.")),
-        p("Already have an API key and a Place ID in the component? Leave them there. They're your backup: if our server doesn't answer, it shows the five reviews from your own key.")),
+        p(strong("We recommend a backup."), " Do the ", h("a", { href: "/guides/live-reviews-google.html" }, "free setup"), " too, and keep its API key and Place ID in the component. If our server is ever down, your site still shows five reviews straight from Google.")),
       h("section", { class: "card" }, h("h2", null, "This plan"),
         h("ul", null, h("li", null, c.name + (c.business.address ? ", " + c.business.address : "")),
           h("li", null, `${count(c.business.totalReviewCount)}, ${c.business.averageRating.toFixed(1)} out of 5${c.business.lastSyncedAt ? `. Last read from Google on ${date(c.business.lastSyncedAt)}` : ""}`),
