@@ -213,12 +213,13 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";font-siz
 <p>Click <strong>Edit API key</strong> and set both restrictions:</p>
 
 <ol class="steps">
-<li><strong>Application restrictions → Websites.</strong> Add your live domain as <code>https://yoursite.com/*</code>. Add <code>https://*.framer.website/*</code> as well, so Framer previews and staging URLs keep working. If you use a www subdomain, add that too, Google treats it as a separate referrer. To see your reviews on the Framer canvas while you design, also add <code>https://framercanvas.com/*</code>, <code>https://*.framercanvas.com/*</code> and <code>https://framer.com/*</code>, because the editor loads the component from Framer's own domains, not yours.</li>
+<li><strong>Application restrictions → Websites.</strong> Add your live domain as <code>https://yoursite.com/*</code>. If you also publish on a free Framer address, add that exact one, like <code>https://yoursite.framer.website/*</code>. Don't use <code>*.framer.website</code>: it lets in every free Framer site, not only yours. If you use a www subdomain, add that too, Google treats it as a separate address. To see your reviews on the Framer canvas while you design, also add <code>https://framercanvas.com/*</code>, <code>https://*.framercanvas.com/*</code> and <code>https://framer.com/*</code>, because the editor runs on Framer's own addresses, not yours. You can remove those three once your design is done.</li>
 <li><strong>API restrictions → Restrict key.</strong> Select <strong>Places API (New)</strong> and nothing else. Now the key can only be used for this one purpose.</li>
 <li><strong>Save.</strong> Google can take up to five minutes to apply restriction changes. If reviews do not appear straight away, wait a moment and reload.</li>
 </ol>
 
 
+<div class="note"><strong>The component checks this for you.</strong> If your key isn't locked to any website, it shows no reviews, and a message on the canvas tells you to lock it. It can't see which addresses you listed, so check that they're all yours.</div>
 <div class="note"><strong>Restricting the key breaks testing outside the browser.</strong> That is the point, and it is a good sign. A restricted key only works from the domains you listed, so any test that is not a real page load from one of them will be refused.</div>
 </section>
 
@@ -302,7 +303,15 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";font-siz
 </tr>
 <tr>
   <td><code>Google blocked this domain</code></td>
-  <td>The address the component is running on is not in the key's website restrictions. On the canvas, that address is Framer's, not yours: add <code>https://framercanvas.com/*</code>, <code>https://*.framercanvas.com/*</code> and <code>https://framer.com/*</code>. On your live site, add your domain exactly, including <code>https://</code> and the <code>/*</code> at the end, plus <code>https://*.framer.website/*</code> for previews. Changes take up to five minutes.</td>
+  <td>The address the component is running on is not in the key's website restrictions. On the canvas, that address is Framer's, not yours: add <code>https://framercanvas.com/*</code>, <code>https://*.framercanvas.com/*</code> and <code>https://framer.com/*</code>. On your live site, add your domain exactly, including <code>https://</code> and the <code>/*</code> at the end. If you use a free Framer address, add that exact one too. Changes take up to five minutes.</td>
+</tr>
+<tr>
+  <td><code>Lock your Google key to show your reviews</code></td>
+  <td>The key has no website restriction, so it works from any site. Do <a href="#restrict">step 3</a>, wait five minutes and reload the page.</td>
+</tr>
+<tr>
+  <td><code>Google refused the key here</code></td>
+  <td>Most often, the address isn't in the key's list of websites. If it is, check that Places API (New) is enabled and that billing is on.</td>
 </tr>
 <tr>
   <td><code>This key can't use Places API (New)</code></td>
@@ -354,7 +363,7 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";font-siz
 
 <section class="card" id="faq"><h2>Common questions</h2>
 <details><summary>Do I need to own the Google listing?</summary><p>No. Displaying a public business listing's reviews only needs its Place ID. Ownership matters for the Business Profile API, which is the route to more than five reviews, but not for this.</p></details>
-<details><summary>Is it safe to have my API key in the page?</summary><p>Yes, once it is restricted. The key is visible in the page source, which is true of every client-side Google Maps integration including Google's own examples. A key locked to your domains and to one API cannot be used anywhere else, so reading it gains an attacker nothing. An unrestricted key is a real risk, which is why step 3 exists.</p></details>
+<details><summary>Is it safe to have my API key in the page?</summary><p>Yes, once it is restricted. The key is visible in the page source, which is true of every client-side Google Maps integration including Google's own examples. A key locked to your domains and to one API cannot be used anywhere else, so reading it gains an attacker nothing. An unrestricted key is a real risk, so the component shows no reviews until yours is locked to a website.</p></details>
 <details><summary>Will the reviews slow my site down?</summary><p>Barely. It is one request to Google, made after the page renders, and cached for the next 24 hours. Nothing blocks the page from loading, and a failed request renders nothing rather than hanging.</p></details>
 <details><summary>Can I show reviews for more than one location?</summary><p>Yes. Place a second component and give it the other location's Place ID. They cache separately and do not interfere.</p></details>
 <details><summary>Can I hide bad reviews?</summary><p>You can set a minimum rating, so for example only four stars and up are shown. Worth being careful with it: a page showing nothing but perfect scores tends to read as less trustworthy, not more, and shoppers frequently look for the critical ones first.</p></details>
