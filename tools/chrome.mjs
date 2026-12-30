@@ -26,7 +26,7 @@ const YEAR = new Date().getFullYear();
 
 // The preview site of each component's marketplace listing (also on the home page).
 const COMPONENTS = [
-  ["Live Reviews Google", "https://perfect-employees-093613.framer.app/blog"],
+  ["Live Reviews Google", "https://live-reviews.framer.website/"],
   ["Highlight Carousel", "https://highlight-carousel.framer.website/"],
   ["Navbar Liquid Glass", "https://giving-pluto-663390.framer.app/"],
 ];
