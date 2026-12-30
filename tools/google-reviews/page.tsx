@@ -3,11 +3,10 @@
  * Build: node tools/google-reviews/build.mjs
  */
 import { render } from "preact";
-import { useState } from "preact/hooks";
 import { Widget } from "@plugin/widget/Widget";
 import { DEFAULT_CONFIG, type LayoutId, type WidgetConfig } from "@plugin/widget/config";
 import css from "@plugin/widget/widget.css?text";
-import { BUSINESS, PUBLIC_FIVE, REVIEWS, explain } from "./sample";
+import { BUSINESS, REVIEWS, explain } from "./sample";
 
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const phone = matchMedia("(max-width: 680px)").matches;
@@ -80,56 +79,22 @@ if (badge) {
   ).observe(badge);
 }
 
-/* ── Five reviews, or all of them ──────────────────────────────────────────── */
+/* ── The grid of every review ──────────────────────────────────────────────── */
 const wall = document.querySelector<HTMLElement>('[data-widget="wall"]');
 if (wall) {
-  const picks = [...document.querySelectorAll<HTMLButtonElement>("[data-source]")];
   const more = document.getElementById("more") as HTMLButtonElement;
-  let touched = false;
-  let set: (all: boolean) => void;
-  const show = (all: boolean) => {
-    set(all);
-    wall.classList.toggle("is-all", all);
-    if (!all) wall.classList.remove("is-open");
-    more.hidden = !all || wall.classList.contains("is-open");
-    picks.forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.source === "all") === all)));
-  };
   const unfold = () => {
     wall.classList.add("is-open");
     more.hidden = true;
   };
-  function Wall() {
-    const [all, setAll] = useState(calm);
-    set = setAll;
-    const c = config("grid", { clampLines: 3, filters: { minStars: 1, max: 50 } });
-    return all ? <Widget key="all" business={BUSINESS} reviews={REVIEWS} config={c} layerRoot={layer} /> : <Widget key="five" {...PUBLIC_FIVE} config={c} layerRoot={layer} />;
-  }
-  render(
-    <Wall />,
-    shadow(
-      wall,
-      `.vrw-cards-grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
-       @media (prefers-reduced-motion:no-preference){.vrw-card:nth-child(n+6){animation:in .5s cubic-bezier(.22,1,.36,1) backwards}${Array.from({ length: 20 }, (_, i) => `.vrw-card:nth-child(${i + 6}){animation-delay:${i * 35}ms}`).join("")}}
-       @keyframes in{from{opacity:0;transform:translateY(26px)}}`,
-    ),
-  );
-  picks.forEach((b) => b.addEventListener("click", () => ((touched = true), show(b.dataset.source === "all"))));
+  const c = config("grid", { clampLines: 3, filters: { minStars: 1, max: 50 } });
+  render(<Widget business={BUSINESS} reviews={REVIEWS} config={c} layerRoot={layer} />, shadow(wall, ".vrw-cards-grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}"));
+  more.hidden = false;
   more.addEventListener("click", unfold);
   // The keyboard can reach cards below the fold of the wall: open it then.
   wall.shadowRoot!.addEventListener("focusin", (e) => {
     if (!wall.classList.contains("is-open") && (e.target as Element).getBoundingClientRect().bottom > wall.getBoundingClientRect().bottom - 90) unfold();
   });
-  show(calm);
-  // It starts on five, then the rest come in.
-  if (!calm)
-    new IntersectionObserver(
-      ([e], io) => {
-        if (!e.isIntersecting) return;
-        io.disconnect();
-        setTimeout(() => touched || show(true), 1500);
-      },
-      { rootMargin: "-45% 0px -20% 0px" },
-    ).observe(wall);
 }
 
 /* ── Prices ────────────────────────────────────────────────────────────────── */

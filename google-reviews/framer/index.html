@@ -69,16 +69,9 @@ h3{font-size:clamp(1.45rem,1.2rem + .9vw,2rem);font-weight:500;letter-spacing:-.
 
 /* ── Five, or all of them ────────────────────────────────────────────────── */
 .all{margin-top:var(--gap)}
-.all-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 64px;align-items:end;margin-bottom:32px}
-.switch{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;border-radius:26px;background:rgba(0,0,0,.2)}
-.switch button{display:block;min-width:212px;padding:14px 20px 15px;border:0;border-radius:20px;background:none;color:#fff;font:inherit;text-align:left;cursor:pointer;transition:background .25s ease,color .25s ease}
-.switch button:hover{background:rgba(255,255,255,.12)}
-.switch b{display:block;font-size:30px;font-weight:500;letter-spacing:-.04em;line-height:1.05;margin-bottom:5px}
-.switch span{display:block;font-size:15px;line-height:1.3}
-.switch [aria-pressed=true]{background:#fff;color:var(--ink)}
+.all-top{margin-bottom:32px}
 .wall{height:clamp(480px,46vw,620px);overflow:clip;-webkit-mask:linear-gradient(#000 calc(100% - 150px),transparent);mask:linear-gradient(#000 calc(100% - 150px),transparent)}
 .wall.is-open{height:auto;-webkit-mask:none;mask:none}
-.wall:not(.is-all){-webkit-mask:none;mask:none}
 #more{position:absolute;left:50%;bottom:30px;translate:-50% 0;border:0;font-family:inherit;cursor:pointer;box-shadow:0 10px 30px rgba(8,28,70,.35)}
 #more[hidden]{display:none}
 
@@ -110,14 +103,6 @@ h3{font-size:clamp(1.45rem,1.2rem + .9vw,2rem);font-weight:500;letter-spacing:-.
 .tick{margin-top:20px}
 .tick li{padding:12px 0;border-top:1px solid var(--line);color:var(--muted)}
 .tick li:last-child{padding-bottom:0}
-
-/* ── Plugin or component ─────────────────────────────────────────────────── */
-.tbl{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:17px}
-th,td{padding:17px 24px 17px 0;text-align:left;vertical-align:top;border-top:1px solid var(--line);color:var(--muted);font-weight:400}
-thead td{border:0}thead th{border-top:0;padding-top:0;color:var(--ink);font-weight:500;font-size:19px;letter-spacing:-.02em;line-height:1.25}
-thead small{display:block;font-size:14.5px;letter-spacing:0;color:var(--muted);margin-top:3px}
-tbody th{width:30%;color:var(--ink)}td:nth-child(2){color:var(--ink);font-weight:500}
 
 /* ── Plans ───────────────────────────────────────────────────────────────── */
 .term{display:inline-flex;gap:4px;padding:5px;border-radius:99px;background:#dbe3eb;margin-top:22px}
@@ -157,8 +142,6 @@ summary::after{content:"+";flex:none;width:24px;text-align:center;font-size:26px
 @media (max-width:1020px){
   .hero-top,.head,.solo{grid-template-columns:minmax(0,1fr)}
   .head{align-items:start}
-  .all-top{grid-template-columns:minmax(0,1fr)}
-  .switch button{min-width:0}
   .w7,.w6,.w5{grid-column:span 12}
   .cards{grid-template-columns:minmax(0,1fr)}
   .fb{grid-template-columns:minmax(0,1fr)!important}
@@ -170,19 +153,12 @@ summary::after{content:"+";flex:none;width:24px;text-align:center;font-size:26px
   .block,.studio{border-radius:26px}.card,.plan{border-radius:24px}
   .hero-top .btn,.end .btn{flex:1 1 auto}
   .cards.two{grid-template-columns:minmax(0,1fr)}
-  .switch button{padding:12px 14px 13px}.switch b{font-size:25px}.switch span{font-size:14px}
   .wall{height:660px}
   .studio{padding:8px}.studio iframe{height:680px;border-radius:19px}
   .big-only{display:none}
   .term button{padding:0 14px;font-size:15px;white-space:nowrap}
   .solo .card,.solo{padding:26px}
   .faq details p{padding-right:20px}
-  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  table,tbody,tr,th,td{display:block}
-  tr{border-top:1px solid var(--line);padding:16px 0}tr:first-child{border-top:0;padding-top:0}
-  tbody th,tbody td{border:0;padding:0;width:auto}
-  tbody td::before{content:attr(data-of) ": ";font-weight:400;color:var(--muted)}
-  tbody td{margin-top:6px}
 }
 @media (min-width:681px){.small-only{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
@@ -237,14 +213,8 @@ summary::after{content:"+";flex:none;width:24px;text-align:center;font-size:26px
 
 <section class="block blue all" id="all">
   <div class="all-top">
-    <div>
-      <h2>Google shows five. You have more.</h2>
-      <p class="say">Any app that searches for your business gets five reviews from Google. Sign in as its owner or a manager, and the plugin gets all of them.</p>
-    </div>
-    <div class="switch" role="group" aria-label="Which reviews to show">
-      <button type="button" data-source="five" aria-pressed="true"><b>5 reviews</b><span>Search the business</span></button>
-      <button type="button" data-source="all" aria-pressed="false"><b>All 40</b><span>Sign in with Google</span></button>
-    </div>
+    <h2>Every review, in one place</h2>
+    <p class="say">Ratings, text, customer photos and your replies, as they are on Google.</p>
   </div>
   <div class="wall" data-widget="wall"></div>
   <button type="button" class="btn light" id="more" hidden>Show the rest</button>
@@ -293,22 +263,6 @@ summary::after{content:"+";flex:none;width:24px;text-align:center;font-size:26px
   </div>
 </section>
 
-<section id="component">
-  <div class="head"><h2>Plugin or component?</h2><p class="lead">We also make <a href="https://perfect-employees-093613.framer.app/blog" target="_blank" rel="noopener">Live Reviews Google</a>, a Framer component. You pay once, and it reads your reviews with your own Google key.</p></div>
-  <div class="card">
-    <div class="tbl"><table>
-      <thead><tr><td></td><th scope="col">Google Reviews 2027<small>The plugin on this page</small></th><th scope="col">Live Reviews Google<small>The component</small></th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Reviews</th><td data-of="Plugin">All of them</td><td data-of="Component">Up to five</td></tr>
-        <tr><th scope="row">Customer photos and your replies</th><td data-of="Plugin">Yes</td><td data-of="Component">No</td></tr>
-        <tr><th scope="row">Layouts</th><td data-of="Plugin">10</td><td data-of="Component">7</td></tr>
-        <tr><th scope="row">To set it up</th><td data-of="Plugin">Sign in with Google</td><td data-of="Component">Create a Google API key</td></tr>
-        <tr><th scope="row">Price</th><td data-of="Plugin">Free on your Framer address, from $7.99 a month on your own domain</td><td data-of="Component">$19, once</td></tr>
-      </tbody>
-    </table></div>
-  </div>
-</section>
-
 <section id="pricing">
   <div class="head"><div><h2>Free on your Framer address</h2></div><div><p class="lead">Your own domain needs Starter or Pro. Both start with a 7-day free trial, and no plan limits your views.</p><div class="term" role="group" aria-label="Billing"><button type="button" data-term="month" aria-pressed="true">Monthly</button><button type="button" data-term="year" aria-pressed="false">Yearly, 2 months free</button></div></div></div>
   <div class="cards">
@@ -340,7 +294,7 @@ summary::after{content:"+";flex:none;width:24px;text-align:center;font-size:26px
 </section>
 
 <section class="end">
-  <div class="block"><h2>Show all of them</h2><div><p class="lead">Install the plugin and see your own reviews in it before you pay for anything.</p><div class="acts"><a class="btn light" href="https://www.framer.com/marketplace/plugins/google-reviews-2027/">Get the plugin</a></div></div></div>
+  <div class="block"><h2>Show every review</h2><div><p class="lead">Install the plugin and see your own reviews in it before you pay for anything.</p><div class="acts"><a class="btn light" href="https://www.framer.com/marketplace/plugins/google-reviews-2027/">Get the plugin</a></div></div></div>
   <div class="block pale"><h3>Need Trustpilot as well?</h3><div><p class="lead">Our other plugin puts Google and Trustpilot reviews in one widget, with one combined rating.</p><div class="acts"><a class="btn" href="/reviews/framer">Google &amp; Trustpilot Reviews</a></div></div></div>
 </section>
 <p class="legal">Google and Google Business Profile are trademarks of Google LLC. Vanssay is not affiliated with or endorsed by Google or Framer.</p>

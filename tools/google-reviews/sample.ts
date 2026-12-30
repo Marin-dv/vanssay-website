@@ -82,12 +82,6 @@ export const BUSINESS: Business = {
   lastSyncedAt: null,
 };
 
-/** What the plugin gets when you search a business instead of signing in: five reviews, no photos, no replies. */
-export const PUBLIC_FIVE: { business: Business; reviews: Review[] } = {
-  business: { ...BUSINESS, source: "places" },
-  reviews: REVIEWS.slice(0, 5).map(({ media: _m, reply: _r, ...r }) => r),
-};
-
 /** Catches the sample café's links, shadow roots included. */
 export function explain(tell: (text: string) => void) {
   document.addEventListener(
