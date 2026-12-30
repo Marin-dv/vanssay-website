@@ -29,6 +29,7 @@
     geoblock: "Bouncer",
     router: "Router",
     maintenance: "Maintenance Mode",
+    "html-importer": "Import HTML & Claude Designs",
   };
 
   function head(count) {
